@@ -54,6 +54,7 @@ const NEW_YORK_NEIGHBOURHOODS: Neighbourhood[] = [
   { label: 'Civic Center', slug: 'civic-center' },
   { label: 'Columbus Circle', slug: 'columbus-circle' },
   { label: 'Coney Island', slug: 'coney-island' },
+  { label: 'Cunningham Park', slug: 'cunningham-park' },
   { label: 'Cypress Hills', slug: 'cypress-hills' },
   { label: 'Downtown Brooklyn', slug: 'downtown-brooklyn' },
   { label: 'DUMBO', slug: 'dumbo' },

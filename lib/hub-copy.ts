@@ -154,6 +154,51 @@ export const HUB_COPY: Record<string, HubCopy> = {
       CHECKED_NY,
     ],
   },
+  'toronto/beauty': {
+    heading: 'Free beauty events in Toronto',
+    paragraphs: [
+      'This page lists free beauty events in Toronto: brand pop ups with samples, shade matching, skin consultations, mini makeovers and launch events from beauty and skincare brands. Everything here is free to try, with no purchase needed unless a listing says so.',
+      'Beauty pop ups tend to run over a weekend or a few days in a row, often around product launches and the holiday shopping season. Downtown shopping areas and malls host many of them.',
+      'Weekend afternoons are the busiest, so a weekday or the first hour of a pop up usually means a shorter wait for a consultation. Samples are often handed out only while supplies last.',
+      CHECKED_TO,
+    ],
+  },
+  'toronto/mirvish-village': {
+    heading: 'Free things at Mirvish Village',
+    paragraphs: [
+      'Mirvish Village is the stretch of Markham Street just south of Bloor Street West, by Bathurst Street, on the former site of Honest Ed’s. The area has been rebuilt with new homes, shops and a public market lane.',
+      'Free things here are mostly neighbourhood events: shop openings, markets and seasonal community events in and around the market lane.',
+      'Bathurst station on Line 2 is right at the corner of Bloor and Bathurst, and the 511 Bathurst streetcar starts there. The area is an easy walk from the Annex and Koreatown on Bloor.',
+      CHECKED_TO,
+    ],
+  },
+  'toronto/st-lawrence-market': {
+    heading: 'Free things around St. Lawrence Market',
+    paragraphs: [
+      'St. Lawrence Market sits at Front and Jarvis Streets in Old Town Toronto, one of the city’s best known food markets, surrounded by St. Lawrence Hall, the Esplanade and the St. Lawrence neighbourhood.',
+      'Free things here include community workshops and events in the neighbourhood, seasonal celebrations and food and drink tastings. The market area is busiest on Saturdays.',
+      'The 504 King streetcar stops at Jarvis Street, a short walk south of King, and King station on Line 1 is a few blocks west. Many events nearby are indoors, which makes the area a good pick in winter.',
+      CHECKED_TO,
+    ],
+  },
+  'toronto/regent-park': {
+    heading: 'Free things in Regent Park',
+    paragraphs: [
+      'Regent Park is a neighbourhood just east of downtown Toronto, between Gerrard Street and Shuter Street and around Parliament and River Streets. Its rebuilding added a park, an aquatic centre, an athletic field and the Daniels Spectrum arts centre on Dundas Street East.',
+      'Free things here are often community and arts events, such as screenings, performances and workshops, along with neighbourhood festivals in warmer months. The Regent Park Film Festival is free to attend.',
+      'The 505 Dundas streetcar runs through the neighbourhood, and the 506 Carlton streetcar runs along its northern edge on Gerrard Street.',
+      CHECKED_TO,
+    ],
+  },
+  'new-york/cunningham-park': {
+    heading: 'Free things to do in Cunningham Park',
+    paragraphs: [
+      'Cunningham Park is a large park in eastern Queens, near Fresh Meadows and Hollis Hills, with woodlands, trails, ball fields and open lawns.',
+      'Free things here are mostly outdoors, such as walks and programs led by NYC Parks Urban Park Rangers, including geology and nature walks about how the area’s hills were shaped, plus seasonal community events.',
+      'No subway line reaches the park; the Q46 bus runs along Union Turnpike on its southern side. Trails can be uneven and muddy, so wear shoes for walking.',
+      CHECKED_NY,
+    ],
+  },
   'new-york/brooklyn-bridge-park': {
     heading: 'Free things to do in Brooklyn Bridge Park',
     paragraphs: [

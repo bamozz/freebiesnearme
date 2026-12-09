@@ -10,6 +10,7 @@
 // enum to check against - so this allowlist is the only way to tell "a
 // real place with no data yet" from an arbitrary or mistyped slug.
 export const NEIGHBOURHOODS: { label: string; slug: string }[] = [
+  { label: 'Mirvish Village', slug: 'mirvish-village' },
   { label: 'The Annex', slug: 'the-annex' },
   { label: 'Biidaasige Park', slug: 'biidaasige-park' },
   { label: 'Cherry Beach', slug: 'cherry-beach' },
