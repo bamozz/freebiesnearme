@@ -3,6 +3,7 @@ import { createServerClient, LISTING_PUBLIC_COLUMNS } from '@/lib/supabase';
 import { CATEGORIES } from '@/lib/categories';
 import { CITIES } from '@/lib/cities';
 import { hubIndexable } from '@/lib/hub-live';
+import { HUB_COPY } from '@/lib/hub-copy';
 import type { Listing } from '@/types/pseo_types';
 
 const BASE_URL = 'https://www.freebiesnearme.app';
@@ -31,6 +32,7 @@ function staticRoutes(): MetadataRoute.Sitemap {
   // Sitewide pages have one address for every city.
   const sitewide = [
     { url: `${BASE_URL}/about`, changeFrequency: 'monthly' as const, priority: 0.5 },
+    { url: `${BASE_URL}/contact`, changeFrequency: 'yearly' as const, priority: 0.4 },
     { url: `${BASE_URL}/feedback`, changeFrequency: 'yearly' as const, priority: 0.2 },
     { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly' as const, priority: 0.2 },
     { url: `${BASE_URL}/terms`, changeFrequency: 'yearly' as const, priority: 0.2 },
@@ -77,11 +79,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const newestCreated = (rows: Listing[]) =>
       rows.reduce((max, row) => (row.created_at > max ? row.created_at : max), rows[0].created_at);
     const hubRoutes: MetadataRoute.Sitemap = [];
-    for (const [path, rows] of hubs.entries()) {
-      if (!hubIndexable(rows, path.split('/')[1])) continue;
+    // Hubs with their own text are listed even when no listing is there yet.
+    const paths = new Set([...hubs.keys(), ...Object.keys(HUB_COPY)]);
+    for (const path of paths) {
+      const rows = hubs.get(path) ?? [];
+      if (!CITIES[path.split('/')[0]]) continue;
+      if (!hubIndexable(rows, path.split('/')[1], path in HUB_COPY)) continue;
       hubRoutes.push({
         url: `${BASE_URL}/${path}`,
-        lastModified: new Date(newestCreated(rows)),
+        lastModified: rows.length ? new Date(newestCreated(rows)) : undefined,
         changeFrequency: 'daily',
         priority: 0.8,
       });

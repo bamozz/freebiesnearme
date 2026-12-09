@@ -19,7 +19,10 @@ export const MIN_INDEXABLE_LISTINGS = 2;
 // The misc hubs are never indexed: the category name carries no search intent.
 const NEVER_INDEXED = new Set(['misc']);
 
-export function hubIndexable(rows: Listing[], hub: string): boolean {
+// A hub with its own original text (lib/hub-copy.ts) is indexable even with
+// few or no listings, since the page then has real content of its own.
+export function hubIndexable(rows: Listing[], hub: string, hasCopy = false): boolean {
   if (NEVER_INDEXED.has(hub)) return false;
+  if (hasCopy) return true;
   return liveHubListings(rows).length >= MIN_INDEXABLE_LISTINGS;
 }

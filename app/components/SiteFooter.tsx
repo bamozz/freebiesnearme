@@ -22,6 +22,7 @@ export default function SiteFooter({
           <a className="feedback-link" href="/feedback">Feedback</a>
           <a className="feedback-link" href={`${base}/changelog`}>Changelog</a>
           <a className="feedback-link" href="/about">About</a>
+          <a className="feedback-link" href="/contact">Contact</a>
           <a className="feedback-link" href="/privacy">Privacy</a>
           <a className="feedback-link" href="/terms">Terms</a>
           <a className="feedback-link" href="/">All cities</a>

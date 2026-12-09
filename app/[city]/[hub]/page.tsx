@@ -180,7 +180,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .eq('moderation_status', 'approved')
     .returns<Listing[]>();
   const activeCount = liveHubListings(listings ?? []).length;
-  const indexable = hubIndexable(listings ?? [], hub);
+  const indexable = hubIndexable(listings ?? [], hub, hubCopy(city, hub) !== null);
 
   const where = resolved.type === 'category' ? `${label.toLowerCase()} in ${cityLabel}` : `${label}, ${cityLabel}`;
   const description =

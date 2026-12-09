@@ -154,6 +154,159 @@ export const HUB_COPY: Record<string, HubCopy> = {
       CHECKED_NY,
     ],
   },
+  'new-york/brooklyn-bridge-park': {
+    heading: 'Free things to do in Brooklyn Bridge Park',
+    paragraphs: [
+      'Brooklyn Bridge Park runs along the East River waterfront in Brooklyn, from the piers near Atlantic Avenue up past the Brooklyn and Manhattan Bridges into DUMBO, with lawns, playgrounds and views across to Lower Manhattan.',
+      'Free things here follow the seasons: summer brings outdoor movies, fitness classes and other park programs, and brand pop ups and community events turn up on weekends through the year.',
+      'The A and C trains stop at High Street, the 2 and 3 at Clark Street and the F at York Street, each a short walk downhill to the park. NYC Ferry also stops at DUMBO.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/bryant-park': {
+    heading: 'Free things to do in Bryant Park',
+    paragraphs: [
+      'Bryant Park sits in Midtown Manhattan between 40th and 42nd Streets and Fifth and Sixth Avenues, right behind the main branch of the New York Public Library.',
+      'It is one of the busiest free event spaces in the city: summer brings outdoor movies and classes on the lawn, and winter brings the Winter Village, with tree lighting and holiday events around the rink.',
+      'The B, D, F and M trains stop at 42nd Street Bryant Park, and the 7 train stops at Fifth Avenue on the park’s north side.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/chelsea': {
+    heading: 'Free things to do in Chelsea',
+    paragraphs: [
+      'Chelsea is the Manhattan neighborhood on the west side, roughly between 14th and 30th Streets, home to Chelsea Market, the High Line and many art galleries.',
+      'Free things here include gallery openings and exhibitions, brand pop ups and sample days around Chelsea Market, and seasonal events along the High Line.',
+      'The C and E trains stop at 14th and 23rd Streets on Eighth Avenue, the 1 train stops at 18th and 23rd Streets on Seventh Avenue, and the L stops at Eighth Avenue.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/east-village': {
+    heading: 'Free things to do in the East Village',
+    paragraphs: [
+      'The East Village is the Manhattan neighborhood east of Third Avenue and the Bowery, between Houston and 14th Streets, centered on Tompkins Square Park.',
+      'Free things here lean local: events in Tompkins Square Park, community gardens that open to visitors, shop launches and pop ups, and neighborhood festivals in warmer months.',
+      'The L train stops at First and Third Avenues on 14th Street, and the 6 train stops at Astor Place. The neighborhood is easy to walk, so listings here pair well with a stroll through the park.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/pelham-bay-park': {
+    heading: 'Free things to do in Pelham Bay Park',
+    paragraphs: [
+      'Pelham Bay Park in the northeast Bronx is the largest park in New York City, with woods, salt marsh, trails and Orchard Beach on Long Island Sound.',
+      'Free things here are mostly outdoors: nature walks and programs led by NYC Parks Urban Park Rangers, seasonal events, and summer days at Orchard Beach.',
+      'The 6 train ends at Pelham Bay Park station, at the park’s western edge. The park is large, so check where a listing meets before you go, and wear shoes for trails.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/cypress-hills': {
+    heading: 'Free things to do in Cypress Hills',
+    paragraphs: [
+      'Cypress Hills is a residential neighborhood in Brooklyn on the border with Queens, next to Highland Park and the cemeteries that give the area its green edge.',
+      'Free things here are usually community scale: park programs in Highland Park, local library events and neighborhood celebrations through the year.',
+      'The J train runs along Jamaica Avenue through the neighborhood, with a stop at Cypress Hills. Highland Park sits on a ridge, so expect a short climb from the avenue.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/forest-park': {
+    heading: 'Free things to do in Forest Park',
+    paragraphs: [
+      'Forest Park in Queens is a large park with one of the biggest stretches of woodland in the borough, along with trails, a carousel and a bandshell.',
+      'Free things here follow the seasons, from guided nature walks and park programs to summer concerts at the bandshell and community events.',
+      'The J train stops at 85th Street Forest Parkway and at Woodhaven Boulevard, along the park’s southern side. Trails can be muddy after rain, so wear shoes that can take it.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/herald-square': {
+    heading: 'Free things to do at Herald Square',
+    paragraphs: [
+      'Herald Square is the busy crossing of Broadway and Sixth Avenue at 34th Street in Midtown Manhattan, home to the Macy’s flagship store and a small public plaza.',
+      'Free things here include brand pop ups and product launches near the shopping strip and, in the holiday season, the decorated store windows, which anyone can stop and see.',
+      'The B, D, F, M, N, Q, R and W trains all stop at 34th Street Herald Square, and PATH trains stop at 33rd Street. Weekday lunchtimes and holiday weekends are the most crowded.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/koreatown': {
+    heading: 'Free things to do in Koreatown',
+    paragraphs: [
+      'Koreatown in Manhattan centers on West 32nd Street between Fifth Avenue and Broadway, a short block packed with Korean restaurants, cafes, beauty shops and karaoke.',
+      'Free things here include beauty and skincare pop ups, food and drink tastings, and launch events from the shops along the strip.',
+      'The 34th Street Herald Square station, served by the B, D, F, M, N, Q, R and W trains, is a short walk away. The block is busiest in the evening, so daytime visits are calmer.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/ridgewood': {
+    heading: 'Free things to do in Ridgewood',
+    paragraphs: [
+      'Ridgewood is a neighborhood in Queens on the border with Bushwick in Brooklyn, known for its rows of brick houses, local shops and arts spaces.',
+      'Free things here are mostly neighborhood events: shop openings, markets, gallery and studio events, and community celebrations.',
+      'The M train stops at Forest Avenue, Fresh Pond Road and Seneca Avenue, and the L and M trains meet at Myrtle Wyckoff Avenues on the neighborhood’s western edge.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/soundview': {
+    heading: 'Free things to do in Soundview',
+    paragraphs: [
+      'Soundview is a neighborhood in the South Bronx between the Bronx River and the East River, with Soundview Park running along the water.',
+      'Free things here include park programs and community events in Soundview Park, along with seasonal neighborhood celebrations.',
+      'The 6 train stops at Elder Avenue and at Morrison Avenue Soundview, and NYC Ferry has a Soundview landing at Clason Point. The park is open to the wind off the water, so bring a layer.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/times-square': {
+    heading: 'Free things to do in Times Square',
+    paragraphs: [
+      'Times Square is the crossing of Broadway and Seventh Avenue between 42nd and 47th Streets in Midtown Manhattan, with pedestrian plazas under its giant screens.',
+      'Brands use the plazas for product launches, giveaways and sampling, and the square hosts free public events through the year, including the New Year’s Eve celebration.',
+      'The 1, 2, 3, 7, N, Q, R, W and S trains stop at Times Square 42nd Street, and the A, C and E stop at 42nd Street Port Authority. Giveaways here often draw lines, so arrive early.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/tottenville': {
+    heading: 'Free things to do in Tottenville',
+    paragraphs: [
+      'Tottenville is the southernmost neighborhood in New York City, at the tip of Staten Island, with Conference House Park on the water.',
+      'Free things here are mostly outdoors and historic: park programs, walks and events at Conference House Park, and local community events.',
+      'The Staten Island Railway ends at Tottenville station and runs to St. George, where the free Staten Island Ferry crosses to Lower Manhattan.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/west-farms': {
+    heading: 'Free things to do in West Farms',
+    paragraphs: [
+      'West Farms is a neighborhood in the Bronx along the Bronx River, next to the Bronx Zoo.',
+      'Free things here include events along the Bronx River, park programs and community celebrations in the neighborhood.',
+      'The 2 and 5 trains stop at West Farms Square East Tremont Avenue. The Bronx River Greenway runs nearby, which makes a listing here easy to pair with a walk by the river.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/williamsburg': {
+    heading: 'Free things to do in Williamsburg',
+    paragraphs: [
+      'Williamsburg is the Brooklyn neighborhood on the East River across from Manhattan, with Domino Park and McCarren Park, busy shopping streets and a lot of food and drink.',
+      'Brand pop ups, product launches, sample days and free park programs turn up here often, especially on weekends.',
+      'The L train stops at Bedford Avenue, and the J, M and Z trains stop at Marcy Avenue. NYC Ferry stops at North Williamsburg and South Williamsburg along the waterfront.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/tech': {
+    heading: 'Free tech events in New York',
+    paragraphs: [
+      'This page lists free tech events in New York City: product demos, launch events, hands on gadget pop ups and free workshops run by stores and brands.',
+      'Tech pop ups usually run around product launches and often last a few days. Many offer stations where you can try things yourself, and some hand out small giveaways while supplies last.',
+      'Bring your phone, since some events ask you to scan a code or download an app to join in. Nothing listed here requires a purchase unless the listing says so.',
+      CHECKED_NY,
+    ],
+  },
+  'new-york/wellness': {
+    heading: 'Free wellness events in New York',
+    paragraphs: [
+      'This page lists free wellness events in New York City: fitness classes, yoga, meditation and brand pop ups focused on health and self care.',
+      'Outdoor classes are common in parks in warmer months, and NYC Parks runs free fitness classes through its Shape Up NYC program.',
+      'Bring water, and a mat if a class does not say mats are provided, and wear clothes you can move in.',
+      CHECKED_NY,
+    ],
+  },
 };
 
 export function hubCopy(city: string, hub: string): HubCopy | null {
