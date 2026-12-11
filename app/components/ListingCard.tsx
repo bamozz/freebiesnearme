@@ -2,6 +2,7 @@ import { formatTimeRange, hasClockTime } from '@/lib/datetime';
 import { CATEGORY_COLOR, CATEGORY_LABEL } from '@/lib/categories';
 import type { CityConfig } from '@/lib/cities';
 import type { GroupedListing } from '@/lib/group-listings';
+import type { StockFields } from '@/lib/stock-photos';
 import {
   stripFreeWord,
   buildImageAlt,
@@ -17,6 +18,16 @@ import PhotoCredit from '@/app/components/PhotoCredit';
 
 // One listing card, rendered on the server so the listing is in the raw HTML.
 // Used by the hub pages and the city guide, today and this weekend pages.
+// The place line of the city home cards (placeLabel() in public/<city>/index.html):
+// the address, with the neighbourhood added when the address does not already
+// name it. The city's own name is ignored in that comparison.
+function placeLabel(address: string | null, neighbourhood: string, cityName: string): string {
+  if (!address) return neighbourhood;
+  const norm = (t: string) =>
+    t.toLowerCase().replace(new RegExp(`\\b${cityName.toLowerCase()}\\b`, 'g'), '').replace(/\s+/g, ' ').trim();
+  return norm(address).includes(norm(neighbourhood)) ? address : `${address}, ${neighbourhood}`;
+}
+
 export default function ListingCard({
   listing,
   cityConfig,
@@ -27,6 +38,9 @@ export default function ListingCard({
   isAndroid: boolean;
 }) {
   const status = listing.groupStatus;
+  const stock = (listing as GroupedListing & StockFields).image_stock
+    ? { alt: (listing as GroupedListing & StockFields).image_alt ?? '' }
+    : null;
   const avail = availInfo(listing);
   return (
     <li
@@ -35,7 +49,13 @@ export default function ListingCard({
     >
       {listing.sponsored && <div className="sponsored-flag">Sponsored</div>}
       <div className={`card-main${listing.image_url ? '' : ' no-media'}`}>
-        {listing.image_url && (
+        {stock ? (
+          <div className="card-media stock">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={listing.image_url!} alt={`${stock.alt ? `${stock.alt}, ` : ''}stock photo, not from this event`} loading="lazy" />
+            <span className="stock-badge">Stock</span>
+          </div>
+        ) : listing.image_url && (
           <div
             className="card-media"
             data-image={listing.image_url}
@@ -68,7 +88,14 @@ export default function ListingCard({
           </div>
         </div>
       </div>
-      <PhotoCredit listing={listing} />
+      {stock ? (
+        <div className="photo-credit">
+          Stock photo, not from this event: {listing.image_author} on{' '}
+          <a href={listing.image_source ?? 'https://unsplash.com/'} target="_blank" rel="noopener">Unsplash</a>.
+        </div>
+      ) : (
+        <PhotoCredit listing={listing} />
+      )}
       {listing.description && <div className="card-description">{listing.description}</div>}
       {listing.stops.length > 1 && (
         <div className="card-stops">
@@ -96,9 +123,12 @@ export default function ListingCard({
       )}
       <div className="card-meta">
         {listing.stops.length <= 1 && (
-          <span>
-            {formatTimeRange(listing.start_time, listing.end_time)} &middot; {listing.neighbourhood}
-          </span>
+          <>
+            <span>{placeLabel(listing.address, listing.neighbourhood, cityConfig.name)}</span>
+            {(listing.stops[0]?.windows ?? [{ start_time: listing.start_time, end_time: listing.end_time }]).map((w, i) => (
+              <span key={i}>{formatTimeRange(w.start_time, w.end_time)}</span>
+            ))}
+          </>
         )}
         {avail && <span className={`avail ${avail.cls}`}>{avail.text}</span>}
       </div>

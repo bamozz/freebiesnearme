@@ -15,6 +15,7 @@ import { groupListings } from '@/lib/group-listings';
 import VenueRecord, { venueRecordFor } from '@/app/components/VenueRecord';
 import { hubCopy } from '@/lib/hub-copy';
 import { withClearedImages } from '@/lib/image-hosts';
+import { assignStockPhotos } from '@/lib/stock-photos';
 import ListingCard from '@/app/components/ListingCard';
 import type { Listing, PseoCategoryStats, PseoNeighbourhoodStats } from '@/types/pseo_types';
 
@@ -264,7 +265,7 @@ export default async function HubPage({ params }: Props) {
   // multi-location promo (matching group_id, e.g. Krispy Kreme's downtown
   // locations) reads as one card with multiple stops instead of one card
   // per row - see lib/group-listings.ts.
-  const items = liveHubListings(withClearedImages(listings));
+  const items = liveHubListings(assignStockPhotos(withClearedImages(listings)));
   // When nothing is live, the last three listings that have wrapped up, newest
   // first and marked as ended, so the page still shows what happens here.
   const pastItems = items.length

@@ -2,6 +2,7 @@ import { createServerClient, LISTING_PUBLIC_COLUMNS } from '@/lib/supabase';
 import { groupListings, rowEndKey, type GroupedListing } from '@/lib/group-listings';
 import { torontoDateKey, TORONTO_TZ } from '@/lib/datetime';
 import { withClearedImages } from '@/lib/image-hosts';
+import { assignStockPhotos } from '@/lib/stock-photos';
 import type { Listing } from '@/types/pseo_types';
 
 // Shared data for the city guide pages (/<city>/free-things-to-do, /today,
@@ -20,7 +21,7 @@ export async function loadCityListings(city: string): Promise<GroupedListing[]> 
     .eq('moderation_status', 'approved')
     .order('start_time', { ascending: true })
     .returns<Listing[]>();
-  return groupListings(withClearedImages(data ?? []))
+  return groupListings(assignStockPhotos(withClearedImages(data ?? [])))
     .filter((listing) => listing.groupStatus !== 'ended')
     .sort((a, b) => (a.groupStatus === b.groupStatus ? 0 : a.groupStatus === 'live' ? -1 : 1));
 }
