@@ -25,7 +25,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     hubDescription: 'Free things to do in Toronto, updated daily: brand pop ups and samples, free food, classes, concerts, tours and festivals.',
     hubH1: 'Free Things to Do in Toronto',
     hubIntro: [
-      'Freebies Near Me lists free things to do in Toronto, checked by hand and updated every day. You will find brand pop ups with free samples, free food and drink, classes and workshops, live music and screenings, guided tours and festivals across old Toronto, York and East York.',
+      'Freebies Near Me lists free things to do in Toronto, checked before they go live and updated often. You will find brand pop ups with free samples, free food and drink, classes and workshops, live music and screenings, guided tours and festivals across old Toronto, York and East York.',
       'Everything here is free to attend and needs no paid ticket, though some events ask you to register first. The listings below are grouped by type and show what is on now and what is coming up, and each one is checked against the organizer’s own page before it goes live. Listings that have ended come off by themselves. For a single day, see what is on today or this weekend, or browse by neighbourhood to find something close to you. Know of a free event we have missed? Send it in and we will check it before it appears.',
     ],
     todayTitle: 'Free Things to Do in Toronto Today',
@@ -44,7 +44,7 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     hubDescription: 'Free things to do in New York City, updated daily: brand pop ups and samples, free food, classes, concerts, tours and festivals.',
     hubH1: 'Free Things to Do in New York City',
     hubIntro: [
-      'Freebies Near Me lists free things to do in New York City, checked by hand and updated every day. You will find brand pop ups with free samples, free food and drinks, classes and workshops, live music and screenings, guided tours and festivals across the five boroughs.',
+      'Freebies Near Me lists free things to do in New York City, checked before they go live and updated often. You will find brand pop ups with free samples, free food and drinks, classes and workshops, live music and screenings, guided tours and festivals across the five boroughs.',
       'Everything here is free to attend and needs no paid ticket, though some events ask you to register first. The listings below are grouped by type and show what is on now and what is coming up, and each one is checked against the organizer’s own page before it goes live. Listings that have ended come off by themselves. For a single day, see what is on today or this weekend, or browse by neighborhood to find something close to you. Know of a free event we missed? Send it in and we will check it before it appears.',
     ],
     todayTitle: 'Free Things to Do in NYC Today',

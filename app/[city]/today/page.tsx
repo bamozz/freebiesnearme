@@ -31,7 +31,7 @@ export default async function TodayPage({ params }: Props) {
       city={city}
       path="today"
       h1={copy.todayH1}
-      intro={[`Free events, samples and giveaways on in ${copy.place} today, ${todayLabel()}. Every listing is checked by hand, and ones that have ended drop off by themselves.`]}
+      intro={[`Free events, samples and giveaways on in ${copy.place} today, ${todayLabel()}. Every listing is checked before it goes live, and ones that have ended drop off by themselves.`]}
       sections={[{ heading: null, items: today }]}
       emptyText="Nothing listed yet for today."
       fallback={upcoming}

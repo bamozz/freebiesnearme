@@ -14,14 +14,14 @@ const COPY: Partial<Record<Borough, { title: string; h1: string; intro: string[]
     title: 'Free Things to Do in Manhattan Today',
     h1: 'Free Things to Do in Manhattan',
     intro: [
-      'Free things to do in Manhattan, checked by hand and updated every day: brand pop ups with free samples, free food, concerts and screenings, classes, tours and festivals, from the Financial District to Inwood. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
+      'Free things to do in Manhattan, checked before they go live and updated often: brand pop ups with free samples, free food, concerts and screenings, classes, tours and festivals, from the Financial District to Inwood. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
     ],
   },
   brooklyn: {
     title: 'Free Things to Do in Brooklyn Today',
     h1: 'Free Things to Do in Brooklyn',
     intro: [
-      'Free things to do in Brooklyn, checked by hand and updated every day: workshops, concerts, tours, festivals and brand pop ups, from Williamsburg and Greenpoint to Coney Island. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
+      'Free things to do in Brooklyn, checked before they go live and updated often: workshops, concerts, tours, festivals and brand pop ups, from Williamsburg and Greenpoint to Coney Island. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
     ],
   },
   // P4.2: places named are from our own listings (Queens 13, the Bronx 15 in
@@ -48,7 +48,7 @@ const COPY: Partial<Record<Borough, { title: string; h1: string; intro: string[]
 export function boroughMetadata(borough: Borough): Metadata {
   const copy = COPY[borough]!;
   const label = BOROUGHS.find((b) => b.slug === borough)!.label;
-  return guideMetadata('new-york', borough, copy.title, copy.description ?? `Free events, samples and things to do in ${label}, New York, checked by hand and updated every day.`);
+  return guideMetadata('new-york', borough, copy.title, copy.description ?? `Free events, samples and things to do in ${label}, New York, checked before they go live and updated often.`);
 }
 
 export default async function BoroughPage({ borough }: { borough: Borough }) {

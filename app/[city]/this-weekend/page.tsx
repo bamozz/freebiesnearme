@@ -34,7 +34,7 @@ export default async function ThisWeekendPage({ params }: Props) {
       city={city}
       path="this-weekend"
       h1={copy.weekendH1}
-      intro={[`Free events, samples and giveaways in ${copy.place} from ${range}. Every listing is checked by hand, and ones that have ended drop off by themselves.`]}
+      intro={[`Free events, samples and giveaways in ${copy.place} from ${range}. Every listing is checked before it goes live, and ones that have ended drop off by themselves.`]}
       sections={[{ heading: null, items: weekend }]}
       emptyText="Nothing listed yet for this weekend."
       fallback={upcoming}

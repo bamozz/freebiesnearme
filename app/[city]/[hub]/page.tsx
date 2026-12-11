@@ -234,13 +234,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     fitDescription(
       activeCount > 0
         ? [
-            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, happening now or coming up. Giveaways, samples, classes and pop ups, checked by our team, updated ${monthYear}.`,
-            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up. Giveaways, samples, classes and pop ups, checked by our team.`,
-            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up, checked by our team.`,
+            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, happening now or coming up. Giveaways, samples, classes and pop ups, checked before they go live, updated ${monthYear}.`,
+            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up. Giveaways, samples, classes and pop ups, checked before they go live.`,
+            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up, checked before they go live.`,
           ]
         : [
-            `Free giveaways, samples, classes and pop ups for ${where}. New listings are added every day, checked by our team.`,
-            `Free giveaways, samples and pop ups for ${where}, checked by our team.`,
+            `Free giveaways, samples, classes and pop ups for ${where}. New listings are added often, checked before they go live.`,
+            `Free giveaways, samples and pop ups for ${where}, checked before they go live.`,
           ],
     );
   const url = `https://www.freebiesnearme.app/${city}/${hub}`;

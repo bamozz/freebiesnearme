@@ -8,7 +8,7 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Freebies Near Me',
   metadataBase: new URL('https://www.freebiesnearme.app'),
-  description: 'Free giveaways, samples, classes and pop up events in Toronto and New York, checked by our team and updated daily.',
+  description: 'Free giveaways, samples, classes and pop up events in Toronto and New York, checked before they go live and updated often.',
   openGraph: { siteName: 'Freebies Near Me', type: 'website', locale: 'en_CA' },
   // Tells AdSense which account owns this site. It loads nothing and sets no
   // cookies, so every visitor gets it. The AdSense script itself is added only
