@@ -53,9 +53,9 @@ export function hubHeading(city: CityConfig, hub: string, type: 'category' | 'ne
 // (SEO brief P3 fix). Other hubs keep the page's template.
 const HUB_DESCRIPTIONS: Record<string, string> = {
   'toronto/concert-screening':
-    'Free concerts and movie screenings in Toronto: live music, film screenings and shows, free to attend and checked by hand before they are listed.',
+    'Free concerts and movie screenings in Toronto: live music, film screenings and shows, all free to attend and updated daily.',
   'new-york/concert-screening':
-    'Free concerts and movie screenings in New York City: live music, film screenings and shows, free to attend and checked by hand before they are listed.',
+    'Free concerts and movie screenings in New York City: live music, film screenings and shows, all free to attend and updated daily.',
 };
 
 export function hubDescription(city: string, hub: string): string | null {

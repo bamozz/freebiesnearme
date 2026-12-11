@@ -184,6 +184,16 @@ async function getHub(city: string, hub: string) {
   return null;
 }
 
+// Meta descriptions stay under 155 characters (SEO brief P3): use the first
+// wording that fits, else the shortest one cut at a word.
+const DESCRIPTION_MAX = 154;
+function fitDescription(options: string[]): string {
+  const fit = options.find((o) => o.length <= DESCRIPTION_MAX);
+  if (fit) return fit;
+  const last = options[options.length - 1];
+  return last.slice(0, DESCRIPTION_MAX - 1).replace(/[\s,]+\S*$/, '') + '.';
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city, hub } = await params;
   const resolved = await getHub(city, hub);
@@ -220,9 +230,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const where = resolved.type === 'category' ? `${label.toLowerCase()} in ${cityLabel}` : `${label}, ${cityLabel}`;
   const description =
     hubDescription(city, hub) ??
-    (activeCount > 0
-      ? `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, happening now or coming up. Giveaways, samples, classes and pop ups, checked by our team, updated ${monthYear}.`
-      : `Free giveaways, samples, classes and pop ups for ${where}. New listings are added every day, checked by our team.`);
+    fitDescription(
+      activeCount > 0
+        ? [
+            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, happening now or coming up. Giveaways, samples, classes and pop ups, checked by our team, updated ${monthYear}.`,
+            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up. Giveaways, samples, classes and pop ups, checked by our team.`,
+            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up, checked by our team.`,
+          ]
+        : [
+            `Free giveaways, samples, classes and pop ups for ${where}. New listings are added every day, checked by our team.`,
+            `Free giveaways, samples and pop ups for ${where}, checked by our team.`,
+          ],
+    );
   const url = `https://www.freebiesnearme.app/${city}/${hub}`;
   const image = `https://www.freebiesnearme.app/${city}/assets/og-image.png`;
   return {
