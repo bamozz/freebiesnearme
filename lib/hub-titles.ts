@@ -18,6 +18,8 @@ const HUB_HEADINGS: Record<string, { title: string; h1: string }> = {
     h1: 'Free Samples at Union Station Toronto',
   },
   // SEO brief P3.4: "Free Concerts and Movie Screenings in NYC" is 60 with the suffix, so "Film".
+  // The P1.5 Toronto title was 64 with the suffix.
+  'toronto/concert-screening': { title: 'Free Concerts and Screenings in Toronto', h1: 'Free Concerts and Movie Screenings in Toronto' },
   'new-york/concert-screening': { title: 'Free Concerts and Film Screenings in NYC', h1: 'Free Concerts and Movie Screenings in New York' },
   // SEO brief P2.1 (Dec 11 2026).
   'toronto/stackt-market': { title: 'Stackt Market Events and Free Pop Ups', h1: 'Free Events and Pop Ups at Stackt Market' },
@@ -45,4 +47,17 @@ export function hubHeading(city: CityConfig, hub: string, type: 'category' | 'ne
   if (!fn) return null;
   const text = fn(city.name);
   return { title: text, h1: text };
+}
+
+// Page-specific meta descriptions, under 155 characters and without counts
+// (SEO brief P3 fix). Other hubs keep the page's template.
+const HUB_DESCRIPTIONS: Record<string, string> = {
+  'toronto/concert-screening':
+    'Free concerts and movie screenings in Toronto: live music, film screenings and shows, free to attend and checked by hand before they are listed.',
+  'new-york/concert-screening':
+    'Free concerts and movie screenings in New York City: live music, film screenings and shows, free to attend and checked by hand before they are listed.',
+};
+
+export function hubDescription(city: string, hub: string): string | null {
+  return HUB_DESCRIPTIONS[`${city}/${hub}`] ?? null;
 }

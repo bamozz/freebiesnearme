@@ -10,7 +10,7 @@ import { getCity, neighbourhoodLabels, popularNeighbourhoods, type CityConfig } 
 import SiteFooter from '@/app/components/SiteFooter';
 import { stripFreeWord } from '@/lib/listing-display';
 import { hubIndexable, liveHubListings, recentEventCount } from '@/lib/hub-live';
-import { hubHeading } from '@/lib/hub-titles';
+import { hubDescription, hubHeading } from '@/lib/hub-titles';
 import { groupListings } from '@/lib/group-listings';
 import VenueRecord, { venueRecordFor } from '@/app/components/VenueRecord';
 import { BOROUGHS, boroughsByArea } from '@/lib/areas';
@@ -219,9 +219,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const where = resolved.type === 'category' ? `${label.toLowerCase()} in ${cityLabel}` : `${label}, ${cityLabel}`;
   const description =
-    activeCount > 0
+    hubDescription(city, hub) ??
+    (activeCount > 0
       ? `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, happening now or coming up. Giveaways, samples, classes and pop ups, checked by our team, updated ${monthYear}.`
-      : `Free giveaways, samples, classes and pop ups for ${where}. New listings are added every day, checked by our team.`;
+      : `Free giveaways, samples, classes and pop ups for ${where}. New listings are added every day, checked by our team.`);
   const url = `https://www.freebiesnearme.app/${city}/${hub}`;
   const image = `https://www.freebiesnearme.app/${city}/assets/og-image.png`;
   return {
