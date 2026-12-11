@@ -204,6 +204,8 @@
   /* the city name never splits across lines */
   .hero h1 .city-name{white-space:nowrap;}
   .hero p{font-size:15.5px;line-height:1.5rem;color:var(--muted);max-width:640px;margin:0;}
+  .hero-guides{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13.5px;}
+  .hero-guides a{color:var(--city-primary-text);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
   .hero p .hero-link{color:var(--city-primary-text);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
   .hero-stat{
     background:var(--paper-alt);border:1px solid var(--line);border-left:1.5px dashed #C9C2A6;border-radius:10px;
@@ -671,6 +673,7 @@
   <div>
     <h1 class="display">Free stuff and free things to do,<br> happening around <span class="city-name">New York</span> right now</h1>
     <p>Brands get found while hunters discover free things to try and do.<br> Browse what is on below, or <a class="hero-link" href="/new-york/advertise">advertise to get found</a>.</p>
+    <nav class="hero-guides" aria-label="Guides"><a href="/new-york/free-things-to-do">Free things to do in NYC</a><a href="/new-york/today">Today</a><a href="/new-york/this-weekend">This weekend</a></nav>
   </div>
   <div class="hero-stat">
     <div class="num" id="liveCount">0</div>
@@ -717,6 +720,7 @@
   <div class="footer-inner">
     <a class="logo" href="/new-york">Freebies <span class="accent">Near Me</span> <span class="logo-city">New York</span></a>
     <div class="footer-links">
+      <a class="feedback-link" href="/new-york/free-things-to-do">Free things to do</a>
       <a class="feedback-link" href="/new-york/advertise">Advertise</a>
       <a class="feedback-link" href="/feedback">Feedback</a>
       <a class="feedback-link" href="/new-york/changelog">Changelog</a>

@@ -249,6 +249,7 @@
   <div class="footer-inner">
     <a class="logo" href="/toronto">Freebies <span class="accent">Near Me</span> <span class="logo-city">Toronto</span></a>
     <div class="footer-links">
+      <a class="feedback-link" href="/toronto/free-things-to-do">Free things to do</a>
       <a class="feedback-link" href="/toronto/advertise">Advertise</a>
       <a class="feedback-link" href="/feedback">Feedback</a>
       <a class="feedback-link" href="/toronto/changelog">Changelog</a>
@@ -271,6 +272,21 @@
   // Newest first. Add a new object to the top of this array whenever you
   // ship something worth telling people about - no build step needed.
   const CHANGELOG = [
+    {
+      date: 'December 11, 2026',
+      emoji: '\u{1F4C5}',
+      title: 'Today, this weekend and one page for everything',
+      blurb: 'New pages show every free thing in Toronto by type, what is on today, and what is on this weekend.',
+      sections: [
+        { heading: 'New', tone: 'new', emoji: '\u{1F195}', items: [
+          { label: 'Free things to do', text: 'Every live and upcoming listing in one place, grouped by type, linked from the top of the home page and the footer.' },
+          { label: 'Today and this weekend', text: 'What is on today, and from Friday to Sunday. When nothing is listed yet, they show what is coming up next.' },
+        ]},
+        { heading: 'Improved', tone: 'improved', emoji: '\u{2728}', items: [
+          { label: 'Quiet venue pages', text: 'A place with nothing on right now shows its last few giveaways, marked as ended, so you can see what usually turns up there.' },
+        ]},
+      ],
+    },
     {
       date: 'December 11, 2026',
       emoji: '\u{1F5BC}',

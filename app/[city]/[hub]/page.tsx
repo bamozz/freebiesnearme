@@ -3,24 +3,19 @@ import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import { createServerClient, LISTING_PUBLIC_COLUMNS } from '@/lib/supabase';
 import { buildHubItemList } from '@/lib/jsonld';
-import { formatTimeRange, hasClockTime, TORONTO_TZ } from '@/lib/datetime';
+import { formatTimeRange, TORONTO_TZ } from '@/lib/datetime';
 import { CATEGORIES, CATEGORY_COLOR, CATEGORY_LABEL, CATEGORY_SLUG_LABEL } from '@/lib/categories';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { getCity, neighbourhoodLabels, popularNeighbourhoods, type CityConfig } from '@/lib/cities';
 import SiteFooter from '@/app/components/SiteFooter';
-import {
-  stripFreeWord,
-  buildImageAlt,
-  directionsUrlForStop,
-  availInfo,
-  statusLabel,
-  buildCalendarUrl,
-  buildGoogleCalendarUrl,
-  icsFilename,
-} from '@/lib/listing-display';
-import { hubIndexable, liveHubListings } from '@/lib/hub-live';
+import { stripFreeWord } from '@/lib/listing-display';
+import { hubIndexable, liveHubListings, recentEventCount } from '@/lib/hub-live';
+import { hubHeading } from '@/lib/hub-titles';
+import { groupListings } from '@/lib/group-listings';
+import VenueRecord, { venueRecordFor } from '@/app/components/VenueRecord';
 import { hubCopy } from '@/lib/hub-copy';
-import { creditFor, withClearedImages } from '@/lib/image-hosts';
-import PhotoCredit from '@/app/components/PhotoCredit';
+import { withClearedImages } from '@/lib/image-hosts';
+import ListingCard from '@/app/components/ListingCard';
 import type { Listing, PseoCategoryStats, PseoNeighbourhoodStats } from '@/types/pseo_types';
 
 
@@ -82,6 +77,21 @@ function buildMapUrl(city: string, hub: string, type: 'category' | 'neighbourhoo
 }
 
 type Props = { params: Promise<{ city: string; hub: string }> };
+
+// Every approved row of a hub, active or not. Live listings are the active
+// ones; the full set also gives the recurring-place count (lib/hub-live.ts)
+// and the past listings shown when nothing is live.
+async function loadHubRows(supabase: SupabaseClient, city: string, column: string, hub: string): Promise<Listing[]> {
+  const { data } = await supabase
+    .from('listings')
+    .select(LISTING_PUBLIC_COLUMNS)
+    .eq('city_slug', city)
+    .eq(column, hub)
+    .eq('moderation_status', 'approved')
+    .order('start_time', { ascending: true })
+    .returns<Listing[]>();
+  return data ?? [];
+}
 
 async function getHub(city: string, hub: string) {
   const cityConfig = getCity(city);
@@ -146,6 +156,29 @@ async function getHub(city: string, hub: string) {
     };
   }
 
+  // A place that had approved listings before but has none active today (its
+  // stats row is gone) still resolves, so a recurring venue the sitemap lists
+  // keeps answering 200 (lib/hub-live.ts, recurring rule).
+  const { data: pastRow } = await supabase
+    .from('listings')
+    .select('id')
+    .eq('city_slug', city)
+    .eq('neighbourhood_slug', hub)
+    .eq('moderation_status', 'approved')
+    .limit(1);
+  if (pastRow && pastRow.length > 0) {
+    return {
+      type: 'neighbourhood' as const,
+      stats: {
+        city_slug: city,
+        neighbourhood_slug: hub,
+        active_listing_count: 0,
+        category_breakdown: {},
+        latest_addition_at: null,
+      } satisfies PseoNeighbourhoodStats,
+    };
+  }
+
   return null;
 }
 
@@ -160,8 +193,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const monthYear = currentMonthYear();
   // Titles stay under ~60 characters so search results do not cut them off;
   // the month and year (a freshness signal) live in the description instead.
-  const title =
-    resolved.type === 'category'
+  const heading = hubHeading(cityConfig, hub, resolved.type);
+  const title = heading
+    ? `${heading.title} | Freebies Near Me`
+    : resolved.type === 'category'
       ? `Free ${label} in ${cityLabel} Today | Freebies Near Me`
       : `Free Things in ${label}, ${cityLabel} | Freebies Near Me`;
 
@@ -171,16 +206,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   // matching what the page itself actually shows.
   const supabase = createServerClient();
   const filterColumn = resolved.type === 'category' ? 'category_slug' : 'neighbourhood_slug';
-  const { data: listings } = await supabase
-    .from('listings')
-    .select(LISTING_PUBLIC_COLUMNS)
-    .eq('city_slug', city)
-    .eq(filterColumn, hub)
-    .eq('is_active', true)
-    .eq('moderation_status', 'approved')
-    .returns<Listing[]>();
-  const activeCount = liveHubListings(listings ?? []).length;
-  const indexable = hubIndexable(listings ?? [], hub, hubCopy(city, hub) !== null);
+  const allRows = await loadHubRows(supabase, city, filterColumn, hub);
+  const listings = allRows.filter((row) => row.is_active);
+  const activeCount = liveHubListings(listings).length;
+  const indexable = hubIndexable(listings, hub, {
+    city,
+    hasCopy: hubCopy(city, hub) !== null,
+    recentEvents: recentEventCount(allRows),
+  });
 
   const where = resolved.type === 'category' ? `${label.toLowerCase()} in ${cityLabel}` : `${label}, ${cityLabel}`;
   const description =
@@ -193,10 +226,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    // A hub with too few live listings keeps its status code and text but asks
-    // search engines not to index it; the links on it can still be followed.
-    // The sitemap omits the same hubs (lib/hub-live.ts, hubIndexable).
-    ...(indexable ? {} : { robots: { index: false, follow: true } }),
+    // A hub that fails hubIndexable (lib/hub-live.ts) keeps its status code and
+    // text but asks search engines not to index it; the links on it can still be
+    // followed. The sitemap leaves out the same hubs. Indexable hubs say so.
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
       type: 'website',
       siteName: 'Freebies Near Me',
@@ -222,15 +255,8 @@ export default async function HubPage({ params }: Props) {
 
   const supabase = createServerClient();
   const filterColumn = resolved.type === 'category' ? 'category_slug' : 'neighbourhood_slug';
-  const { data: listings } = await supabase
-    .from('listings')
-    .select(LISTING_PUBLIC_COLUMNS)
-    .eq('city_slug', city)
-    .eq(filterColumn, hub)
-    .eq('is_active', true)
-    .eq('moderation_status', 'approved')
-    .order('start_time', { ascending: true })
-    .returns<Listing[]>();
+  const allRows = await loadHubRows(supabase, city, filterColumn, hub);
+  const listings = allRows.filter((row) => row.is_active);
 
   // Wrapped-up listings stay is_active until the deactivation cron sweeps
   // them, so they'd otherwise still show up here (and inflate the visible
@@ -238,7 +264,15 @@ export default async function HubPage({ params }: Props) {
   // multi-location promo (matching group_id, e.g. Krispy Kreme's downtown
   // locations) reads as one card with multiple stops instead of one card
   // per row - see lib/group-listings.ts.
-  const items = liveHubListings(withClearedImages(listings ?? []));
+  const items = liveHubListings(withClearedImages(listings));
+  // When nothing is live, the last three listings that have wrapped up, newest
+  // first and marked as ended, so the page still shows what happens here.
+  const pastItems = items.length
+    ? []
+    : groupListings(allRows)
+        .filter((listing) => listing.groupStatus === 'ended')
+        .sort((a, b) => new Date(b.start_time).getTime() - new Date(a.start_time).getTime())
+        .slice(0, 3);
   // map.html's pins only ever show currently-live events, by design (it
   // answers "what can I go to right now," not "what's coming up"). A hub
   // with only upcoming ("soon") listings would send the map CTA into a
@@ -251,6 +285,8 @@ export default async function HubPage({ params }: Props) {
   const hubUrl = `https://www.freebiesnearme.app/${city}/${hub}`;
   const jsonLd = buildHubItemList(items, hubLabel, hubUrl);
   const about = hubCopy(city, hub);
+  const heading = hubHeading(cityConfig, hub, resolved.type);
+  const record = venueRecordFor(city, hub, allRows);
 
   return (
     <>
@@ -258,7 +294,9 @@ export default async function HubPage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="hub-wrap">
         <h1 className="hub-title display">
-          {resolved.type === 'category' ? (
+          {heading ? (
+            heading.h1
+          ) : resolved.type === 'category' ? (
             <>Free {hubLabel} Pop-ups, Giveaways &amp; Samples in <span className="city-name">{cityLabel}</span></>
           ) : (
             <>Free Pop-ups, Giveaways &amp; Samples at {hubLabel}, <span className="city-name">{cityLabel}</span></>
@@ -277,138 +315,34 @@ export default async function HubPage({ params }: Props) {
         </p>
 
         {items.length === 0 ? (
-          <div className="hub-empty">No free listings here right now. Check back soon, or explore the full map.</div>
+          <>
+            <div className="hub-empty">Nothing live right now. Check back soon, or explore the full map.</div>
+            {pastItems.length > 0 && (
+              <section className="hub-past">
+                <h2>Recently listed here</h2>
+                <ul className="hub-past-list">
+                  {pastItems.map((listing) => (
+                    <li key={listing.id} className="hub-past-item" style={{ borderLeftColor: CATEGORY_COLOR[listing.category] }}>
+                      <span className="status-badge ended">Ended</span>
+                      <span className="hub-past-what">{stripFreeWord(listing.what)}</span>
+                      <span className="hub-past-meta">
+                        {listing.brand} &middot; {CATEGORY_LABEL[listing.category]} &middot; {formatTimeRange(listing.start_time, listing.end_time)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
         ) : (
           <ul className="hub-list">
-            {items.map((listing) => {
-              const status = listing.groupStatus;
-              const avail = availInfo(listing);
-              return (
-                <li
-                  key={listing.id}
-                  className={`card${listing.sponsored ? ' sponsored' : ''}`}
-                  style={listing.sponsored ? undefined : { borderLeftColor: CATEGORY_COLOR[listing.category] }}
-                >
-                  {listing.sponsored && <div className="sponsored-flag">Sponsored</div>}
-                  <div className={`card-main${listing.image_url ? '' : ' no-media'}`}>
-                    {listing.image_url && (
-                      <div
-                        className="card-media"
-                        data-image={listing.image_url}
-                        data-insta={listing.insta_url ?? ''}
-                        data-image-source={listing.image_source ?? ''}
-                        data-fit={listing.image_fit ?? ''}
-                        data-author={creditFor(listing)?.author ?? ''}
-                        data-licence={creditFor(listing)?.licence ?? ''}
-                        style={listing.image_fit === 'contain' ? { background: `${CATEGORY_COLOR[listing.category]}1F` } : undefined}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={listing.image_url} alt={buildImageAlt(listing)} loading="lazy" />
-                      </div>
-                    )}
-                    <div className="card-content">
-                      <div className="card-top">
-                        <div className="tag-row">
-                          <span className="tag cat" style={{ color: CATEGORY_COLOR[listing.category] }}>
-                            {CATEGORY_LABEL[listing.category]}
-                          </span>
-                        </div>
-                        <span className={`status-badge ${status}`}>
-                          {status !== 'ended' && <span className="dot" />}
-                          {statusLabel(status, listing.start_time)}
-                        </span>
-                      </div>
-                      <div className="card-text">
-                        <div className="card-what">{stripFreeWord(listing.what)}</div>
-                        <div className="card-brand">{listing.brand}</div>
-                      </div>
-                    </div>
-                  </div>
-                  <PhotoCredit listing={listing} />
-                  {listing.description && <div className="card-description">{listing.description}</div>}
-                  {listing.stops.length > 1 && (
-                    <div className="card-stops">
-                      {listing.stops.map((stop, i) => (
-                        <div className="card-stop" key={i}>
-                          <div className="card-stop-meta-group">
-                            <span className="card-stop-meta card-stop-location">{stop.neighbourhood}</span>
-                            {stop.windows.map((w, wi) => (
-                              <span className="card-stop-meta" key={wi}>
-                                {formatTimeRange(w.start_time, w.end_time)}
-                              </span>
-                            ))}
-                          </div>
-                          <a
-                            href={directionsUrlForStop(stop, cityConfig)}
-                            target="_blank"
-                            rel="noopener"
-                            className="directions-link"
-                          >
-                            &#128205; Get directions
-                          </a>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                  <div className="card-meta">
-                    {listing.stops.length <= 1 && (
-                      <span>
-                        {formatTimeRange(listing.start_time, listing.end_time)} &middot; {listing.neighbourhood}
-                      </span>
-                    )}
-                    {avail && <span className={`avail ${avail.cls}`}>{avail.text}</span>}
-                  </div>
-                  <div className="card-actions">
-                    {listing.signup_url && (
-                      <a
-                        href={listing.signup_url}
-                        target="_blank"
-                        rel="noopener"
-                        className="signup-link"
-                      >
-                        &#128221; Register
-                      </a>
-                    )}
-                    {hasClockTime(new Date(listing.start_time)) && (
-                      isAndroid ? (
-                        <a
-                          href={buildGoogleCalendarUrl(listing)}
-                          target="_blank"
-                          rel="noopener"
-                          className="calendar-link"
-                        >
-                          &#128197; Add to calendar
-                        </a>
-                      ) : (
-                        <a
-                          href={buildCalendarUrl(listing)}
-                          download={icsFilename(listing)}
-                          className="calendar-link"
-                        >
-                          &#128197; Add to calendar
-                        </a>
-                      )
-                    )}
-                    {listing.stops.length <= 1 && (
-                      <a
-                        href={directionsUrlForStop(listing.stops[0], cityConfig)}
-                        target="_blank"
-                        rel="noopener"
-                        className="directions-link"
-                      >
-                        &#128205; Get directions
-                      </a>
-                    )}
-                    {/* Invisible stand-ins for any missing action keep the gap the same as a row with all three. */}
-                    {!listing.signup_url && <span className="card-action-ghost" aria-hidden="true">&#128221; Register</span>}
-                    {!hasClockTime(new Date(listing.start_time)) && <span className="card-action-ghost" aria-hidden="true">&#128197; Add to calendar</span>}
-                    {listing.stops.length > 1 && <span className="card-action-ghost" aria-hidden="true">&#128205; Get directions</span>}
-                  </div>
-                </li>
-              );
-            })}
+            {items.map((listing) => (
+              <ListingCard key={listing.id} listing={listing} cityConfig={cityConfig} isAndroid={isAndroid} />
+            ))}
           </ul>
         )}
+
+        {record && <VenueRecord record={record} />}
 
         {about && (
           <section className="hub-about">

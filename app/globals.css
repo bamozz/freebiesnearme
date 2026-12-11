@@ -402,3 +402,17 @@ footer{box-shadow:inset 0 3px 0 var(--city-primary);}
 .logo-city{font-size:11px;font-weight:600;letter-spacing:0.02em;color:var(--city-primary-text);}
 .logo .accent{color:var(--teal);}
 ::selection{background:rgba(39,68,144,0.18);}
+
+/* City guide pages (free things to do, today, this weekend) and past listings on hubs. */
+.guide-intro{max-width:720px;margin:0 0 16px;}
+.guide-intro p{font-size:15px;line-height:1.6;margin:0 0 10px;color:var(--muted);}
+.guide-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;}
+.guide-links a{font-size:13px;font-weight:600;padding:6px 12px;border-radius:16px;border:1px solid var(--border, #e5e1d4);text-decoration:none;color:inherit;background:#fff;}
+.guide-heading{font-size:18px;margin:28px 0 12px;}
+.guide-section:first-of-type .guide-heading{margin-top:0;}
+.hub-past h2{font-size:16px;margin:8px 0 10px;}
+.hub-past-list{list-style:none;padding:0;margin:0 0 8px;display:flex;flex-direction:column;gap:8px;}
+.hub-past-item{display:flex;flex-direction:column;gap:3px;background:#fff;border:1px solid var(--border, #e5e1d4);border-left:3px solid;border-radius:8px;padding:10px 14px;}
+.hub-past-item .status-badge{align-self:flex-start;}
+.hub-past-what{font-weight:600;font-size:14.5px;}
+.hub-past-meta{font-size:12.5px;color:var(--muted);}

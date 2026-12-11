@@ -24,7 +24,7 @@ export type GroupedListing = Listing & {
 // convention (a date-only end landing exactly at midnight represents the
 // end of the previous day) is honoured the same way formatTimeRange() and
 // CalendarGrid's stopDateKeys() do.
-function rowEndKey(row: { start_time: string; end_time: string | null }): string {
+export function rowEndKey(row: { start_time: string; end_time: string | null }): string {
   const startKey = torontoDateKey(new Date(row.start_time));
   if (!row.end_time) return startKey;
   const end = new Date(row.end_time);

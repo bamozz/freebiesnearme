@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { createServerClient, LISTING_PUBLIC_COLUMNS } from '@/lib/supabase';
 import { CATEGORIES } from '@/lib/categories';
 import { CITIES } from '@/lib/cities';
-import { hubIndexable } from '@/lib/hub-live';
+import { ALWAYS_INDEXED, hubIndexable, recentEventCount } from '@/lib/hub-live';
 import { HUB_COPY } from '@/lib/hub-copy';
 import type { Listing } from '@/types/pseo_types';
 
@@ -25,6 +25,9 @@ function staticRoutes(): MetadataRoute.Sitemap {
   const root = { url: `${BASE_URL}/`, changeFrequency: 'daily' as const, priority: 1.0 };
   const cities = Object.keys(CITIES).flatMap((slug) => [
     { url: `${BASE_URL}/${slug}`, changeFrequency: 'daily' as const, priority: 1.0 },
+    { url: `${BASE_URL}/${slug}/free-things-to-do`, changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: `${BASE_URL}/${slug}/today`, changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: `${BASE_URL}/${slug}/this-weekend`, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${BASE_URL}/${slug}/calendar`, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${BASE_URL}/${slug}/submit`, changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${BASE_URL}/${slug}/advertise`, changeFrequency: 'monthly' as const, priority: 0.6 },
@@ -46,11 +49,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const supabase = createServerClient();
 
-    // The rows the hub pages themselves read: approved and active, every city.
+    // Every approved row, every city: the active ones are what the hub pages
+    // show, and the rest count towards the recurring-place rule.
     const { data, error } = await supabase
       .from('listings')
       .select(LISTING_PUBLIC_COLUMNS)
-      .eq('is_active', true)
       .eq('moderation_status', 'approved')
       .returns<Listing[]>();
     if (error) throw error;
@@ -71,23 +74,26 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     // A hub (category, neighbourhood or venue) goes in only when its page is
-    // indexable: at least MIN_INDEXABLE_LISTINGS listings that have not wrapped
-    // up, by the same rule the page uses for its robots tag (lib/hub-live.ts).
+    // indexable, by the same rule the page uses for its robots tag
+    // (hubIndexable in lib/hub-live.ts).
     // The map and changelog pages are noindex and stay out too.
     // lastModified is the time the newest listing was added to that hub
     // (listings.created_at), a real timestamp.
     const newestCreated = (rows: Listing[]) =>
       rows.reduce((max, row) => (row.created_at > max ? row.created_at : max), rows[0].created_at);
     const hubRoutes: MetadataRoute.Sitemap = [];
-    // Hubs with their own text are listed even when no listing is there yet.
-    const paths = new Set([...hubs.keys(), ...Object.keys(HUB_COPY)]);
+    // Hubs with their own text, and the always-indexed ones, are listed even
+    // when no listing is there yet.
+    const paths = new Set([...hubs.keys(), ...Object.keys(HUB_COPY), ...ALWAYS_INDEXED]);
     for (const path of paths) {
-      const rows = hubs.get(path) ?? [];
-      if (!CITIES[path.split('/')[0]]) continue;
-      if (!hubIndexable(rows, path.split('/')[1], path in HUB_COPY)) continue;
+      const allRows = hubs.get(path) ?? [];
+      const rows = allRows.filter((row) => row.is_active);
+      const [city, hub] = path.split('/');
+      if (!CITIES[city]) continue;
+      if (!hubIndexable(rows, hub, { city, hasCopy: path in HUB_COPY, recentEvents: recentEventCount(allRows) })) continue;
       hubRoutes.push({
         url: `${BASE_URL}/${path}`,
-        lastModified: rows.length ? new Date(newestCreated(rows)) : undefined,
+        lastModified: allRows.length ? new Date(newestCreated(allRows)) : undefined,
         changeFrequency: 'daily',
         priority: 0.8,
       });
