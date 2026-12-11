@@ -2208,18 +2208,20 @@ function imageCleared(url){
 }
 
 // Stock photos (/stock/stock-photos.json, stored on our own site) fill cards
-// that have no picture of their own. The card labels them "Stock photo" and the
+// that have no picture of their own: the card's own pick, else its category's. The card labels them "Stock photo" and the
 // credit line says they are not from the event; they never open in the lightbox.
 let STOCK_PHOTOS = {};
 async function loadStockPhotos(){
   try {
     const res = await fetch('/stock/stock-photos.json', { cache: 'no-cache' });
-    if (res.ok) STOCK_PHOTOS = (await res.json()).photos || {};
+    if (res.ok) STOCK_PHOTOS = await res.json();
   } catch (e) {}
 }
 function withStockPhoto(r){
   if (r.image_url) return r;
-  const s = STOCK_PHOTOS[r.city_slug + '|' + r.brand];
+  const themes = STOCK_PHOTOS.themes || {};
+  const pick = ((STOCK_PHOTOS.cards || {})[r.city_slug] || {})[r.brand] || (STOCK_PHOTOS.categories || {})[r.category_slug];
+  const s = pick && Object.prototype.hasOwnProperty.call(themes, pick) ? themes[pick] : null;
   if (!s || !/^\/stock\/[\w-]+\.jpg$/.test(s.file || '') || !/^https:\/\/unsplash\.com\//.test(s.source || '')) return r;
   return Object.assign({}, r, { image_url: s.file, image_source: s.source, image_author: s.author, image_licence: null, image_fit: null, image_stock: true, image_alt: s.alt || '' });
 }

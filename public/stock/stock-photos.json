@@ -1,13 +1,562 @@
 {
-  "note": "Stock photos shown on listing cards that have no picture of their own. Keyed by city slug and the listing's brand. Each one is labelled 'Stock photo' on the card and credited to its photographer. All are from Unsplash under the Unsplash License (free for commercial use, no credit required; we credit anyway), stored on our own site. A listing's own cleared picture always wins over these.",
-  "licence": "Unsplash License",
-  "licenceUrl": "https://unsplash.com/license",
-  "photos": {
-    "toronto|Dennis Lee Jazz Quartet": { "file": "/stock/jazz-saxophone.jpg", "author": "Jens Thekkeveettil", "source": "https://unsplash.com/photos/person-playing-saxophone-dBWvUqBoOU8", "alt": "Saxophone player on a lit stage" },
-    "toronto|Gingerbread Family Cookie Day": { "file": "/stock/gingerbread-cookies.jpg", "author": "Marnie Rochester", "source": "https://unsplash.com/photos/a-cookie-sheet-with-cut-out-ginger-cookies-on-it-KnX76qN-lHA", "alt": "Cut out gingerbread cookies on a baking sheet" },
-    "toronto|Bentway Skate Opening": { "file": "/stock/night-skating.jpg", "author": "Valentin", "source": "https://unsplash.com/photos/people-ice-skating-at-night-with-string-lights-ky3fP3nphrM", "alt": "People skating at night under string lights" },
-    "new-york|Bald Eagle Watch": { "file": "/stock/bald-eagle.jpg", "author": "Jonnelle Yankovich", "source": "https://unsplash.com/photos/a-bald-eagle-perched-on-a-tree-branch-Vocn2QV7Mtg", "alt": "Bald eagle perched on a branch" },
-    "new-york|Nature Wreath Making": { "file": "/stock/wreath-making.jpg", "author": "Hillary Ungson", "source": "https://unsplash.com/photos/woman-making-green-floral-wreath-on-table-y0VAG6tKjxU", "alt": "Hands making a green wreath on a table" },
-    "new-york|Scoop N Scootery Opening": { "file": "/stock/ice-cream-sundae.jpg", "author": "Omar Hakeem", "source": "https://unsplash.com/photos/a-decadent-ice-cream-sundae-with-chocolate-and-wafers-IsdL4-vMA3I", "alt": "Ice cream sundae with chocolate and wafers" }
+ "note": "Stock photos for listing cards that have no picture of their own, stored on our own site. 'cards' picks a theme for a listing by city slug and brand; 'categories' is the fallback for any other listing without a picture, so every card shows one. Each is labelled 'Stock photo' on the card and credited to its photographer. All are from Unsplash under the Unsplash License (free for commercial use, credit not required; we credit anyway). A listing's own cleared picture always wins.",
+ "licence": "Unsplash License",
+ "licenceUrl": "https://unsplash.com/license",
+ "themes": {
+  "3d-printer": {
+   "file": "/stock/3d-printer.jpg",
+   "author": "Osman Talha Dikyar",
+   "source": "https://unsplash.com/photos/NMCABEhN0RE",
+   "alt": "3D printer at work"
+  },
+  "art-supplies": {
+   "file": "/stock/art-supplies.jpg",
+   "author": "Compagnons",
+   "source": "https://unsplash.com/photos/75g4Xerf9H4",
+   "alt": "Colourful art supplies"
+  },
+  "bald-eagle": {
+   "file": "/stock/bald-eagle.jpg",
+   "author": "Jonnelle Yankovich",
+   "source": "https://unsplash.com/photos/Vocn2QV7Mtg",
+   "alt": "Bald eagle perched on a branch"
+  },
+  "balloon-dog": {
+   "file": "/stock/balloon-dog.jpg",
+   "author": "charlesdeluvio",
+   "source": "https://unsplash.com/photos/1uc_fc0ozuw",
+   "alt": "Blue balloon animal"
+  },
+  "bonfire": {
+   "file": "/stock/bonfire.jpg",
+   "author": "Mike Erskine",
+   "source": "https://unsplash.com/photos/S_VbdMTsdiA",
+   "alt": "Bonfire at night"
+  },
+  "book-candle": {
+   "file": "/stock/book-candle.jpg",
+   "author": "anotherxlife",
+   "source": "https://unsplash.com/photos/cAnUiVqBBUE",
+   "alt": "Open book beside a candle"
+  },
+  "books": {
+   "file": "/stock/books.jpg",
+   "author": "Kimberly Farmer",
+   "source": "https://unsplash.com/photos/lUaaKCUANVI",
+   "alt": "Stack of books"
+  },
+  "boulder": {
+   "file": "/stock/boulder.jpg",
+   "author": "Gildas Guillemot",
+   "source": "https://unsplash.com/photos/h60V6OUYLwg",
+   "alt": "Large boulder on a grassy hill"
+  },
+  "boulder-hill": {
+   "file": "/stock/boulder-hill.jpg",
+   "author": "Raphael Assouline",
+   "source": "https://unsplash.com/photos/Vat1dsrP5mw",
+   "alt": "Boulder perched on a hillside"
+  },
+  "burning-wood": {
+   "file": "/stock/burning-wood.jpg",
+   "author": "Maxim Tajer",
+   "source": "https://unsplash.com/photos/x3S1aGQNgro",
+   "alt": "Burning wood"
+  },
+  "camera": {
+   "file": "/stock/camera.jpg",
+   "author": "Lisa Amann",
+   "source": "https://unsplash.com/photos/6YX2n7eXb7o",
+   "alt": "Hands holding a camera"
+  },
+  "carolers": {
+   "file": "/stock/carolers.jpg",
+   "author": "Tim Mossholder",
+   "source": "https://unsplash.com/photos/Tv0lNzr4oyk",
+   "alt": "Carolers in costume singing outdoors"
+  },
+  "cello": {
+   "file": "/stock/cello.jpg",
+   "author": "Johanna Vogt",
+   "source": "https://unsplash.com/photos/H7kVzJgum3M",
+   "alt": "Cello close up"
+  },
+  "christmas-market": {
+   "file": "/stock/christmas-market.jpg",
+   "author": "cmophoto.net",
+   "source": "https://unsplash.com/photos/OEBeLcrzlaw",
+   "alt": "Christmas market lit up at night"
+  },
+  "christmas-market-2": {
+   "file": "/stock/christmas-market-2.jpg",
+   "author": "cmophoto.net",
+   "source": "https://unsplash.com/photos/_BI9XSA-BvQ",
+   "alt": "Christmas market stalls at night"
+  },
+  "christmas-market-3": {
+   "file": "/stock/christmas-market-3.jpg",
+   "author": "cmophoto.net",
+   "source": "https://unsplash.com/photos/xUg7Wn6bh4I",
+   "alt": "Lit Christmas market at night"
+  },
+  "christmas-tree": {
+   "file": "/stock/christmas-tree.jpg",
+   "author": "Tessa Rampersad",
+   "source": "https://unsplash.com/photos/5toRIWF2GUY",
+   "alt": "Decorated Christmas tree"
+  },
+  "clothing-rack": {
+   "file": "/stock/clothing-rack.jpg",
+   "author": "Alyssa Strohmann",
+   "source": "https://unsplash.com/photos/TS--uNw-JqE",
+   "alt": "Clothes on a rack"
+  },
+  "concert-crowd": {
+   "file": "/stock/concert-crowd.jpg",
+   "author": "Vishnu R Nair",
+   "source": "https://unsplash.com/photos/m1WZS5ye404",
+   "alt": "Crowd at a concert"
+  },
+  "concert-lights": {
+   "file": "/stock/concert-lights.jpg",
+   "author": "Nainoa Shizuru",
+   "source": "https://unsplash.com/photos/NcdG9mK3PBY",
+   "alt": "Concert crowd under stage lights"
+  },
+  "cooking": {
+   "file": "/stock/cooking.jpg",
+   "author": "Or Hakim",
+   "source": "https://unsplash.com/photos/S2Eql9vHN3o",
+   "alt": "Hands preparing food on a board"
+  },
+  "craft-supplies": {
+   "file": "/stock/craft-supplies.jpg",
+   "author": "Julia Taubitz",
+   "source": "https://unsplash.com/photos/K_BpdS338z4",
+   "alt": "Craft paper and supplies"
+  },
+  "cyanotype": {
+   "file": "/stock/cyanotype.jpg",
+   "author": "Siobhan Flannery",
+   "source": "https://unsplash.com/photos/H-Cj2QtX2o8",
+   "alt": "Cyanotype print of wildflowers"
+  },
+  "disco-ball": {
+   "file": "/stock/disco-ball.jpg",
+   "author": "Dustin Tramel",
+   "source": "https://unsplash.com/photos/jXkeRL4k6-g",
+   "alt": "Disco ball"
+  },
+  "evergreens": {
+   "file": "/stock/evergreens.jpg",
+   "author": "Irina Iriser",
+   "source": "https://unsplash.com/photos/q2_R3_MEmHY",
+   "alt": "Evergreen trees"
+  },
+  "fire-show": {
+   "file": "/stock/fire-show.jpg",
+   "author": "Akshaya Jayaprakash",
+   "source": "https://unsplash.com/photos/GonnLiHc0sI",
+   "alt": "Fire performers at night"
+  },
+  "frosted-trees": {
+   "file": "/stock/frosted-trees.jpg",
+   "author": "Maria Rodideal",
+   "source": "https://unsplash.com/photos/TU3hzs7K-pk",
+   "alt": "Frosted trees in winter"
+  },
+  "geometric-shapes": {
+   "file": "/stock/geometric-shapes.jpg",
+   "author": "Google DeepMind",
+   "source": "https://unsplash.com/photos/oUTugmSkagk",
+   "alt": "Colourful geometric shapes"
+  },
+  "gift-wrapping": {
+   "file": "/stock/gift-wrapping.jpg",
+   "author": "Mel Poole",
+   "source": "https://unsplash.com/photos/LUPXhXj2ip0",
+   "alt": "Gifts wrapped in brown paper"
+  },
+  "gifts": {
+   "file": "/stock/gifts.jpg",
+   "author": "freestocks",
+   "source": "https://unsplash.com/photos/PxM8aeJbzvk",
+   "alt": "Wrapped red gift with ribbon"
+  },
+  "gingerbread-cookies": {
+   "file": "/stock/gingerbread-cookies.jpg",
+   "author": "Marnie Rochester",
+   "source": "https://unsplash.com/photos/KnX76qN-lHA",
+   "alt": "Cut out gingerbread cookies on a baking sheet"
+  },
+  "hand-massage": {
+   "file": "/stock/hand-massage.jpg",
+   "author": "THLT LCX",
+   "source": "https://unsplash.com/photos/ubeslMfS1lk",
+   "alt": "Hand massage"
+  },
+  "harbor-seal": {
+   "file": "/stock/harbor-seal.jpg",
+   "author": "Keith Luke",
+   "source": "https://unsplash.com/photos/dKe9GgzS8Ek",
+   "alt": "Seal in the water"
+  },
+  "harp": {
+   "file": "/stock/harp.jpg",
+   "author": "Victor Serban",
+   "source": "https://unsplash.com/photos/0fl9EOrYgb8",
+   "alt": "Harp strings close up"
+  },
+  "holiday-crafts": {
+   "file": "/stock/holiday-crafts.jpg",
+   "author": "Kateryna Hliznitsova",
+   "source": "https://unsplash.com/photos/1gc_NPIeLxg",
+   "alt": "Holiday crafts on a table"
+  },
+  "holiday-lights": {
+   "file": "/stock/holiday-lights.jpg",
+   "author": "Akshat Jhunjhunwala",
+   "source": "https://unsplash.com/photos/vd4f6gzInT4",
+   "alt": "Holiday lights"
+  },
+  "holly": {
+   "file": "/stock/holly.jpg",
+   "author": "Anne Drotleff",
+   "source": "https://unsplash.com/photos/tKjAPP-vi5I",
+   "alt": "Holly with red berries"
+  },
+  "hot-chocolate": {
+   "file": "/stock/hot-chocolate.jpg",
+   "author": "Elena Leya",
+   "source": "https://unsplash.com/photos/NtmNhrdfs-o",
+   "alt": "Hot chocolate with marshmallows"
+  },
+  "ice-cream-sundae": {
+   "file": "/stock/ice-cream-sundae.jpg",
+   "author": "Omar Hakeem",
+   "source": "https://unsplash.com/photos/IsdL4-vMA3I",
+   "alt": "Ice cream sundae with chocolate and wafers"
+  },
+  "jazz-saxophone": {
+   "file": "/stock/jazz-saxophone.jpg",
+   "author": "Jens Thekkeveettil",
+   "source": "https://unsplash.com/photos/dBWvUqBoOU8",
+   "alt": "Saxophone player on a lit stage"
+  },
+  "lanterns": {
+   "file": "/stock/lanterns.jpg",
+   "author": "Jessica Kantak Bailey",
+   "source": "https://unsplash.com/photos/WIIsxb2J6lY",
+   "alt": "Paper lanterns glowing at night"
+  },
+  "loose-tea": {
+   "file": "/stock/loose-tea.jpg",
+   "author": "Alice Pasqual",
+   "source": "https://unsplash.com/photos/xdD-x2Y2SPI",
+   "alt": "Loose leaf tea on spoons"
+  },
+  "map-compass": {
+   "file": "/stock/map-compass.jpg",
+   "author": "Denise Jans",
+   "source": "https://unsplash.com/photos/J4coHtrn24A",
+   "alt": "Compass on a map"
+  },
+  "microphone": {
+   "file": "/stock/microphone.jpg",
+   "author": "Bogomil Mihaylov",
+   "source": "https://unsplash.com/photos/ekHSHvgr27k",
+   "alt": "Microphone on a stage"
+  },
+  "microphone-stage": {
+   "file": "/stock/microphone-stage.jpg",
+   "author": "Matthias Wagner",
+   "source": "https://unsplash.com/photos/QrqeusbpFMM",
+   "alt": "Microphone under stage lights"
+  },
+  "milk-cookies": {
+   "file": "/stock/milk-cookies.jpg",
+   "author": "Brian Suman",
+   "source": "https://unsplash.com/photos/vdbq-iiyvGY",
+   "alt": "Milk and cookies"
+  },
+  "night-skating": {
+   "file": "/stock/night-skating.jpg",
+   "author": "Valentin",
+   "source": "https://unsplash.com/photos/ky3fP3nphrM",
+   "alt": "People skating at night under string lights"
+  },
+  "night-sky": {
+   "file": "/stock/night-sky.jpg",
+   "author": "Phil Botha",
+   "source": "https://unsplash.com/photos/a0TJ3hy-UD8",
+   "alt": "Starry sky over a mountain"
+  },
+  "ornaments": {
+   "file": "/stock/ornaments.jpg",
+   "author": "Stephan H.",
+   "source": "https://unsplash.com/photos/lSTXJu-0Spo",
+   "alt": "Red ornaments on a snowy pine"
+  },
+  "outdoor-movie": {
+   "file": "/stock/outdoor-movie.jpg",
+   "author": "AWOL Vision Projector",
+   "source": "https://unsplash.com/photos/Uff2iGkpNs4",
+   "alt": "Outdoor movie screen at night"
+  },
+  "paris-night": {
+   "file": "/stock/paris-night.jpg",
+   "author": "Léonard Cotte",
+   "source": "https://unsplash.com/photos/R5scocnOOdM",
+   "alt": "Paris bridge lit at dusk"
+  },
+  "perfume": {
+   "file": "/stock/perfume.jpg",
+   "author": "Akhilesh Sharma",
+   "source": "https://unsplash.com/photos/vf6DtLlwjTk",
+   "alt": "Perfume bottle"
+  },
+  "pine-branches": {
+   "file": "/stock/pine-branches.jpg",
+   "author": "Artur Stanulevich",
+   "source": "https://unsplash.com/photos/78EiTnCtn5U",
+   "alt": "Pine branches close up"
+  },
+  "produce": {
+   "file": "/stock/produce.jpg",
+   "author": "nrd",
+   "source": "https://unsplash.com/photos/D6Tu_L3chLE",
+   "alt": "Fresh produce on shelves"
+  },
+  "roast-turkey": {
+   "file": "/stock/roast-turkey.jpg",
+   "author": "Claudio Schwarz",
+   "source": "https://unsplash.com/photos/4qJlXK4mYzU",
+   "alt": "Roast turkey on a table"
+  },
+  "rock-guitarist": {
+   "file": "/stock/rock-guitarist.jpg",
+   "author": "Hector Bermudez",
+   "source": "https://unsplash.com/photos/iIWDt0fXa84",
+   "alt": "Guitarist on stage"
+  },
+  "santa": {
+   "file": "/stock/santa.jpg",
+   "author": "Octavian Iordache",
+   "source": "https://unsplash.com/photos/V4lM6DxG99g",
+   "alt": "Santa Claus in a red suit"
+  },
+  "santa-lights": {
+   "file": "/stock/santa-lights.jpg",
+   "author": "Tim Mossholder",
+   "source": "https://unsplash.com/photos/egV4ig2ZhpA",
+   "alt": "Santa Claus among holiday lights"
+  },
+  "signet-ring": {
+   "file": "/stock/signet-ring.jpg",
+   "author": "Adam Hornyak",
+   "source": "https://unsplash.com/photos/YmFdZ8NkS2A",
+   "alt": "Gold signet ring on velvet"
+  },
+  "skincare": {
+   "file": "/stock/skincare.jpg",
+   "author": "Kelsey Curtis",
+   "source": "https://unsplash.com/photos/kD9qprR6HBI",
+   "alt": "Swatch of face cream"
+  },
+  "snow-tracks": {
+   "file": "/stock/snow-tracks.jpg",
+   "author": "Patrick Federi",
+   "source": "https://unsplash.com/photos/CysS7HYR0MU",
+   "alt": "Tracks in fresh snow"
+  },
+  "snowy-park-path": {
+   "file": "/stock/snowy-park-path.jpg",
+   "author": "Nida Oral",
+   "source": "https://unsplash.com/photos/Yn8NGX3QIgw",
+   "alt": "Snowy park path"
+  },
+  "snowy-pine": {
+   "file": "/stock/snowy-pine.jpg",
+   "author": "Klim Musalimov",
+   "source": "https://unsplash.com/photos/0HkJDM4y1Oo",
+   "alt": "Snow on pine branches"
+  },
+  "snowy-trail": {
+   "file": "/stock/snowy-trail.jpg",
+   "author": "Kevin Mueller",
+   "source": "https://unsplash.com/photos/GulQlC2BJVc",
+   "alt": "Snowy forest trail"
+  },
+  "stilt-walkers": {
+   "file": "/stock/stilt-walkers.jpg",
+   "author": "S O C I A L . C U T",
+   "source": "https://unsplash.com/photos/LQUgeJ_yaV0",
+   "alt": "Stilt walkers in costume"
+  },
+  "stone-fort": {
+   "file": "/stock/stone-fort.jpg",
+   "author": "Parth Bhavsar",
+   "source": "https://unsplash.com/photos/wCyMQY80-2Q",
+   "alt": "Old stone fort"
+  },
+  "taiko": {
+   "file": "/stock/taiko.jpg",
+   "author": "Tsuyoshi Kozu",
+   "source": "https://unsplash.com/photos/DSFO0Fv5R7U",
+   "alt": "Taiko drums"
+  },
+  "toy-train": {
+   "file": "/stock/toy-train.jpg",
+   "author": "Jim DeGrandis",
+   "source": "https://unsplash.com/photos/JoBUuTnnrbQ",
+   "alt": "Toy train under a Christmas tree"
+  },
+  "tree-lined-path": {
+   "file": "/stock/tree-lined-path.jpg",
+   "author": "Shojol Islam",
+   "source": "https://unsplash.com/photos/l0EFWnklv2I",
+   "alt": "Tree lined park path"
+  },
+  "watercolor": {
+   "file": "/stock/watercolor.jpg",
+   "author": "Greg Rosenke",
+   "source": "https://unsplash.com/photos/TMXIWZncTZU",
+   "alt": "Watercolour paint on paper"
+  },
+  "watercolor-wash": {
+   "file": "/stock/watercolor-wash.jpg",
+   "author": "Kseniya Lapteva",
+   "source": "https://unsplash.com/photos/kOajnscQxW8",
+   "alt": "Pale blue watercolour wash"
+  },
+  "winter-bird": {
+   "file": "/stock/winter-bird.jpg",
+   "author": "Amanda Frank",
+   "source": "https://unsplash.com/photos/DhPdWz6TLd8",
+   "alt": "Small bird on a winter branch"
+  },
+  "winter-forest": {
+   "file": "/stock/winter-forest.jpg",
+   "author": "Peteris Gertners",
+   "source": "https://unsplash.com/photos/XaxCqrJR8B8",
+   "alt": "Path through a winter forest"
+  },
+  "winter-stars": {
+   "file": "/stock/winter-stars.jpg",
+   "author": "Theo Eilertsen Photography",
+   "source": "https://unsplash.com/photos/iSq1GgbSuto",
+   "alt": "Snowy trees under a starry sky"
+  },
+  "wreath-making": {
+   "file": "/stock/wreath-making.jpg",
+   "author": "Hillary Ungson",
+   "source": "https://unsplash.com/photos/y0VAG6tKjxU",
+   "alt": "Hands making a green wreath on a table"
   }
+ },
+ "cards": {
+  "new-york": {
+   "Eilish Fragrance Sampling": "perfume",
+   "KOLLECTION K-Town Opening": "skincare",
+   "Valentino Beauty Pop-Up": "perfume",
+   "Advanced Firemaking Class": "bonfire",
+   "Animal Tracking Hike": "snow-tracks",
+   "Dry Brush Watercolor": "watercolor",
+   "Elf on the Shelf Craft": "craft-supplies",
+   "Holiday Tea Workshop": "loose-tea",
+   "Indigenous Art Workshop": "art-supplies",
+   "Map and Compass Workshop": "map-compass",
+   "Maple Street Wreath Workshop": "wreath-making",
+   "Nature Wreath Making": "wreath-making",
+   "Randall's Island Wreath Workshop": "wreath-making",
+   "Winter Solstice Wishes": "lanterns",
+   "Winter Survival Skills": "burning-wood",
+   "Winter Watercolor Class": "watercolor-wash",
+   "Bargemusic at the Boathouse": "cello",
+   "Polar Express at Wollman": "outdoor-movie",
+   "YPC Holiday Concert": "carolers",
+   "Emily in Paris Pop-Up": "paris-night",
+   "HubStack Signet Rings": "signet-ring",
+   "Teen Vogue Poster Signing": "clothing-rack",
+   "Highland Park Winter Fest": "christmas-tree",
+   "Williamsbridge Winter Wonderland": "holiday-lights",
+   "16 Handles Reopening": "ice-cream-sundae",
+   "Scoop N Scootery Opening": "ice-cream-sundae",
+   "Whole Foods Ridgewood": "produce",
+   "25 Days of Hogwarts": "book-candle",
+   "SharkNinja Holiday Pop-Up": "gifts",
+   "Animal Adaptations Hike": "snowy-trail",
+   "Bald Eagle Watch": "bald-eagle",
+   "Bryant Park Tour": "tree-lined-path",
+   "Central Park Bench Hike": "snowy-park-path",
+   "Christmas Bird Count": "winter-bird",
+   "Fort Totten Castle Tour": "stone-fort",
+   "Geminids Meteor Watch": "night-sky",
+   "Gilded Age Park Tour": "frosted-trees",
+   "Holiday Plants Ranger Walk": "holly",
+   "MoMath Free Play": "geometric-shapes",
+   "Orchard Beach Seal Walk": "harbor-seal",
+   "Pinetum Winter Tree ID": "snowy-pine",
+   "Prehistoric New York Walk": "boulder-hill",
+   "Queens Rocks Geology Walk": "boulder",
+   "Solstice Evergreen Hike": "evergreens",
+   "St. Nicholas Tree ID Walk": "pine-branches",
+   "Wonders of Winter Walk": "winter-forest",
+   "The Art of the Unwind": "hand-massage"
+  },
+  "toronto": {
+   "Cyanotype Workshop": "cyanotype",
+   "Gingerbread Family Cookie Day": "gingerbread-cookies",
+   "Holiday Card Making": "holiday-crafts",
+   "Holiday Paint n Sip": "watercolor-wash",
+   "Kids Ornament Decorating": "ornaments",
+   "Alpine Merry Sheep Choir": "carolers",
+   "Candy Cane Carolers": "carolers",
+   "Caribbean Christmas Mixtape": "concert-crowd",
+   "Dennis Lee Jazz Quartet": "jazz-saxophone",
+   "DJ Skate Night": "night-skating",
+   "Eunice Keitan Live": "microphone",
+   "Hala Circus Arts": "stilt-walkers",
+   "Holiday Jazz Concert": "jazz-saxophone",
+   "Illuminair Fire Show": "fire-show",
+   "J3M Holiday Disco": "disco-ball",
+   "McGregor Carollers": "carolers",
+   "RAW Taiko Drumming": "taiko",
+   "Solstice Harp Concert": "harp",
+   "Stoned and Rolling": "rock-guitarist",
+   "Under the Winter Sky": "winter-stars",
+   "Waterworks Sessions": "microphone-stage",
+   "SHEIN Box Santa": "gifts",
+   "Bentway Skate Opening": "night-skating",
+   "Holiday Fair in the Square": "christmas-market",
+   "Holiday Turkey Giveaway": "roast-turkey",
+   "Indigenous Fusion Cooking": "cooking",
+   "Milk and Cookies": "milk-cookies",
+   "STACKT Community Days": "hot-chocolate",
+   "Holiday Gift Wrapping": "gift-wrapping",
+   "Indigo Holiday Storytime": "books",
+   "Last Call Christmas Market": "christmas-market-2",
+   "Peak Week Christmas Market": "christmas-market-3",
+   "Redpath Express Train": "toy-train",
+   "Santa at Holiday Hills": "santa",
+   "Santa Portraits at STACKT": "santa-lights",
+   "STACKT Face Painting": "balloon-dog",
+   "3D Repair Design Class": "3d-printer",
+   "Àdìrẹ on Ice Artist Tour": "night-skating",
+   "City Hall Photowalk": "camera",
+   "Gingerbread Lane": "gingerbread-cookies"
+  }
+ },
+ "categories": {
+  "food-drink": "hot-chocolate",
+  "beauty": "skincare",
+  "fashion": "clothing-rack",
+  "tech": "3d-printer",
+  "wellness": "hand-massage",
+  "class-workshop": "craft-supplies",
+  "concert-screening": "concert-lights",
+  "festival": "holiday-lights",
+  "tour": "tree-lined-path",
+  "misc": "gifts"
+ }
 }
