@@ -428,3 +428,12 @@ footer{box-shadow:inset 0 3px 0 var(--city-primary);}
 .hub-past-meta{font-size:12.5px;color:var(--muted);}
 
 .hub-backlinks{margin:28px 0 0;}
+
+/* Breadcrumbs above the H1 (SEO brief P4.3): one small line, fixed height. */
+.crumbs{font-size:12.5px;line-height:18px;min-height:18px;margin:0 0 8px;color:var(--muted,#6b6b6b);}
+.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;}
+.crumbs li{display:inline;}
+.crumbs li + li::before{content:"›";margin:0 7px;opacity:.6;}
+.crumbs a{color:inherit;text-decoration:none;}
+.crumbs a:hover{text-decoration:underline;}
+.crumbs [aria-current]{color:var(--ink,#1a1a1a);font-weight:600;}

@@ -14,6 +14,7 @@ import { hubDescription, hubHeading } from '@/lib/hub-titles';
 import { groupListings } from '@/lib/group-listings';
 import VenueRecord, { venueRecordFor } from '@/app/components/VenueRecord';
 import { BOROUGHS, boroughsByArea } from '@/lib/areas';
+import Breadcrumbs, { cityCrumbs } from '@/app/components/Breadcrumbs';
 import { hubCopy } from '@/lib/hub-copy';
 import { withClearedImages } from '@/lib/image-hosts';
 import { assignStockPhotos } from '@/lib/stock-photos';
@@ -315,12 +316,19 @@ export default async function HubPage({ params }: Props) {
   // area's borough page (SEO brief P2.3).
   const borough = resolved.type === 'neighbourhood' && city === 'new-york' ? boroughsByArea(allRows).get(hub) : undefined;
   const boroughPage = BOROUGHS.find((b) => b.slug === borough && b.page);
+  // Home > City > (Borough >) Hub (SEO brief P4.3).
+  const crumbs = [
+    ...cityCrumbs(city, cityLabel),
+    ...(boroughPage ? [{ name: boroughPage.label, path: `/${city}/${boroughPage.slug}` }] : []),
+    { name: hubLabel, path: `/${city}/${hub}` },
+  ];
 
   return (
     <>
       {/* eslint-disable-next-line react/no-danger */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="hub-wrap">
+        <Breadcrumbs items={crumbs} />
         <h1 className="hub-title display">
           {heading ? (
             heading.h1

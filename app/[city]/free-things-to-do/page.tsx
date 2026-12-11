@@ -6,6 +6,7 @@ import { GUIDE_COPY } from '@/lib/city-guide-copy';
 import { loadCityListings } from '@/lib/city-guide';
 import { guideMetadata } from '@/lib/guide-metadata';
 import CityGuide, { type AreaGroup } from '@/app/components/CityGuide';
+import { SKATING_COPY, skatingIndexable } from '@/lib/skating';
 import { BOROUGHS, indexableAreas, loadAllCityRows } from '@/lib/areas';
 
 // /<city>/free-things-to-do: every live and upcoming listing of the city,
@@ -41,8 +42,11 @@ export default async function FreeThingsToDoPage({ params }: Props) {
     heading: c.id === 'misc' ? 'Other free things' : c.label,
     items: listings.filter((l) => l.category === c.id),
   }));
+  // The skating page (P4.2), linked while it is indexable.
+  const skatingLink = SKATING_COPY[city] && (await skatingIndexable(city)) ? [{ href: `/${city}/skating`, label: SKATING_COPY[city].title, key: 'skating' }] : [];
   return (
     <CityGuide
+      extraGuides={skatingLink}
       city={city}
       path="free-things-to-do"
       h1={copy.hubH1}

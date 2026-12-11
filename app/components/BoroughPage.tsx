@@ -9,7 +9,7 @@ import { BOROUGHS, boroughsByArea, loadAllCityRows, rowBorough, type Borough } f
 // every area page in it. A listing's borough comes from its address ZIP code,
 // or its area's borough when the address has none (lib/areas.ts).
 
-const COPY: Partial<Record<Borough, { title: string; h1: string; intro: string[] }>> = {
+const COPY: Partial<Record<Borough, { title: string; h1: string; intro: string[]; description?: string }>> = {
   manhattan: {
     title: 'Free Things to Do in Manhattan Today',
     h1: 'Free Things to Do in Manhattan',
@@ -24,12 +24,31 @@ const COPY: Partial<Record<Borough, { title: string; h1: string; intro: string[]
       'Free things to do in Brooklyn, checked by hand and updated every day: workshops, concerts, tours, festivals and brand pop ups, from Williamsburg and Greenpoint to Coney Island. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
     ],
   },
+  // P4.2: places named are from our own listings (Queens 13, the Bronx 15 in
+  // the 90 days to Dec 11 2026, counts in the P4 report).
+  queens: {
+    title: 'Free Things to Do in Queens Today',
+    h1: 'Free Things to Do in Queens',
+    description: 'Free events and things to do in Queens, New York: park walks and hikes, workshops, tours and seasonal events, updated every day.',
+    intro: [
+      'Free things to do in Queens, updated every day: guided walks and hikes in Cunningham Park, Forest Park and Alley Pond Park, workshops and crafts, a castle tour at Fort Totten, tree lightings and seasonal events. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
+    ],
+  },
+  bronx: {
+    title: 'Free Things to Do in the Bronx Today',
+    h1: 'Free Things to Do in the Bronx',
+    description: 'Free events and things to do in the Bronx, New York: nature walks, workshops, tree lightings and festivals, updated every day.',
+    intro: [
+      'Free things to do in the Bronx, updated every day: nature walks and workshops in Van Cortlandt Park, Pelham Bay Park, Crotona Park and Soundview Park, tree lightings, parades and seasonal festivals. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
+    ],
+  },
+
 };
 
 export function boroughMetadata(borough: Borough): Metadata {
   const copy = COPY[borough]!;
   const label = BOROUGHS.find((b) => b.slug === borough)!.label;
-  return guideMetadata('new-york', borough, copy.title, `Free events, samples and things to do in ${label}, New York, checked by hand and updated every day.`);
+  return guideMetadata('new-york', borough, copy.title, copy.description ?? `Free events, samples and things to do in ${label}, New York, checked by hand and updated every day.`);
 }
 
 export default async function BoroughPage({ borough }: { borough: Borough }) {

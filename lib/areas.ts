@@ -13,8 +13,8 @@ export type Borough = 'manhattan' | 'brooklyn' | 'queens' | 'bronx' | 'staten-is
 export const BOROUGHS: { slug: Borough; label: string; page: boolean }[] = [
   { slug: 'manhattan', label: 'Manhattan', page: true },
   { slug: 'brooklyn', label: 'Brooklyn', page: true },
-  { slug: 'queens', label: 'Queens', page: false },
-  { slug: 'bronx', label: 'The Bronx', page: false },
+  { slug: 'queens', label: 'Queens', page: true },
+  { slug: 'bronx', label: 'The Bronx', page: true },
   { slug: 'staten-island', label: 'Staten Island', page: false },
 ];
 

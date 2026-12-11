@@ -5,6 +5,7 @@ import { buildHubItemList } from '@/lib/jsonld';
 import type { GroupedListing } from '@/lib/group-listings';
 import ListingCard from '@/app/components/ListingCard';
 import SiteFooter from '@/app/components/SiteFooter';
+import Breadcrumbs, { cityCrumbs } from '@/app/components/Breadcrumbs';
 
 export type GuideSection = { heading: string | null; items: GroupedListing[] };
 export type AreaGroup = { heading: string; areas: { slug: string; label: string }[] };
@@ -13,7 +14,22 @@ export type AreaGroup = { heading: string; areas: { slug: string; label: string 
 const NYC_BOROUGH_GUIDES = [
   { href: '/new-york/manhattan', label: 'Free things to do in Manhattan', key: 'manhattan' },
   { href: '/new-york/brooklyn', label: 'Free things to do in Brooklyn', key: 'brooklyn' },
+  { href: '/new-york/queens', label: 'Free things to do in Queens', key: 'queens' },
+  { href: '/new-york/bronx', label: 'Free things to do in the Bronx', key: 'bronx' },
 ];
+
+// The breadcrumb name of each guide page (SEO brief P4.3).
+const CRUMB_NAMES: Record<string, string> = {
+  'free-things-to-do': 'Free things to do',
+  today: 'Today',
+  'this-week': 'This week',
+  'this-weekend': 'This weekend',
+  manhattan: 'Manhattan',
+  brooklyn: 'Brooklyn',
+  queens: 'Queens',
+  bronx: 'The Bronx',
+  skating: 'Skating',
+};
 
 // Layout shared by the city guide pages: H1, intro, listings in the raw HTML,
 // an empty state, links to the city's other guide, category and area pages,
@@ -30,6 +46,7 @@ export default async function CityGuide({
   showAllAreas = false,
   areaGroups,
   browseHeading,
+  extraGuides = [],
 }: {
   city: string;
   path: string;
@@ -43,6 +60,8 @@ export default async function CityGuide({
   // Replaces the default area line with grouped area links (P2.3).
   areaGroups?: AreaGroup[];
   browseHeading?: string;
+  // Extra links in the guide pill row, e.g. a seasonal page (P4.2).
+  extraGuides?: { href: string; label: string; key: string }[];
 }) {
   const cityConfig = getCity(city) as CityConfig;
   const isAndroid = /android/i.test((await headers()).get('user-agent') || '');
@@ -59,6 +78,7 @@ export default async function CityGuide({
     { href: `${base}/this-week`, label: 'Free things to do this week', key: 'this-week' },
     { href: `${base}/this-weekend`, label: 'Free events this weekend', key: 'this-weekend' },
     ...(city === 'new-york' ? NYC_BOROUGH_GUIDES : []),
+    ...extraGuides,
   ].filter((g) => g.key !== path);
 
   return (
@@ -66,6 +86,7 @@ export default async function CityGuide({
       {/* eslint-disable-next-line react/no-danger */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="hub-wrap">
+        <Breadcrumbs items={[...cityCrumbs(city, cityConfig.name), { name: CRUMB_NAMES[path] ?? h1, path: `/${city}/${path}` }]} />
         <h1 className="hub-title display">{h1}</h1>
         <div className="guide-intro">
           {intro.map((text, i) => (

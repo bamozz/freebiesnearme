@@ -4,6 +4,8 @@ import { CATEGORIES } from '@/lib/categories';
 import { CITIES } from '@/lib/cities';
 import { ALWAYS_INDEXED, hubIndexable, recentEventCount } from '@/lib/hub-live';
 import { HUB_COPY } from '@/lib/hub-copy';
+import { BOROUGHS } from '@/lib/areas';
+import { SKATING_RE } from '@/lib/skating';
 import type { Listing } from '@/types/pseo_types';
 
 const BASE_URL = 'https://www.freebiesnearme.app';
@@ -33,9 +35,9 @@ function staticRoutes(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/${slug}/submit`, changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${BASE_URL}/${slug}/advertise`, changeFrequency: 'monthly' as const, priority: 0.6 },
   ]);
-  // New York's borough pages (SEO brief P2.2).
-  const boroughs = ['manhattan', 'brooklyn'].map((b) => ({
-    url: `${BASE_URL}/new-york/${b}`,
+  // New York's borough pages (SEO brief P2.2 and P4.2).
+  const boroughs = BOROUGHS.filter((b) => b.page).map((b) => ({
+    url: `${BASE_URL}/new-york/${b.slug}`,
     changeFrequency: 'daily' as const,
     priority: 0.8,
   }));
@@ -104,6 +106,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: 'daily',
         priority: 0.8,
       });
+    }
+    // Skating pages (SEO brief P4.2): listed when indexable by the same rule.
+    for (const city of Object.keys(CITIES)) {
+      const all = (data ?? []).filter((row) => row.city_slug === city && SKATING_RE.test(`${row.what ?? ''} ${row.description ?? ''} ${row.brand}`));
+      if (!hubIndexable(all.filter((row) => row.is_active), 'skating', { city, hasCopy: false, recentEvents: recentEventCount(all) })) continue;
+      hubRoutes.push({ url: `${BASE_URL}/${city}/skating`, changeFrequency: 'daily', priority: 0.8 });
     }
     hubRoutes.sort((a, b) => a.url.localeCompare(b.url));
     routes.push(...hubRoutes);
