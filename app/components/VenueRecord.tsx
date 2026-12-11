@@ -15,7 +15,7 @@ const VENUES: Record<string, Venue> = {
     city: 'Toronto',
     name: 'Union Station',
     intro:
-      'Union Station is where Toronto commuters run into brand sampling most often in our listings. Brands set up in the station’s concourses and along the Front Street side, often at the sampling kiosks in the Bay and York concourses, and hand out drinks, snacks, skincare and other small samples to people passing through. Every giveaway we list here is free, with nothing to buy and no ticket needed. Many end when the samples run out, so it pays to check on the day and go early.',
+      'Union Station is where Toronto commuters run into brand sampling most often in our listings. Brands set up in the station’s concourses and hand out drinks, snacks, skincare and other small samples to people passing through. Every giveaway we list here is free, with nothing to buy and no ticket needed. Many end when the samples run out, so it pays to check on the day and go early.',
   },
 };
 
@@ -104,8 +104,9 @@ export default function VenueRecord({ record }: { record: VenueRecordData }) {
         {record.latest && <> The most recent was {record.latest.brand}, on {record.latest.date}.</>}
       </p>
       <p>
-        Every listing is checked against the brand’s or the organizer’s own announcement before it goes live, and it comes off
-        this page by itself once it has ended. When nothing is on, the page shows the last few giveaways here, so you can see what
+        Listings submitted through the site are screened automatically and approved by a person before they appear. Listings we
+        add from public event sources are checked by software and published without a separate review by a person. A listing
+        comes off this page by itself once it has ended. When nothing is on, the page shows the last few giveaways here, so you can see what
         usually turns up.
       </p>
       <p>

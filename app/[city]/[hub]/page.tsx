@@ -303,7 +303,10 @@ export default async function HubPage({ params }: Props) {
           )}
         </h1>
         <div className="hub-badges">
-          <span className="hub-freshness-badge">&#10003; Verified active today: {currentFullDate()}</span>
+          {/* "Verified active" only when something is live; an empty page says when it was checked. */}
+          <span className="hub-freshness-badge">
+            {items.length ? <>&#10003; Verified active today: {currentFullDate()}</> : <>Checked today: {currentFullDate()}</>}
+          </span>
           {hasLiveListing && (
             <a href={buildMapUrl(city, hub, resolved.type, hubLabel)} className="hub-map-cta">
               &#128506; View on map
