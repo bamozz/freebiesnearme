@@ -18,12 +18,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city } = await params;
   const copy = GUIDE_COPY[city];
   if (!getCity(city) || !copy) return {};
-  return guideMetadata(
-    city,
+  return guideMetadata(city,
     'free-things-to-do',
-    copy.hubTitle,
-    `Free things to do in ${copy.place}: samples, free food, classes, live music, tours and festivals, checked by hand and updated every day.`,
-  );
+    copy.hubTitle, copy.hubDescription);
 }
 
 export default async function FreeThingsToDoPage({ params }: Props) {

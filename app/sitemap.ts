@@ -27,6 +27,7 @@ function staticRoutes(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/${slug}`, changeFrequency: 'daily' as const, priority: 1.0 },
     { url: `${BASE_URL}/${slug}/free-things-to-do`, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${BASE_URL}/${slug}/today`, changeFrequency: 'daily' as const, priority: 0.9 },
+    { url: `${BASE_URL}/${slug}/this-week`, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${BASE_URL}/${slug}/this-weekend`, changeFrequency: 'daily' as const, priority: 0.9 },
     { url: `${BASE_URL}/${slug}/calendar`, changeFrequency: 'daily' as const, priority: 0.8 },
     { url: `${BASE_URL}/${slug}/submit`, changeFrequency: 'monthly' as const, priority: 0.5 },

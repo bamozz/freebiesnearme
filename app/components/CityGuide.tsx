@@ -56,7 +56,8 @@ export default async function CityGuide({
   const guides = [
     { href: `${base}/free-things-to-do`, label: `Free things to do in ${cityConfig.name}`, key: 'free-things-to-do' },
     { href: `${base}/today`, label: 'Free events today', key: 'today' },
-    { href: `${base}/this-weekend`, label: 'Free things to do this weekend', key: 'this-weekend' },
+    { href: `${base}/this-week`, label: 'Free things to do this week', key: 'this-week' },
+    { href: `${base}/this-weekend`, label: 'Free events this weekend', key: 'this-weekend' },
     ...(city === 'new-york' ? NYC_BOROUGH_GUIDES : []),
   ].filter((g) => g.key !== path);
 

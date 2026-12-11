@@ -17,6 +17,8 @@ const HUB_HEADINGS: Record<string, { title: string; h1: string }> = {
     title: 'Union Station Toronto Free Samples Today',
     h1: 'Free Samples at Union Station Toronto',
   },
+  // SEO brief P3.4: "Free Concerts and Movie Screenings in NYC" is 60 with the suffix, so "Film".
+  'new-york/concert-screening': { title: 'Free Concerts and Film Screenings in NYC', h1: 'Free Concerts and Movie Screenings in New York' },
   // SEO brief P2.1 (Dec 11 2026).
   'toronto/stackt-market': { title: 'Stackt Market Events and Free Pop Ups', h1: 'Free Events and Pop Ups at Stackt Market' },
   'toronto/harbourfront': { title: 'Free Events at Harbourfront Toronto', h1: 'Free Events at Harbourfront, Toronto' },

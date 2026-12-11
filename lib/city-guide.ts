@@ -26,7 +26,7 @@ export async function loadCityListings(city: string): Promise<GroupedListing[]> 
     .sort((a, b) => (a.groupStatus === b.groupStatus ? 0 : a.groupStatus === 'live' ? -1 : 1));
 }
 
-function addDays(key: string, days: number): string {
+export function addDays(key: string, days: number): string {
   const d = new Date(`${key}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + days);
   return d.toISOString().slice(0, 10);

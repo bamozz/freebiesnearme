@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { city } = await params;
   const copy = GUIDE_COPY[city];
   if (!getCity(city) || !copy) return {};
-  return guideMetadata(city, 'this-weekend', copy.weekendTitle, `Free events, samples and things to do in ${copy.place} this weekend, Friday to Sunday, checked by hand.`);
+  return guideMetadata(city, 'this-weekend', copy.weekendTitle, copy.weekendDescription);
 }
 
 export default async function ThisWeekendPage({ params }: Props) {
