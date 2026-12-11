@@ -58,13 +58,13 @@ export default async function CityGuide({
             <p key={i}>{text}</p>
           ))}
         </div>
-        <nav className="guide-links" aria-label="More guides">
+        <div className="guide-links" role="navigation" aria-label="More guides">
           {guides.map((g) => (
             <a key={g.key} href={g.href}>{g.label}</a>
           ))}
           <a href={`${base}/calendar`}>Calendar</a>
           <a href={`${base}/map`}>Map</a>
-        </nav>
+        </div>
 
         {shown.length === 0 ? (
           <>

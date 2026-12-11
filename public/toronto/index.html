@@ -204,8 +204,10 @@
   /* the city name never splits across lines */
   .hero h1 .city-name{white-space:nowrap;}
   .hero p{font-size:15.5px;line-height:1.5rem;color:var(--muted);max-width:640px;margin:0;}
-  .hero-guides{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13.5px;}
-  .hero-guides a{color:var(--city-primary-text);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+  /* Same look as the status filter pills (.status-chip). */
+  .hero-guides{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+  .hero-guides a{font-size:13px;font-weight:600;padding:7px 13px;border-radius:16px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;}
+  .hero-guides a:hover{border-color:var(--city-primary);color:var(--city-primary-text);}
   .hero p .hero-link{color:var(--city-primary-text);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
   .hero-stat{
     background:var(--paper-alt);border:1px solid var(--line);border-left:1.5px dashed #C9C2A6;border-radius:10px;
@@ -673,7 +675,7 @@
   <div>
     <h1 class="display">Free stuff and free things to do,<br> happening around <span class="city-name">Toronto</span> right now</h1>
     <p>Brands get found while hunters discover free things to try and do.<br> Browse what is on below, or <a class="hero-link" href="/toronto/advertise">advertise to get found</a>.</p>
-    <nav class="hero-guides" aria-label="Guides"><a href="/toronto/free-things-to-do">Free things to do in Toronto</a><a href="/toronto/today">Today</a><a href="/toronto/this-weekend">This weekend</a></nav>
+    <div class="hero-guides" role="navigation" aria-label="Guides"><a href="/toronto/free-things-to-do">Free things to do in Toronto</a><a href="/toronto/today">Today</a><a href="/toronto/this-weekend">This weekend</a></div>
   </div>
   <div class="hero-stat">
     <div class="num" id="liveCount">0</div>
