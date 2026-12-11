@@ -7,7 +7,7 @@ import { isSkating, SKATING_COPY, skatingIndexable } from '@/lib/skating';
 import CityGuide from '@/app/components/CityGuide';
 
 // /<city>/skating (SEO brief P4.2): live and upcoming skating listings. Indexed
-// by the hub rule: 2+ live listings, or 3+ skating events in the last 90 days.
+// only with 2+ live skating listings (lib/skating.ts).
 export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ city: string }> };

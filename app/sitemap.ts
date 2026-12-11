@@ -5,7 +5,7 @@ import { CITIES } from '@/lib/cities';
 import { ALWAYS_INDEXED, hubIndexable, recentEventCount } from '@/lib/hub-live';
 import { HUB_COPY } from '@/lib/hub-copy';
 import { BOROUGHS } from '@/lib/areas';
-import { SKATING_RE } from '@/lib/skating';
+import { SKATING_RE, skatingRowsIndexable } from '@/lib/skating';
 import type { Listing } from '@/types/pseo_types';
 
 const BASE_URL = 'https://www.freebiesnearme.app';
@@ -110,7 +110,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Skating pages (SEO brief P4.2): listed when indexable by the same rule.
     for (const city of Object.keys(CITIES)) {
       const all = (data ?? []).filter((row) => row.city_slug === city && SKATING_RE.test(`${row.what ?? ''} ${row.description ?? ''} ${row.brand}`));
-      if (!hubIndexable(all.filter((row) => row.is_active), 'skating', { city, hasCopy: false, recentEvents: recentEventCount(all) })) continue;
+      if (!skatingRowsIndexable(city, all)) continue;
       hubRoutes.push({ url: `${BASE_URL}/${city}/skating`, changeFrequency: 'daily', priority: 0.8 });
     }
     hubRoutes.sort((a, b) => a.url.localeCompare(b.url));

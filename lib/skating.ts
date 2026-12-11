@@ -1,6 +1,6 @@
 import type { Listing } from '@/types/pseo_types';
 import { loadAllCityRows } from '@/lib/areas';
-import { hubIndexable, recentEventCount } from '@/lib/hub-live';
+import { hubIndexable } from '@/lib/hub-live';
 
 // Skating listings (SEO brief P4.2): a listing whose name, short line or
 // description mentions skating or a skate (skate, skates, skating). "Rink" on
@@ -30,9 +30,13 @@ export const SKATING_COPY: Record<string, { title: string; h1: string; descripti
   },
 };
 
-// Same rule as every hub: 2+ live skating listings, or 3+ skating events
-// starting in the last 90 days (the recurring rule).
+// Indexed only with 2+ live skating listings (SEO P4 fix): the 90 day
+// recurring rule is off here, so a skating page with one card left drops to
+// noindex and out of the sitemap, and comes back by itself when 2 are live.
+export function skatingRowsIndexable(city: string, rows: Listing[]): boolean {
+  return hubIndexable(rows.filter((r) => r.is_active), 'skating', { city, hasCopy: false, recentEvents: 0 });
+}
+
 export async function skatingIndexable(city: string): Promise<boolean> {
-  const all = (await loadAllCityRows(city)).filter(isSkating);
-  return hubIndexable(all.filter((r) => r.is_active), 'skating', { city, hasCopy: false, recentEvents: recentEventCount(all) });
+  return skatingRowsIndexable(city, (await loadAllCityRows(city)).filter(isSkating));
 }
