@@ -7,6 +7,13 @@ import ListingCard from '@/app/components/ListingCard';
 import SiteFooter from '@/app/components/SiteFooter';
 
 export type GuideSection = { heading: string | null; items: GroupedListing[] };
+export type AreaGroup = { heading: string; areas: { slug: string; label: string }[] };
+
+// New York's borough pages, linked from every New York guide.
+const NYC_BOROUGH_GUIDES = [
+  { href: '/new-york/manhattan', label: 'Free things to do in Manhattan', key: 'manhattan' },
+  { href: '/new-york/brooklyn', label: 'Free things to do in Brooklyn', key: 'brooklyn' },
+];
 
 // Layout shared by the city guide pages: H1, intro, listings in the raw HTML,
 // an empty state, links to the city's other guide, category and area pages,
@@ -21,6 +28,8 @@ export default async function CityGuide({
   fallback,
   fallbackHeading,
   showAllAreas = false,
+  areaGroups,
+  browseHeading,
 }: {
   city: string;
   path: string;
@@ -31,6 +40,9 @@ export default async function CityGuide({
   fallback?: GroupedListing[];
   fallbackHeading?: string;
   showAllAreas?: boolean;
+  // Replaces the default area line with grouped area links (P2.3).
+  areaGroups?: AreaGroup[];
+  browseHeading?: string;
 }) {
   const cityConfig = getCity(city) as CityConfig;
   const isAndroid = /android/i.test((await headers()).get('user-agent') || '');
@@ -45,6 +57,7 @@ export default async function CityGuide({
     { href: `${base}/free-things-to-do`, label: `Free things to do in ${cityConfig.name}`, key: 'free-things-to-do' },
     { href: `${base}/today`, label: 'Free events today', key: 'today' },
     { href: `${base}/this-weekend`, label: 'Free things to do this weekend', key: 'this-weekend' },
+    ...(city === 'new-york' ? NYC_BOROUGH_GUIDES : []),
   ].filter((g) => g.key !== path);
 
   return (
@@ -96,7 +109,7 @@ export default async function CityGuide({
         )}
 
         <section className="hub-about guide-browse">
-          <h2>Browse free things to do in {cityConfig.name}</h2>
+          <h2>{browseHeading ?? `Browse free things to do in ${cityConfig.name}`}</h2>
           <p>
             <strong>By category:</strong>{' '}
             {CATEGORIES.filter((c) => c.slug !== 'misc').map((c, i, arr) => (
@@ -106,7 +119,22 @@ export default async function CityGuide({
               </span>
             ))}
           </p>
-          <p>
+          {areaGroups ? (
+            areaGroups
+              .filter((g) => g.areas.length > 0)
+              .map((g) => (
+                <p key={g.heading}>
+                  <strong>{g.heading}:</strong>{' '}
+                  {g.areas.map((n, i, arr) => (
+                    <span key={n.slug}>
+                      <a href={`${base}/${n.slug}`}>{n.label}</a>
+                      {i < arr.length - 1 ? ', ' : ''}
+                    </span>
+                  ))}
+                </p>
+              ))
+          ) : (
+            <p>
             <strong>By {areaWord}:</strong>{' '}
             {areas.map((n, i, arr) => (
               <span key={n.slug}>
@@ -115,6 +143,7 @@ export default async function CityGuide({
               </span>
             ))}
           </p>
+          )}
         </section>
       </div>
       <SiteFooter city={city} categories={CATEGORIES} neighbourhoods={popularNeighbourhoods(cityConfig)} />

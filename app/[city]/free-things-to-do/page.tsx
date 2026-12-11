@@ -5,7 +5,8 @@ import { CATEGORIES } from '@/lib/categories';
 import { GUIDE_COPY } from '@/lib/city-guide-copy';
 import { loadCityListings } from '@/lib/city-guide';
 import { guideMetadata } from '@/lib/guide-metadata';
-import CityGuide from '@/app/components/CityGuide';
+import CityGuide, { type AreaGroup } from '@/app/components/CityGuide';
+import { BOROUGHS, indexableAreas, loadAllCityRows } from '@/lib/areas';
 
 // /<city>/free-things-to-do: every live and upcoming listing of the city,
 // grouped by category, in the raw HTML (SEO brief P1.3).
@@ -29,7 +30,16 @@ export default async function FreeThingsToDoPage({ params }: Props) {
   const { city } = await params;
   const copy = GUIDE_COPY[city];
   if (!getCity(city) || !copy) notFound();
-  const listings = await loadCityListings(city);
+  const [listings, allRows] = await Promise.all([loadCityListings(city), loadAllCityRows(city)]);
+  // Every indexable area and venue page of the city (P2.3), by borough in New York.
+  const areas = indexableAreas(city, allRows);
+  const areaGroups: AreaGroup[] =
+    city === 'new-york'
+      ? [
+          ...BOROUGHS.map((b) => ({ heading: b.label, areas: areas.filter((a) => a.borough === b.slug) })),
+          { heading: 'Across the city', areas: areas.filter((a) => !a.borough) },
+        ]
+      : [{ heading: 'By neighbourhood and venue', areas }];
   const sections = CATEGORIES.map((c) => ({
     heading: c.id === 'misc' ? 'Other free things' : c.label,
     items: listings.filter((l) => l.category === c.id),
@@ -42,7 +52,7 @@ export default async function FreeThingsToDoPage({ params }: Props) {
       intro={copy.hubIntro}
       sections={sections}
       emptyText="Nothing listed right now. New listings are added every day, so check back soon."
-      showAllAreas
+      areaGroups={areaGroups}
     />
   );
 }

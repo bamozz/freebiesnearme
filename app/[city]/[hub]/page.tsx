@@ -13,6 +13,7 @@ import { hubIndexable, liveHubListings, recentEventCount } from '@/lib/hub-live'
 import { hubHeading } from '@/lib/hub-titles';
 import { groupListings } from '@/lib/group-listings';
 import VenueRecord, { venueRecordFor } from '@/app/components/VenueRecord';
+import { BOROUGHS, boroughsByArea } from '@/lib/areas';
 import { hubCopy } from '@/lib/hub-copy';
 import { withClearedImages } from '@/lib/image-hosts';
 import { assignStockPhotos } from '@/lib/stock-photos';
@@ -288,6 +289,10 @@ export default async function HubPage({ params }: Props) {
   const about = hubCopy(city, hub);
   const heading = hubHeading(cityConfig, hub, resolved.type);
   const record = venueRecordFor(city, hub, allRows);
+  // Links back to the city's free things to do hub and, in New York, to the
+  // area's borough page (SEO brief P2.3).
+  const borough = resolved.type === 'neighbourhood' && city === 'new-york' ? boroughsByArea(allRows).get(hub) : undefined;
+  const boroughPage = BOROUGHS.find((b) => b.slug === borough && b.page);
 
   return (
     <>
@@ -344,6 +349,15 @@ export default async function HubPage({ params }: Props) {
               <ListingCard key={listing.id} listing={listing} cityConfig={cityConfig} isAndroid={isAndroid} />
             ))}
           </ul>
+        )}
+
+        {resolved.type === 'neighbourhood' && (
+          <div className="guide-links hub-backlinks" role="navigation" aria-label="More free things to do">
+            <a href={`/${city}/free-things-to-do`}>Free things to do in {cityConfig.name}</a>
+            {boroughPage && <a href={`/${city}/${boroughPage.slug}`}>Free things to do in {boroughPage.label}</a>}
+            <a href={`/${city}/today`}>Today</a>
+            <a href={`/${city}/this-weekend`}>This weekend</a>
+          </div>
         )}
 
         {record && <VenueRecord record={record} />}

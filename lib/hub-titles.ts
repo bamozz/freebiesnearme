@@ -17,6 +17,23 @@ const HUB_HEADINGS: Record<string, { title: string; h1: string }> = {
     title: 'Union Station Toronto Free Samples Today',
     h1: 'Free Samples at Union Station Toronto',
   },
+  // SEO brief P2.1 (Dec 11 2026).
+  'toronto/stackt-market': { title: 'Stackt Market Events and Free Pop Ups', h1: 'Free Events and Pop Ups at Stackt Market' },
+  'toronto/harbourfront': { title: 'Free Events at Harbourfront Toronto', h1: 'Free Events at Harbourfront, Toronto' },
+  'toronto/the-well': { title: 'The Well Toronto Events and Free Samples', h1: 'Free Events and Samples at The Well, Toronto' },
+  'toronto/sankofa-square': { title: 'Sankofa Square Events Today, Free', h1: 'Free Events at Sankofa Square, Toronto' },
+  'toronto/cf-eaton-centre': { title: 'Eaton Centre Events and Free Samples', h1: 'Free Events and Samples at CF Eaton Centre' },
+  'toronto/nathan-phillips-square': { title: 'Nathan Phillips Square Events Today', h1: 'Free Events at Nathan Phillips Square' },
+  'toronto/yorkville': { title: 'Free Things to Do in Yorkville Today', h1: 'Free Things to Do in Yorkville, Toronto' },
+  'toronto/fort-york': { title: 'Fort York Events Today, Free', h1: 'Free Events at Fort York, Toronto' },
+  'new-york/soho': { title: 'Free Things to Do in SoHo NYC Today', h1: 'Free Things to Do in SoHo, New York' },
+  'new-york/harlem': { title: 'Free Events in Harlem Today', h1: 'Free Events in Harlem, New York' },
+  'new-york/bryant-park': { title: 'Bryant Park Events Today, Free', h1: 'Free Events at Bryant Park, New York' },
+  'new-york/brooklyn-bridge-park': { title: 'Brooklyn Bridge Park Events Today, Free', h1: 'Free Events at Brooklyn Bridge Park' },
+  'new-york/williamsburg': { title: 'Free Events in Williamsburg Brooklyn', h1: 'Free Events in Williamsburg, Brooklyn' },
+  'new-york/hudson-yards': { title: 'Hudson Yards Events Today, Free', h1: 'Free Events at Hudson Yards, New York' },
+  'new-york/central-park': { title: 'Free Central Park Events Today', h1: 'Free Events in Central Park, New York' },
+  'new-york/rockefeller-center': { title: 'Rockefeller Center Events Today, Free', h1: 'Free Events at Rockefeller Center' },
 };
 
 export function hubHeading(city: CityConfig, hub: string, type: 'category' | 'neighbourhood'): { title: string; h1: string } | null {

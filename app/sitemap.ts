@@ -32,6 +32,12 @@ function staticRoutes(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/${slug}/submit`, changeFrequency: 'monthly' as const, priority: 0.5 },
     { url: `${BASE_URL}/${slug}/advertise`, changeFrequency: 'monthly' as const, priority: 0.6 },
   ]);
+  // New York's borough pages (SEO brief P2.2).
+  const boroughs = ['manhattan', 'brooklyn'].map((b) => ({
+    url: `${BASE_URL}/new-york/${b}`,
+    changeFrequency: 'daily' as const,
+    priority: 0.8,
+  }));
   // Sitewide pages have one address for every city.
   const sitewide = [
     { url: `${BASE_URL}/about`, changeFrequency: 'monthly' as const, priority: 0.5 },
@@ -40,7 +46,7 @@ function staticRoutes(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly' as const, priority: 0.2 },
     { url: `${BASE_URL}/terms`, changeFrequency: 'yearly' as const, priority: 0.2 },
   ];
-  return [root, ...cities, ...sitewide];
+  return [root, ...cities, ...boroughs, ...sitewide];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
