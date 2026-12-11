@@ -309,6 +309,8 @@
     border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
   }
   .card-media[data-image]{cursor:pointer;}
+  .card-media.stock{position:relative;}
+  .stock-badge{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:9px;background:rgba(21,27,33,.72);color:#fff;pointer-events:none;}
   .card-media img{width:100%;height:100%;object-fit:cover;display:block;}
   /* listings.image_fit: "contain" shows the whole picture (text overlays,
      book covers); "left" anchors the square crop to the left edge, where
@@ -1012,6 +1014,7 @@ function licenceUrl(name){
   return null;
 }
 function creditHtml(r){
+  if (r && r.image_stock) return '<div class="photo-credit">Stock photo, not from this event: ' + escHtml(r.image_author) + ' on <a href="' + safeHref(r.image_source) + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">Unsplash</a>.</div>';
   if (!hasLicenceRecord(r)) return '';
   const lic = String(r.image_licence).trim();
   const url = licenceUrl(lic);
@@ -1691,7 +1694,9 @@ function renderList(){
     card.innerHTML = `
       ${ev.sponsored ? '<div class="sponsored-flag">Sponsored</div>' : ''}
       <div class="card-main${ev.image_url ? '' : ' no-media'}">
-        ${ev.image_url
+        ${ev.image_stock
+          ? `<div class="card-media stock"><img src="${escHtml(ev.image_url)}" alt="${escHtml((ev.image_alt ? ev.image_alt + ', ' : '') + 'stock photo, not from this event')}" loading="lazy"><span class="stock-badge">Stock photo</span></div>`
+          : ev.image_url
           ? `<div class="card-media" data-image="${escHtml(ev.image_url)}" data-insta="${escHtml(ev.insta_url)}" data-image-source="${escHtml(ev.image_source)}" data-fit="${escHtml(ev.image_fit)}"${creditAttrs(ev)}${ev.image_fit === 'contain' ? ` style="background:${catColor[ev.cat]}1F"` : ''}><img src="${escHtml(ev.image_url)}" alt="${escHtml(buildImageAlt(ev))}" loading="lazy"></div>`
           : ''}
         <div class="card-content">
@@ -2164,6 +2169,8 @@ function transformGroup(rows){
     image_licence: primary.image_licence,
     image_author: primary.image_author,
     image_fit: primary.image_fit,
+    image_stock: primary.image_stock,
+    image_alt: primary.image_alt,
     insta_url: primary.insta_url,
     signup_url: primary.signup_url,
   };
@@ -2194,6 +2201,23 @@ function imageCleared(url){
   } catch (e) { return false; }
 }
 
+// Stock photos (/stock/stock-photos.json, stored on our own site) fill cards
+// that have no picture of their own. The card labels them "Stock photo" and the
+// credit line says they are not from the event; they never open in the lightbox.
+let STOCK_PHOTOS = {};
+async function loadStockPhotos(){
+  try {
+    const res = await fetch('/stock/stock-photos.json', { cache: 'no-cache' });
+    if (res.ok) STOCK_PHOTOS = (await res.json()).photos || {};
+  } catch (e) {}
+}
+function withStockPhoto(r){
+  if (r.image_url) return r;
+  const s = STOCK_PHOTOS[r.city_slug + '|' + r.brand];
+  if (!s || !/^\/stock\/[\w-]+\.jpg$/.test(s.file || '') || !/^https:\/\/unsplash\.com\//.test(s.source || '')) return r;
+  return Object.assign({}, r, { image_url: s.file, image_source: s.source, image_author: s.author, image_licence: null, image_fit: null, image_stock: true, image_alt: s.alt || '' });
+}
+
 // Public columns only: never select('*'), so a private column added later
 // (like the submitter's email) is never sent to browsers.
 const LISTING_COLUMNS = 'id,brand,category,neighbourhood,address,lat,lng,what,description,start_time,end_time,claimed_count,total_count,sponsored,submitted_by,moderation_status,created_at,image_url,image_source,image_fit,insta_url,group_id,signup_url,city_slug,category_slug,neighbourhood_slug,is_active,image_licence,image_author';
@@ -2201,11 +2225,12 @@ async function loadListings(){
   const [{ data, error }] = await Promise.all([
     sb.from('listings').select(LISTING_COLUMNS).eq('city_slug', 'toronto').eq('moderation_status', 'approved').eq('is_active', true),
     loadImageHosts(),
+    loadStockPhotos(),
   ]);
   if (error) return false;
   rawListingRows = data.map(r => imageCleared(r.image_url) ? r
     : hasLicenceRecord(r) ? (/BY-SA/i.test(r.image_licence) ? Object.assign({}, r, { image_fit: 'contain' }) : r)
-    : Object.assign({}, r, { image_url: null }));
+    : Object.assign({}, r, { image_url: null })).map(withStockPhoto);
   events = groupRows(rawListingRows).map(transformGroup);
   return true;
 }

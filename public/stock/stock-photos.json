@@ -1,0 +1,13 @@
+{
+  "note": "Stock photos shown on listing cards that have no picture of their own. Keyed by city slug and the listing's brand. Each one is labelled 'Stock photo' on the card and credited to its photographer. All are from Unsplash under the Unsplash License (free for commercial use, no credit required; we credit anyway), stored on our own site. A listing's own cleared picture always wins over these.",
+  "licence": "Unsplash License",
+  "licenceUrl": "https://unsplash.com/license",
+  "photos": {
+    "toronto|Dennis Lee Jazz Quartet": { "file": "/stock/jazz-saxophone.jpg", "author": "Jens Thekkeveettil", "source": "https://unsplash.com/photos/person-playing-saxophone-dBWvUqBoOU8", "alt": "Saxophone player on a lit stage" },
+    "toronto|Gingerbread Family Cookie Day": { "file": "/stock/gingerbread-cookies.jpg", "author": "Marnie Rochester", "source": "https://unsplash.com/photos/a-cookie-sheet-with-cut-out-ginger-cookies-on-it-KnX76qN-lHA", "alt": "Cut out gingerbread cookies on a baking sheet" },
+    "toronto|Bentway Skate Opening": { "file": "/stock/night-skating.jpg", "author": "Valentin", "source": "https://unsplash.com/photos/people-ice-skating-at-night-with-string-lights-ky3fP3nphrM", "alt": "People skating at night under string lights" },
+    "new-york|Bald Eagle Watch": { "file": "/stock/bald-eagle.jpg", "author": "Jonnelle Yankovich", "source": "https://unsplash.com/photos/a-bald-eagle-perched-on-a-tree-branch-Vocn2QV7Mtg", "alt": "Bald eagle perched on a branch" },
+    "new-york|Nature Wreath Making": { "file": "/stock/wreath-making.jpg", "author": "Hillary Ungson", "source": "https://unsplash.com/photos/woman-making-green-floral-wreath-on-table-y0VAG6tKjxU", "alt": "Hands making a green wreath on a table" },
+    "new-york|Scoop N Scootery Opening": { "file": "/stock/ice-cream-sundae.jpg", "author": "Omar Hakeem", "source": "https://unsplash.com/photos/a-decadent-ice-cream-sundae-with-chocolate-and-wafers-IsdL4-vMA3I", "alt": "Ice cream sundae with chocolate and wafers" }
+  }
+}
