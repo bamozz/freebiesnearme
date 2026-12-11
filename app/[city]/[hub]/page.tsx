@@ -286,7 +286,9 @@ export default async function HubPage({ params }: Props) {
   const cityLabel = cityConfig.name;
   const hubUrl = `https://www.freebiesnearme.app/${city}/${hub}`;
   const jsonLd = buildHubItemList(items, hubLabel, hubUrl);
-  const about = hubCopy(city, hub);
+  // A place with the evergreen venue section (VenueRecord) shows only that: its
+  // older hub text carried claims not taken from our data (SEO brief P2 fix).
+  const about = venueRecordFor(city, hub, allRows) ? null : hubCopy(city, hub);
   const heading = hubHeading(cityConfig, hub, resolved.type);
   const record = venueRecordFor(city, hub, allRows);
   // Links back to the city's free things to do hub and, in New York, to the

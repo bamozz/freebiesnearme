@@ -15,7 +15,7 @@ export type GuideCopy = {
 
 export const GUIDE_COPY: Record<string, GuideCopy> = {
   toronto: {
-    hubTitle: 'Free Things to Do in Toronto, Updated Daily',
+    hubTitle: 'Free Things to Do in Toronto Today',
     hubH1: 'Free Things to Do in Toronto',
     hubIntro: [
       'Freebies Near Me lists free things to do in Toronto, checked by hand and updated every day. You will find brand pop ups with free samples, free food and drink, classes and workshops, live music and screenings, guided tours and festivals across old Toronto, York and East York.',
