@@ -1,5 +1,5 @@
 {
- "note": "Stock photos for listing cards that have no picture of their own, stored on our own site. 'cards' picks a theme for a listing by city slug and brand; 'categories' is the fallback for any other listing without a picture, so every card shows one. Each is labelled 'Stock photo' on the card and credited to its photographer. All are from Unsplash under the Unsplash License (free for commercial use, credit not required; we credit anyway). A listing's own cleared picture always wins.",
+ "note": "Stock photos for listing cards that have no picture of their own, stored on our own site. 'cards' picks a theme for a listing by city slug and brand; 'categories' lists fallbacks in order for any other listing without a picture, then 'fallback'; the page never shows the same photo on two cards. Each is labelled 'Stock photo' on the card and credited to its photographer. All are from Unsplash under the Unsplash License (free for commercial use, credit not required; we credit anyway). A listing's own cleared picture always wins.",
  "licence": "Unsplash License",
  "licenceUrl": "https://unsplash.com/license",
  "themes": {
@@ -14,6 +14,12 @@
    "author": "Compagnons",
    "source": "https://unsplash.com/photos/75g4Xerf9H4",
    "alt": "Colourful art supplies"
+  },
+  "autumn-path": {
+   "file": "/stock/autumn-path.jpg",
+   "author": "Thiébaud Faix",
+   "source": "https://unsplash.com/photos/Hgsk9BQ4s70",
+   "alt": "Path through autumn trees"
   },
   "bald-eagle": {
    "file": "/stock/bald-eagle.jpg",
@@ -81,6 +87,12 @@
    "source": "https://unsplash.com/photos/H7kVzJgum3M",
    "alt": "Cello close up"
   },
+  "choir-music": {
+   "file": "/stock/choir-music.jpg",
+   "author": "David Beale",
+   "source": "https://unsplash.com/photos/gOsGgt4olNs",
+   "alt": "Singers holding sheet music"
+  },
   "christmas-market": {
    "file": "/stock/christmas-market.jpg",
    "author": "cmophoto.net",
@@ -123,6 +135,12 @@
    "source": "https://unsplash.com/photos/NcdG9mK3PBY",
    "alt": "Concert crowd under stage lights"
   },
+  "confetti": {
+   "file": "/stock/confetti.jpg",
+   "author": "Damiano Lingauri",
+   "source": "https://unsplash.com/photos/uW_oj3jOPRg",
+   "alt": "Confetti"
+  },
   "cooking": {
    "file": "/stock/cooking.jpg",
    "author": "Or Hakim",
@@ -134,6 +152,12 @@
    "author": "Julia Taubitz",
    "source": "https://unsplash.com/photos/K_BpdS338z4",
    "alt": "Craft paper and supplies"
+  },
+  "cupcakes": {
+   "file": "/stock/cupcakes.jpg",
+   "author": "luisana zerpa",
+   "source": "https://unsplash.com/photos/MJPr6nOdppw",
+   "alt": "Cupcake with frosting"
   },
   "cyanotype": {
    "file": "/stock/cyanotype.jpg",
@@ -147,17 +171,41 @@
    "source": "https://unsplash.com/photos/jXkeRL4k6-g",
    "alt": "Disco ball"
   },
+  "door-wreath": {
+   "file": "/stock/door-wreath.jpg",
+   "author": "Al Elmes",
+   "source": "https://unsplash.com/photos/qO86_0lkjDc",
+   "alt": "Wreath on a front door"
+  },
+  "double-bass": {
+   "file": "/stock/double-bass.jpg",
+   "author": "Ben Wicks",
+   "source": "https://unsplash.com/photos/RUuI9QQjqZo",
+   "alt": "Double bass close up"
+  },
   "evergreens": {
    "file": "/stock/evergreens.jpg",
    "author": "Irina Iriser",
    "source": "https://unsplash.com/photos/q2_R3_MEmHY",
    "alt": "Evergreen trees"
   },
+  "ferris-wheel": {
+   "file": "/stock/ferris-wheel.jpg",
+   "author": "Nelly Antoniadou",
+   "source": "https://unsplash.com/photos/ljqnY2f7qX8",
+   "alt": "Ferris wheel lit at night"
+  },
   "fire-show": {
    "file": "/stock/fire-show.jpg",
    "author": "Akshaya Jayaprakash",
    "source": "https://unsplash.com/photos/GonnLiHc0sI",
    "alt": "Fire performers at night"
+  },
+  "fireworks": {
+   "file": "/stock/fireworks.jpg",
+   "author": "Ray Hennessy",
+   "source": "https://unsplash.com/photos/gdTxVSAE5sk",
+   "alt": "Fireworks over water"
   },
   "frosted-trees": {
    "file": "/stock/frosted-trees.jpg",
@@ -188,6 +236,12 @@
    "author": "Marnie Rochester",
    "source": "https://unsplash.com/photos/KnX76qN-lHA",
    "alt": "Cut out gingerbread cookies on a baking sheet"
+  },
+  "gingerbread-house": {
+   "file": "/stock/gingerbread-house.jpg",
+   "author": "Ksenia Yakovleva",
+   "source": "https://unsplash.com/photos/2deJb8E9hTk",
+   "alt": "Gingerbread house"
   },
   "hand-massage": {
    "file": "/stock/hand-massage.jpg",
@@ -237,17 +291,41 @@
    "source": "https://unsplash.com/photos/IsdL4-vMA3I",
    "alt": "Ice cream sundae with chocolate and wafers"
   },
+  "ice-skates": {
+   "file": "/stock/ice-skates.jpg",
+   "author": "Maksim Zinchenko",
+   "source": "https://unsplash.com/photos/54d6BG0ZtLs",
+   "alt": "Ice skates"
+  },
   "jazz-saxophone": {
    "file": "/stock/jazz-saxophone.jpg",
    "author": "Jens Thekkeveettil",
    "source": "https://unsplash.com/photos/dBWvUqBoOU8",
    "alt": "Saxophone player on a lit stage"
   },
+  "knit-scarves": {
+   "file": "/stock/knit-scarves.jpg",
+   "author": "Jordan Bigelow",
+   "source": "https://unsplash.com/photos/pYYSOBjg6CI",
+   "alt": "Folded knit scarves"
+  },
   "lanterns": {
    "file": "/stock/lanterns.jpg",
    "author": "Jessica Kantak Bailey",
    "source": "https://unsplash.com/photos/WIIsxb2J6lY",
    "alt": "Paper lanterns glowing at night"
+  },
+  "latte-art": {
+   "file": "/stock/latte-art.jpg",
+   "author": "Fahmi Fakhrudin",
+   "source": "https://unsplash.com/photos/nzyzAUsbV0M",
+   "alt": "Latte art being poured"
+  },
+  "lipstick-swatches": {
+   "file": "/stock/lipstick-swatches.jpg",
+   "author": "Ashley Piszek",
+   "source": "https://unsplash.com/photos/crSkE1CKQL0",
+   "alt": "Lipstick swatches"
   },
   "loose-tea": {
    "file": "/stock/loose-tea.jpg",
@@ -278,6 +356,18 @@
    "author": "Brian Suman",
    "source": "https://unsplash.com/photos/vdbq-iiyvGY",
    "alt": "Milk and cookies"
+  },
+  "museum-hall": {
+   "file": "/stock/museum-hall.jpg",
+   "author": "Elizabeth George",
+   "source": "https://unsplash.com/photos/E_evIcvACS8",
+   "alt": "Museum gallery hall"
+  },
+  "nail-polish": {
+   "file": "/stock/nail-polish.jpg",
+   "author": "majed swan",
+   "source": "https://unsplash.com/photos/dMSyx-_yAOU",
+   "alt": "Nail polish bottles"
   },
   "night-skating": {
    "file": "/stock/night-skating.jpg",
@@ -315,11 +405,35 @@
    "source": "https://unsplash.com/photos/vf6DtLlwjTk",
    "alt": "Perfume bottle"
   },
+  "perfume-stone": {
+   "file": "/stock/perfume-stone.jpg",
+   "author": "Content Pixie",
+   "source": "https://unsplash.com/photos/nyz9sKkvBbA",
+   "alt": "Perfume bottle on stones"
+  },
   "pine-branches": {
    "file": "/stock/pine-branches.jpg",
    "author": "Artur Stanulevich",
    "source": "https://unsplash.com/photos/78EiTnCtn5U",
    "alt": "Pine branches close up"
+  },
+  "pine-cones": {
+   "file": "/stock/pine-cones.jpg",
+   "author": "Dušan veverkolog",
+   "source": "https://unsplash.com/photos/Nd90_wSTazo",
+   "alt": "Pine cone on a branch"
+  },
+  "popcorn": {
+   "file": "/stock/popcorn.jpg",
+   "author": "Pylz Works",
+   "source": "https://unsplash.com/photos/ViI6qkoRfNA",
+   "alt": "Popcorn"
+  },
+  "pottery": {
+   "file": "/stock/pottery.jpg",
+   "author": "Tuan Nguyen",
+   "source": "https://unsplash.com/photos/AoK5czX05sw",
+   "alt": "Hands shaping clay"
   },
   "produce": {
    "file": "/stock/produce.jpg",
@@ -350,6 +464,12 @@
    "author": "Tim Mossholder",
    "source": "https://unsplash.com/photos/egV4ig2ZhpA",
    "alt": "Santa Claus among holiday lights"
+  },
+  "sheep-in-snow": {
+   "file": "/stock/sheep-in-snow.jpg",
+   "author": "Duncan McNab",
+   "source": "https://unsplash.com/photos/jdO0rTWzDRI",
+   "alt": "Sheep standing in snow"
   },
   "signet-ring": {
    "file": "/stock/signet-ring.jpg",
@@ -387,6 +507,18 @@
    "source": "https://unsplash.com/photos/GulQlC2BJVc",
    "alt": "Snowy forest trail"
   },
+  "soft-serve": {
+   "file": "/stock/soft-serve.jpg",
+   "author": "Hasmik Ghazaryan Olson",
+   "source": "https://unsplash.com/photos/_aKVju4x-n4",
+   "alt": "Soft serve in a cup"
+  },
+  "spa-stones": {
+   "file": "/stock/spa-stones.jpg",
+   "author": "HUUM",
+   "source": "https://unsplash.com/photos/Ow830BlnHCI",
+   "alt": "Warm stones"
+  },
   "stilt-walkers": {
    "file": "/stock/stilt-walkers.jpg",
    "author": "S O C I A L . C U T",
@@ -405,6 +537,12 @@
    "source": "https://unsplash.com/photos/DSFO0Fv5R7U",
    "alt": "Taiko drums"
   },
+  "theatre-seats": {
+   "file": "/stock/theatre-seats.jpg",
+   "author": "Denise Jans",
+   "source": "https://unsplash.com/photos/OaVJQZ-nFD0",
+   "alt": "Red theatre seats"
+  },
   "toy-train": {
    "file": "/stock/toy-train.jpg",
    "author": "Jim DeGrandis",
@@ -416,6 +554,12 @@
    "author": "Shojol Islam",
    "source": "https://unsplash.com/photos/l0EFWnklv2I",
    "alt": "Tree lined park path"
+  },
+  "turntables": {
+   "file": "/stock/turntables.jpg",
+   "author": "Romina veliz",
+   "source": "https://unsplash.com/photos/DGKJzOmjyS4",
+   "alt": "DJ turntables under coloured lights"
   },
   "watercolor": {
    "file": "/stock/watercolor.jpg",
@@ -452,11 +596,23 @@
    "author": "Hillary Ungson",
    "source": "https://unsplash.com/photos/y0VAG6tKjxU",
    "alt": "Hands making a green wreath on a table"
+  },
+  "yarn": {
+   "file": "/stock/yarn.jpg",
+   "author": "Margarida Afonso",
+   "source": "https://unsplash.com/photos/ahMCpXdUjv0",
+   "alt": "Balls of yarn"
+  },
+  "yoga-mats": {
+   "file": "/stock/yoga-mats.jpg",
+   "author": "Tuaans",
+   "source": "https://unsplash.com/photos/YmaOkRjoBVc",
+   "alt": "Rolled yoga mats"
   }
  },
  "cards": {
   "new-york": {
-   "Eilish Fragrance Sampling": "perfume",
+   "Eilish Fragrance Sampling": "perfume-stone",
    "KOLLECTION K-Town Opening": "skincare",
    "Valentino Beauty Pop-Up": "perfume",
    "Advanced Firemaking Class": "bonfire",
@@ -466,9 +622,9 @@
    "Holiday Tea Workshop": "loose-tea",
    "Indigenous Art Workshop": "art-supplies",
    "Map and Compass Workshop": "map-compass",
-   "Maple Street Wreath Workshop": "wreath-making",
+   "Maple Street Wreath Workshop": "door-wreath",
    "Nature Wreath Making": "wreath-making",
-   "Randall's Island Wreath Workshop": "wreath-making",
+   "Randall's Island Wreath Workshop": "pine-cones",
    "Winter Solstice Wishes": "lanterns",
    "Winter Survival Skills": "burning-wood",
    "Winter Watercolor Class": "watercolor-wash",
@@ -480,7 +636,7 @@
    "Teen Vogue Poster Signing": "clothing-rack",
    "Highland Park Winter Fest": "christmas-tree",
    "Williamsbridge Winter Wonderland": "holiday-lights",
-   "16 Handles Reopening": "ice-cream-sundae",
+   "16 Handles Reopening": "soft-serve",
    "Scoop N Scootery Opening": "ice-cream-sundae",
    "Whole Foods Ridgewood": "produce",
    "25 Days of Hogwarts": "book-candle",
@@ -510,17 +666,17 @@
    "Holiday Card Making": "holiday-crafts",
    "Holiday Paint n Sip": "watercolor-wash",
    "Kids Ornament Decorating": "ornaments",
-   "Alpine Merry Sheep Choir": "carolers",
+   "Alpine Merry Sheep Choir": "sheep-in-snow",
    "Candy Cane Carolers": "carolers",
    "Caribbean Christmas Mixtape": "concert-crowd",
    "Dennis Lee Jazz Quartet": "jazz-saxophone",
-   "DJ Skate Night": "night-skating",
+   "DJ Skate Night": "turntables",
    "Eunice Keitan Live": "microphone",
    "Hala Circus Arts": "stilt-walkers",
-   "Holiday Jazz Concert": "jazz-saxophone",
+   "Holiday Jazz Concert": "double-bass",
    "Illuminair Fire Show": "fire-show",
    "J3M Holiday Disco": "disco-ball",
-   "McGregor Carollers": "carolers",
+   "McGregor Carollers": "choir-music",
    "RAW Taiko Drumming": "taiko",
    "Solstice Harp Concert": "harp",
    "Stoned and Rolling": "rock-guitarist",
@@ -542,21 +698,80 @@
    "Santa Portraits at STACKT": "santa-lights",
    "STACKT Face Painting": "balloon-dog",
    "3D Repair Design Class": "3d-printer",
-   "Àdìrẹ on Ice Artist Tour": "night-skating",
+   "Àdìrẹ on Ice Artist Tour": "ice-skates",
    "City Hall Photowalk": "camera",
-   "Gingerbread Lane": "gingerbread-cookies"
+   "Gingerbread Lane": "gingerbread-house"
   }
  },
  "categories": {
-  "food-drink": "hot-chocolate",
-  "beauty": "skincare",
-  "fashion": "clothing-rack",
-  "tech": "3d-printer",
-  "wellness": "hand-massage",
-  "class-workshop": "craft-supplies",
-  "concert-screening": "concert-lights",
-  "festival": "holiday-lights",
-  "tour": "tree-lined-path",
-  "misc": "gifts"
- }
+  "food-drink": [
+   "hot-chocolate",
+   "cupcakes",
+   "latte-art",
+   "popcorn",
+   "produce"
+  ],
+  "beauty": [
+   "skincare",
+   "lipstick-swatches",
+   "nail-polish",
+   "perfume",
+   "perfume-stone"
+  ],
+  "fashion": [
+   "clothing-rack",
+   "knit-scarves",
+   "signet-ring"
+  ],
+  "tech": [
+   "3d-printer",
+   "camera",
+   "geometric-shapes"
+  ],
+  "wellness": [
+   "hand-massage",
+   "yoga-mats",
+   "spa-stones",
+   "loose-tea"
+  ],
+  "class-workshop": [
+   "craft-supplies",
+   "pottery",
+   "yarn",
+   "art-supplies"
+  ],
+  "concert-screening": [
+   "concert-lights",
+   "theatre-seats",
+   "microphone-stage",
+   "popcorn"
+  ],
+  "festival": [
+   "holiday-lights",
+   "fireworks",
+   "confetti",
+   "ferris-wheel"
+  ],
+  "tour": [
+   "tree-lined-path",
+   "museum-hall",
+   "autumn-path",
+   "frosted-trees"
+  ],
+  "misc": [
+   "gifts",
+   "confetti",
+   "ferris-wheel"
+  ]
+ },
+ "fallback": [
+  "confetti",
+  "fireworks",
+  "ferris-wheel",
+  "holiday-lights",
+  "museum-hall",
+  "autumn-path",
+  "theatre-seats",
+  "latte-art"
+ ]
 }

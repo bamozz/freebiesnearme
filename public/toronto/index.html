@@ -2211,13 +2211,32 @@ async function loadStockPhotos(){
     if (res.ok) STOCK_PHOTOS = await res.json();
   } catch (e) {}
 }
-function withStockPhoto(r){
-  if (r.image_url) return r;
+// No photo appears on two cards: each card's own pick goes first, then cards
+// without one take the first unused photo from their category's list, then the
+// general list. Rows of the same event share one photo.
+function assignStockPhotos(rows){
   const themes = STOCK_PHOTOS.themes || {};
-  const pick = ((STOCK_PHOTOS.cards || {})[r.city_slug] || {})[r.brand] || (STOCK_PHOTOS.categories || {})[r.category_slug];
-  const s = pick && Object.prototype.hasOwnProperty.call(themes, pick) ? themes[pick] : null;
-  if (!s || !/^\/stock\/[\w-]+\.jpg$/.test(s.file || '') || !/^https:\/\/unsplash\.com\//.test(s.source || '')) return r;
-  return Object.assign({}, r, { image_url: s.file, image_source: s.source, image_author: s.author, image_licence: null, image_fit: null, image_stock: true, image_alt: s.alt || '' });
+  const ok = (t) => !!t && Object.prototype.hasOwnProperty.call(themes, t)
+    && /^\/stock\/[\w-]+\.jpg$/.test(themes[t].file || '') && /^https:\/\/unsplash\.com\//.test(themes[t].source || '');
+  const picks = new Map(), used = new Set();
+  const cards = STOCK_PHOTOS.cards || {};
+  rows.forEach(r => {
+    if (r.image_url || picks.has(r.brand)) return;
+    const t = (cards[r.city_slug] || {})[r.brand];
+    if (ok(t) && !used.has(t)){ picks.set(r.brand, t); used.add(t); }
+  });
+  rows.slice().sort((a, b) => String(a.id).localeCompare(String(b.id))).forEach(r => {
+    if (r.image_url || picks.has(r.brand)) return;
+    const pool = ((STOCK_PHOTOS.categories || {})[r.category_slug] || []).concat(STOCK_PHOTOS.fallback || [], Object.keys(themes));
+    const t = pool.find(x => ok(x) && !used.has(x));
+    if (t){ picks.set(r.brand, t); used.add(t); }
+  });
+  return rows.map(r => {
+    const t = r.image_url ? null : picks.get(r.brand);
+    if (!t) return r;
+    const s = themes[t];
+    return Object.assign({}, r, { image_url: s.file, image_source: s.source, image_author: s.author, image_licence: null, image_fit: null, image_stock: true, image_alt: s.alt || '' });
+  });
 }
 
 // Public columns only: never select('*'), so a private column added later
@@ -2232,7 +2251,8 @@ async function loadListings(){
   if (error) return false;
   rawListingRows = data.map(r => imageCleared(r.image_url) ? r
     : hasLicenceRecord(r) ? (/BY-SA/i.test(r.image_licence) ? Object.assign({}, r, { image_fit: 'contain' }) : r)
-    : Object.assign({}, r, { image_url: null })).map(withStockPhoto);
+    : Object.assign({}, r, { image_url: null }));
+  rawListingRows = assignStockPhotos(rawListingRows);
   events = groupRows(rawListingRows).map(transformGroup);
   return true;
 }
