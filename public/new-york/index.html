@@ -310,7 +310,7 @@
   }
   .card-media[data-image]{cursor:pointer;}
   .card-media.stock{position:relative;}
-  .stock-badge{position:absolute;left:6px;bottom:6px;font-size:10px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:9px;background:rgba(21,27,33,.72);color:#fff;pointer-events:none;}
+  .stock-badge{position:absolute;right:5px;bottom:5px;font-size:9px;font-weight:500;letter-spacing:.02em;line-height:1;padding:3px 5px;border-radius:4px;background:rgba(255,255,255,.7);color:rgba(21,27,33,.7);pointer-events:none;}
   .card-media img{width:100%;height:100%;object-fit:cover;display:block;}
   /* listings.image_fit: "contain" shows the whole picture (text overlays,
      book covers); "left" anchors the square crop to the left edge, where
@@ -1701,7 +1701,7 @@ function renderList(){
       ${ev.sponsored ? '<div class="sponsored-flag">Sponsored</div>' : ''}
       <div class="card-main${ev.image_url ? '' : ' no-media'}">
         ${ev.image_stock
-          ? `<div class="card-media stock"><img src="${escHtml(ev.image_url)}" alt="${escHtml((ev.image_alt ? ev.image_alt + ', ' : '') + 'stock photo, not from this event')}" loading="lazy"><span class="stock-badge">Stock photo</span></div>`
+          ? `<div class="card-media stock"><img src="${escHtml(ev.image_url)}" alt="${escHtml((ev.image_alt ? ev.image_alt + ', ' : '') + 'stock photo, not from this event')}" loading="lazy"><span class="stock-badge">Stock</span></div>`
           : ev.image_url
           ? `<div class="card-media" data-image="${escHtml(ev.image_url)}" data-insta="${escHtml(ev.insta_url)}" data-image-source="${escHtml(ev.image_source)}" data-fit="${escHtml(ev.image_fit)}"${creditAttrs(ev)}${ev.image_fit === 'contain' ? ` style="background:${catColor[ev.cat]}1F"` : ''}><img src="${escHtml(ev.image_url)}" alt="${escHtml(buildImageAlt(ev))}" loading="lazy"></div>`
           : ''}
