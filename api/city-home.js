@@ -37,7 +37,7 @@ function when(row, tz) {
 
 function renderList(rows, tz) {
   if (!rows.length) {
-    return '<div style="font-size:13.5px;color:#6B7280;padding:20px 4px;">No free events are listed right now. New listings are added every day.</div>';
+    return '<div style="font-size:13.5px;color:#6B7280;padding:20px 4px;">No free events are listed right now. New listings are added often.</div>';
   }
   const items = rows.slice(0, MAX_ITEMS).map((r) => {
     const meta = esc(r.neighbourhood || r.address || '');
