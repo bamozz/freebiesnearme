@@ -52,7 +52,7 @@ export default async function FreeThingsToDoPage({ params }: Props) {
       h1={copy.hubH1}
       intro={copy.hubIntro}
       sections={sections}
-      emptyText="Nothing listed right now. New listings are added every day, so check back soon."
+      emptyText="Nothing listed right now. New listings are added often, so check back soon."
       areaGroups={areaGroups}
     />
   );

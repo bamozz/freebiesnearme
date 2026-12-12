@@ -18,7 +18,7 @@ Freebies Near Me helps people find free things to try and do, such as product sa
 - A listing counts as free only if no purchase is needed to get the freebie or take part.
 - Each listing shows what it is, where, when, and whether it is live now or coming up.
 - Neighbourhood and category pages group listings, for example /toronto/yorkville or /new-york/food-drink.
-- Listings are updated daily and expired ones are removed.
+- Expired listings are removed every day, and new ones are added often.
 
 ## Contact
 - Feedback and corrections: https://www.freebiesnearme.app/feedback

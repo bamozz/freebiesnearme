@@ -29,17 +29,17 @@ const COPY: Partial<Record<Borough, { title: string; h1: string; intro: string[]
   queens: {
     title: 'Free Things to Do in Queens Today',
     h1: 'Free Things to Do in Queens',
-    description: 'Free events and things to do in Queens, New York: park walks and hikes, workshops, tours and seasonal events, updated every day.',
+    description: 'Free events and things to do in Queens, New York: park walks and hikes, workshops, tours and seasonal events, updated often.',
     intro: [
-      'Free things to do in Queens, updated every day: guided walks and hikes in Cunningham Park, Forest Park and Alley Pond Park, workshops and crafts, a castle tour at Fort Totten, tree lightings and seasonal events. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
+      'Free things to do in Queens, updated often: guided walks and hikes in Cunningham Park, Forest Park and Alley Pond Park, workshops and crafts, a castle tour at Fort Totten, tree lightings and seasonal events. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
     ],
   },
   bronx: {
     title: 'Free Things to Do in the Bronx Today',
     h1: 'Free Things to Do in the Bronx',
-    description: 'Free events and things to do in the Bronx, New York: nature walks, workshops, tree lightings and festivals, updated every day.',
+    description: 'Free events and things to do in the Bronx, New York: nature walks, workshops, tree lightings and festivals, updated often.',
     intro: [
-      'Free things to do in the Bronx, updated every day: nature walks and workshops in Van Cortlandt Park, Pelham Bay Park, Crotona Park and Soundview Park, tree lightings, parades and seasonal festivals. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
+      'Free things to do in the Bronx, updated often: nature walks and workshops in Van Cortlandt Park, Pelham Bay Park, Crotona Park and Soundview Park, tree lightings, parades and seasonal festivals. Everything here is free to attend and needs no paid ticket, though some events ask you to register first.',
     ],
   },
 

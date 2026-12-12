@@ -22,7 +22,7 @@ export type GuideCopy = {
 export const GUIDE_COPY: Record<string, GuideCopy> = {
   toronto: {
     hubTitle: 'Free Things to Do in Toronto',
-    hubDescription: 'Free things to do in Toronto, updated daily: brand pop ups and samples, free food, classes, concerts, tours and festivals.',
+    hubDescription: 'Free things to do in Toronto, updated often: brand pop ups and samples, free food, classes, concerts, tours and festivals.',
     hubH1: 'Free Things to Do in Toronto',
     hubIntro: [
       'Freebies Near Me lists free things to do in Toronto, checked before they go live and updated often. You will find brand pop ups with free samples, free food and drink, classes and workshops, live music and screenings, guided tours and festivals across old Toronto, York and East York.',
@@ -40,8 +40,8 @@ export const GUIDE_COPY: Record<string, GuideCopy> = {
     place: 'Toronto',
   },
   'new-york': {
-    hubTitle: 'Free Things to Do in NYC, Updated Daily',
-    hubDescription: 'Free things to do in New York City, updated daily: brand pop ups and samples, free food, classes, concerts, tours and festivals.',
+    hubTitle: 'Free Things to Do in NYC',
+    hubDescription: 'Free things to do in New York City, updated often: brand pop ups and samples, free food, classes, concerts, tours and festivals.',
     hubH1: 'Free Things to Do in New York City',
     hubIntro: [
       'Freebies Near Me lists free things to do in New York City, checked before they go live and updated often. You will find brand pop ups with free samples, free food and drinks, classes and workshops, live music and screenings, guided tours and festivals across the five boroughs.',

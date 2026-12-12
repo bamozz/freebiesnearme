@@ -17,14 +17,14 @@ export const SKATING_COPY: Record<string, { title: string; h1: string; descripti
   toronto: {
     title: 'Free Skating in Toronto',
     h1: 'Free Skating in Toronto',
-    description: 'Free skating events in Toronto: skate nights, rink openings and winter festivals with skating, from our own listings, updated daily.',
+    description: 'Free skating events in Toronto: skate nights, rink openings and winter festivals with skating, from our own listings, updated often.',
     intro:
       'Free skating events in Toronto: skate nights with live DJs, rink and skate trail openings, and winter festivals with skating. Recent listings have been at the Bentway Skate Trail, the Harbourfront Centre rink, Nathan Phillips Square and the Coca-Cola Coliseum. Each card has the date, the place and a link to the organizer.',
   },
   'new-york': {
     title: 'Free Ice Skating in NYC',
     h1: 'Free Ice Skating in New York City',
-    description: 'Free ice skating events in New York City: rink openings and winter festivals with skating, from our own listings, updated daily.',
+    description: 'Free ice skating events in New York City: rink openings and winter festivals with skating, from our own listings, updated often.',
     intro:
       'Free ice skating events in New York City: rink opening days and winter festivals with skating. Recent listings include free skating on opening day at Roebling Rink in Brooklyn Bridge Park, pop up skating at the Highland Park Winter Fest and the Bryant Park tree lighting, with public skating after the show. Each card has the date, the place and a link to the organizer.',
   },
