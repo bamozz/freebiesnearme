@@ -777,6 +777,15 @@
   .tab-item{gap:3px;}
   .tab-item .tab-icon{width:56px;height:30px;border-radius:15px;align-items:center;justify-content:center;font-size:20px;}
   .tab-item.on .tab-icon{background:#FDEEE2;}
+
+  /* ===== Wider page, and the map gets half of it ===== */
+  .nav-inner,.hero,.search-wrap,.filters,.filter-drawer,.hero-guides,.layout,.city-about,.footer-inner,.install-banner-inner{max-width:1440px;}
+  @media (min-width:921px){
+    .layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;}
+    .list-scroll{gap:18px;}
+    #map{height:min(calc(100vh - 116px),820px);}
+  }
+  @media (min-width:921px) and (max-width:1140px){.layout{grid-template-columns:340px minmax(0,1fr);}}
 </style>
 </head>
 <body>
@@ -892,7 +901,7 @@
   </div>
 </div>
 
-<style>.city-about{max-width:1220px;margin:0 auto;padding:32px 28px 40px;columns:2;column-gap:56px;}.city-about h2{font-size:20px;margin:0 0 12px;column-span:all;}.city-about p{font-size:15px;line-height:1.6;margin:0 0 12px;break-inside:avoid;}@media (max-width:760px){.city-about{columns:1;padding:28px 20px 36px;}}</style>
+<style>.city-about{max-width:1440px;margin:0 auto;padding:32px 28px 40px;columns:2;column-gap:56px;}.city-about h2{font-size:20px;margin:0 0 12px;column-span:all;}.city-about p{font-size:15px;line-height:1.6;margin:0 0 12px;break-inside:avoid;}@media (max-width:760px){.city-about{columns:1;padding:28px 20px 36px;}}</style>
 <section class="city-about" aria-labelledby="cityAboutTitle">
   <h2 id="cityAboutTitle">About free things to do in New York</h2>
   <p>Freebies Near Me lists free things to do across New York City’s five boroughs: brand pop ups with samples, free food and drinks, beauty events, classes and workshops, guided walks and festivals. Everything listed is free to attend and needs no ticket.</p>
