@@ -182,7 +182,7 @@
 
   /* ===== Calm design, the same on every page: white page, soft fills, no hard lines ===== */
   :root{
-    --paper:#FFFFFF;--paper-alt:#DFF2EC;--card-fill:#FFFFFF;--city-tint:#DFF2EC;--city-soft:#C9E8DD;
+    --paper:#FFFFFF;--paper-alt:#DFF2EC;--card-fill:#D0EAE1;--city-tint:#DFF2EC;--city-soft:#C9E8DD;
     --line:#E3E7EE;--muted:#566070;--teal-text:#0A7562;
     --soft:0 1px 2px rgba(18,60,52,.05),0 4px 16px rgba(18,60,52,.07);
   }
@@ -226,10 +226,10 @@
   input[type=file]{font-size:14px;}
   input.field-error,textarea.field-error{border-color:transparent;box-shadow:0 0 0 2px var(--coral);}
   .field-error-msg{color:#B3342A;font-size:13px;}
-  .mode-btn{border-color:transparent;border-radius:12px;background:#fff;box-shadow:var(--soft);font-size:15px;}
+  .mode-btn{border-color:transparent;border-radius:12px;background:var(--card-fill);font-size:15px;}
   .mode-btn small{font-size:13px;}
-  .mode-btn.active{border-color:transparent;background:var(--city-soft);color:var(--city-primary-dark);}
-  .mode-btn.active small{color:var(--city-primary-dark);}
+  .mode-btn.active{border-color:transparent;background:var(--city-primary);color:#fff;}
+  .mode-btn.active small{color:#fff;}
   .location-entry,.datetime-entry{border:0;border-radius:14px;background:var(--card-fill);padding:16px;}
   .suggestions{border:0;border-radius:12px;box-shadow:0 8px 28px rgba(40,55,80,.16);}
   .suggestion-item{border:0;}
@@ -248,7 +248,7 @@
   .site-top,.sf{max-width:1440px;padding-left:28px;padding-right:28px;}
   .site-top .logo{font-size:19px;}
   .top-city{border-radius:10px;}
-  .top-city:hover{background:#fff;}
+  .top-city:hover{background:var(--city-soft);}
   .top-link{border-radius:10px;padding:10px 18px;background:var(--city-primary);}
   .top-link:hover{background:var(--city-primary-dark);}
   .sf-col h3{font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;}
