@@ -786,6 +786,12 @@
     #map{height:min(calc(100vh - 116px),820px);}
   }
   @media (min-width:921px) and (max-width:1140px){.layout{grid-template-columns:340px minmax(0,1fr);}}
+
+  /* ===== Event cards: one height, with the when and where lined up at the bottom ===== */
+  .list-scroll .card:not(.ad-card){display:flex;flex-direction:column;min-height:var(--card-h,0);}
+  .list-scroll .card:not(.ad-card) > *{flex:0 0 auto;}
+  .list-scroll .card:not(.ad-card) > .ticket-stub{margin-top:auto;}
+  .list-scroll > .near-note{padding:0;font-size:14px;}
 </style>
 </head>
 <body>
@@ -874,7 +880,7 @@
 </div>
 
 <div class="search-wrap">
-  <input type="search" id="searchInput" placeholder="Search by brand or location" aria-label="Search by brand or location">
+  <input type="search" id="searchInput" placeholder="Search events, brands or places" aria-label="Search events, brands or places">
 </div>
 
 <div class="filters">
@@ -900,7 +906,22 @@
   </div>
 </div>
 
-<style>.city-about{max-width:1440px;margin:0 auto;padding:32px 28px 40px;columns:2;column-gap:56px;}.city-about h2{font-size:20px;margin:0 0 12px;column-span:all;}.city-about p{font-size:15px;line-height:1.6;margin:0 0 12px;break-inside:avoid;}@media (max-width:760px){.city-about{columns:1;padding:28px 20px 36px;}}</style>
+<style>.city-about{max-width:1440px;margin:0 auto;padding:32px 28px 40px;columns:2;column-gap:56px;}.city-about h2{font-size:20px;margin:0 0 12px;column-span:all;}.city-about p{font-size:15px;line-height:1.6;margin:0 0 12px;break-inside:avoid;}@media (max-width:760px){.city-about{columns:1;padding:28px 20px 36px;}}  /* ===== Footer: the same columns on every page, city or not ===== */
+  .sf{max-width:1440px;margin:0 auto;padding:40px 28px 36px;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px 24px;}
+  .sf-brand p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);}
+  .sf-col{display:flex;flex-direction:column;gap:8px;}
+  .sf-col h3{margin:0 0 4px;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);}
+  .sf-col a{font-size:14px;font-weight:500;line-height:1.5;text-decoration:none;color:var(--ink);}
+  .sf-col a:hover{text-decoration:underline;}
+  .sf .footer-hubs{grid-column:1 / -1;gap:6px;margin:0;}
+  .sf .footer-hubs p{font-size:12.5px;white-space:normal;overflow:visible;}
+  .sf .sf-note{grid-column:1 / -1;margin:0;font-size:12.5px;color:var(--muted);}
+  @media (max-width:760px){
+    .sf{grid-template-columns:1fr 1fr;gap:26px 20px;padding:32px 18px 28px;}
+    .sf-brand{grid-column:1 / -1;}
+    .sf .footer-hubs p{line-height:2;}
+  }
+</style>
 <section class="city-about" aria-labelledby="cityAboutTitle">
   <h2 id="cityAboutTitle">About free things to do in Toronto</h2>
   <p>Freebies Near Me lists free things to do across old Toronto, York and East York: brand pop ups with samples, free food and drink, classes and workshops, live music, guided tours and festivals. Everything listed is free to attend and needs no ticket.</p>
@@ -912,24 +933,38 @@
 </section>
 
 <footer>
-  <div class="footer-inner">
-    <a class="logo" href="/toronto"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">Toronto</span></span></a>
-    <div class="footer-links">
-      <a class="feedback-link" href="/toronto/free-things-to-do">Free things to do</a>
-      <a class="feedback-link" href="/toronto/advertise">Advertise</a>
-      <a class="feedback-link" href="/feedback">Feedback</a>
-      <a class="feedback-link" href="/toronto/changelog">Changelog</a>
-      <a class="feedback-link" href="/about">About</a>
-      <a class="feedback-link" href="/contact">Contact</a>
-      <a class="feedback-link" href="/privacy">Privacy</a>
-      <a class="feedback-link" href="/terms">Terms</a>
-      <a class="feedback-link" href="/">All cities</a>
+  <div class="sf">
+    <div class="sf-brand">
+      <a class="logo" href="/toronto"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">Toronto</span></span></a>
+      <p>Free things for hunters, a built-in audience for brands.</p>
     </div>
-    <p>Every listing is checked before it goes live.</p>
+    <div class="sf-col" role="navigation" aria-label="Cities">
+      <h3>Cities</h3>
+      <a href="/">All cities</a>
+      <a href="/toronto">Toronto</a>
+      <a href="/new-york">New York</a>
+      <a href="/feedback?city=other&amp;mode=idea">Suggest a city</a>
+    </div>
+    <div class="sf-col" role="navigation" aria-label="For brands">
+      <h3>For brands</h3>
+      <a href="/toronto/advertise">Advertise in Toronto</a>
+      <a href="/new-york/advertise">Advertise in New York</a>
+    </div>
+    <div class="sf-col" role="navigation" aria-label="Help and legal">
+      <h3>Help</h3>
+      <a href="/feedback">Feedback</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/toronto/changelog">Changelog</a>
+    </div>
     <div class="footer-hubs">
+      <p><span>Guides:</span> <a href="/toronto/free-things-to-do">Free things to do in Toronto</a></p>
       <p><span>Categories:</span> <a href="/toronto/food-drink">Food &amp; Drink</a>, <a href="/toronto/beauty">Beauty</a>, <a href="/toronto/fashion">Fashion</a>, <a href="/toronto/tech">Tech</a>, <a href="/toronto/wellness">Wellness</a>, <a href="/toronto/class-workshop">Class &amp; Workshop</a>, <a href="/toronto/concert-screening">Concert &amp; Screening</a>, <a href="/toronto/tour">Tour</a>, <a href="/toronto/festival">Festival</a>, <a href="/toronto/misc">Misc.</a></p>
       <p><span>Neighbourhoods:</span> <a href="/toronto/the-well">The Well</a>, <a href="/toronto/yorkville">Yorkville</a>, <a href="/toronto/liberty-village">Liberty Village</a>, <a href="/toronto/distillery-district">Distillery District</a>, <a href="/toronto/kensington-market">Kensington Market</a>, <a href="/toronto/harbourfront">Harbourfront</a>, <a href="/toronto/king-west">King West</a>, <a href="/toronto/the-junction">The Junction</a></p>
     </div>
+    <p class="sf-note">Every listing is checked before it goes live.</p>
   </div>
 </footer>
 
@@ -1001,6 +1036,15 @@ let activeStatus = 'all';
 let activeCats = [];       // empty = all categories
 let activeLocations = [];  // empty = all locations
 let searchQuery = '';
+// Well known spots people type that are rarely written in a listing. A search
+// for one also finds what is within walking distance of it.
+const LANDMARKS = [
+  {name:'union station', label:'Union Station', lat:43.6453, lng:-79.3806},
+  {name:'cn tower', label:'the CN Tower', lat:43.6426, lng:-79.3871},
+  {name:'eaton centre', label:'the Eaton Centre', lat:43.6544, lng:-79.3807},
+  {name:'nathan phillips square', label:'Nathan Phillips Square', lat:43.6525, lng:-79.3834},
+];
+const NEAR_KM = 1.5;
 let selectedId = null;
 let ratingStats = {};
 let ratedByMe = JSON.parse(localStorage.getItem('ratedListings') || '{}');
@@ -1873,16 +1917,58 @@ function matchesStatusFilter(ev){
   return true;
 }
 
+function searchLandmark(){
+  if (searchQuery.length < 4) return null;
+  return LANDMARKS.find(l => l.name.startsWith(searchQuery) || searchQuery.includes(l.name)) || null;
+}
+function isNear(ev, l){
+  return ev.stops.some(s => {
+    const x = (s.lng - l.lng) * Math.cos(l.lat * Math.PI / 180), y = s.lat - l.lat;
+    return Math.sqrt(x * x + y * y) * 111.2 <= NEAR_KM;
+  });
+}
+// Every typed word has to start a word somewhere in the listing, so "art"
+// finds "art class" but not "party".
+function matchesSearch(ev, landmark){
+  if (!searchQuery) return true;
+  if (landmark && isNear(ev, landmark)) return true;
+  const text = [ev.brand, ev.what, ev.description, catLabel[ev.cat], ...ev.locations, ev.address, ...ev.stops.map(s => s.address)]
+    .filter(Boolean).join(' ').toLowerCase();
+  if (text.includes(searchQuery) && searchQuery.length > 3) return true;
+  const words = text.split(/[^\p{L}\p{N}]+/u);
+  return searchQuery.split(/[^\p{L}\p{N}]+/u).filter(Boolean).every(q => words.some(w => w.startsWith(q)));
+}
+
+// Every event card is as tall as the tallest closed one. An open card grows on its own.
+function equalizeCards(){
+  const wrap = document.getElementById('list');
+  wrap.style.removeProperty('--card-h');
+  let h = 0;
+  wrap.querySelectorAll('.card:not(.ad-card)').forEach(c => {
+    const details = c.querySelector('.card-details');
+    h = Math.max(h, c.offsetHeight - (details ? details.offsetHeight : 0));
+  });
+  if (h) wrap.style.setProperty('--card-h', h + 'px');
+}
+let cardWidth = 0;
+new ResizeObserver(([entry]) => {
+  if (Math.abs(entry.contentRect.width - cardWidth) < 1) return;
+  cardWidth = entry.contentRect.width;
+  equalizeCards();
+}).observe(document.getElementById('list'));
+if (document.fonts) document.fonts.ready.then(equalizeCards);
+
 function renderList(){
   updateFiltersCount();
   const wrap = document.getElementById('list');
   wrap.innerHTML = '';
+  const landmark = searchLandmark();
   const filtered = events.filter(ev =>
     ev.status !== 'ended' &&
     matchesStatusFilter(ev) &&
     (activeCats.length===0 || activeCats.includes(ev.cat)) &&
     (activeLocations.length===0 || ev.locations.some(loc => activeLocations.includes(loc))) &&
-    (!searchQuery || ev.brand.toLowerCase().includes(searchQuery) || ev.location.toLowerCase().includes(searchQuery))
+    matchesSearch(ev, landmark)
   ).sort((a, b) => {
     if (!!a.sponsored !== !!b.sponsored) return a.sponsored ? -1 : 1;
     return new Date(a.startTime) - new Date(b.startTime);
@@ -1892,6 +1978,13 @@ function renderList(){
     wrap.innerHTML = '<div class="list-note">No free stuff matches those filters right now. Try widening your search.<button type="button" class="menu-btn">Clear filters</button></div>';
     wrap.querySelector('button').onclick = clearFilters;
     return;
+  }
+
+  if (landmark && filtered.some(ev => isNear(ev, landmark))){
+    const note = document.createElement('div');
+    note.className = 'list-note near-note';
+    note.textContent = `Including free stuff within ${NEAR_KM} km of ${landmark.label}.`;
+    wrap.appendChild(note);
   }
 
   filtered.forEach((ev, i)=>{
@@ -2075,6 +2168,7 @@ function renderList(){
       wrap.appendChild(adCard);
     }
   });
+  equalizeCards();
 }
 
 function selectCard(id, panMap){

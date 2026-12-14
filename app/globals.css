@@ -629,3 +629,52 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 }
 @media (max-width:350px){.logo{font-size:14px;gap:7px;}.logo-mark{width:30px;height:30px;}.btn-solid{font-size:12.5px;padding:9px 10px;}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+
+/* ===== Event cards: one height, when and where at the bottom (EqualCards.tsx) ===== */
+.hub-list{align-items:stretch;}
+.hub-list > .card{display:flex;flex-direction:column;min-height:var(--hub-card-h,0);}
+.hub-list > .card > *{flex:0 0 auto;}
+.hub-list > .card > .card-meta{margin-top:auto;}
+.hub-list > .card > .card-description{margin-bottom:14px;}
+.card-more summary{cursor:pointer;font-weight:600;color:var(--city-primary-text);padding:3px 0;}
+.card-more > span{display:block;}
+
+/* ===== Museum and birthday guides: clear space between sections ===== */
+.hub-wrap:has(.guide-facts) .crumbs{margin-bottom:16px;}
+.hub-wrap:has(.guide-facts) .hub-title{margin-bottom:18px;}
+.hub-wrap:has(.guide-facts) .guide-intro{margin-bottom:24px;}
+.hub-wrap:has(.guide-facts) .guide-links{margin-bottom:32px;}
+.hub-wrap:has(.guide-facts) .guide-jump{margin-bottom:56px;}
+.hub-wrap:has(.guide-facts) .guide-links + script + .guide-facts{margin-top:56px;}
+.guide-facts,.fact-panels{margin-bottom:88px;}
+.guide-facts .guide-heading{margin-bottom:14px;}
+.guide-facts > p{margin-bottom:26px;}
+.guide-facts > .fact-grid{margin-bottom:0;gap:22px 20px;}
+.guide-facts > .fact-grid + p{margin:26px 0 0;}
+.fact-panel{padding:30px 32px;}
+.hub-wrap:has(.guide-facts) .hub-about{margin-top:88px;}
+@media (max-width:760px){
+  .guide-facts,.fact-panels{margin-bottom:60px;}
+  .hub-wrap:has(.guide-facts) .guide-jump{margin-bottom:40px;}
+  .hub-wrap:has(.guide-facts) .guide-links{margin-bottom:22px;}
+  .hub-wrap:has(.guide-facts) .guide-links + script + .guide-facts{margin-top:40px;}
+  .hub-wrap:has(.guide-facts) .hub-about{margin-top:60px;}
+  .guide-facts > .fact-grid{gap:16px;}
+  .fact-panel{padding:22px 20px;}
+}
+
+/* ===== Footer: the same columns on every page, city or not ===== */
+.sf{max-width:1440px;margin:0 auto;padding:40px 28px 36px;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px 24px;}
+.sf-brand p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);}
+.sf-col{display:flex;flex-direction:column;gap:8px;}
+.sf-col h3{margin:0 0 4px;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);}
+.sf-col a{font-size:14px;font-weight:500;line-height:1.5;text-decoration:none;color:var(--ink);}
+.sf-col a:hover{text-decoration:underline;}
+.sf .footer-hubs{grid-column:1 / -1;gap:6px;margin:0;}
+.sf .footer-hubs p{font-size:12.5px;white-space:normal;overflow:visible;}
+.sf .sf-note{grid-column:1 / -1;margin:0;font-size:12.5px;color:var(--muted);}
+@media (max-width:760px){
+  .sf{grid-template-columns:1fr 1fr;gap:26px 20px;padding:32px 18px 28px;}
+  .sf-brand{grid-column:1 / -1;}
+  .sf .footer-hubs p{line-height:2;}
+}

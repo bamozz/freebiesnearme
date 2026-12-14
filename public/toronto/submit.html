@@ -296,6 +296,21 @@
   @media (max-width:520px){.wrap{padding-left:18px;padding-right:18px;}.date-time-row{flex-wrap:wrap;}}
   /* the Cloudflare check is a fixed 300px wide, so it is scaled to fit the narrowest screens */
   @media (max-width:340px){.cf-turnstile{transform:scale(.92);transform-origin:0 0;height:60px;width:284px;}}
+  /* ===== Footer: the same columns on every page, city or not ===== */
+  .sf{max-width:1440px;margin:0 auto;padding:40px 28px 36px;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px 24px;}
+  .sf-brand p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);}
+  .sf-col{display:flex;flex-direction:column;gap:8px;}
+  .sf-col h3{margin:0 0 4px;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);}
+  .sf-col a{font-size:14px;font-weight:500;line-height:1.5;text-decoration:none;color:var(--ink);}
+  .sf-col a:hover{text-decoration:underline;}
+  .sf .footer-hubs{grid-column:1 / -1;gap:6px;margin:0;}
+  .sf .footer-hubs p{font-size:12.5px;white-space:normal;overflow:visible;}
+  .sf .sf-note{grid-column:1 / -1;margin:0;font-size:12.5px;color:var(--muted);}
+  @media (max-width:760px){
+    .sf{grid-template-columns:1fr 1fr;gap:26px 20px;padding:32px 18px 28px;}
+    .sf-brand{grid-column:1 / -1;}
+    .sf .footer-hubs p{line-height:2;}
+  }
 </style>
 </head>
 <body>
@@ -447,24 +462,38 @@
 </div>
 
 <footer>
-  <div class="footer-inner">
-    <a class="logo" href="/toronto"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">Toronto</span></span></a>
-    <div class="footer-links">
-      <a class="feedback-link" href="/toronto/free-things-to-do">Free things to do</a>
-      <a class="feedback-link" href="/toronto/advertise">Advertise</a>
-      <a class="feedback-link" href="/feedback">Feedback</a>
-      <a class="feedback-link" href="/toronto/changelog">Changelog</a>
-      <a class="feedback-link" href="/about">About</a>
-      <a class="feedback-link" href="/contact">Contact</a>
-      <a class="feedback-link" href="/privacy">Privacy</a>
-      <a class="feedback-link" href="/terms">Terms</a>
-      <a class="feedback-link" href="/">All cities</a>
+  <div class="sf">
+    <div class="sf-brand">
+      <a class="logo" href="/toronto"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">Toronto</span></span></a>
+      <p>Free things for hunters, a built-in audience for brands.</p>
     </div>
-    <p>Every listing is checked before it goes live.</p>
+    <div class="sf-col" role="navigation" aria-label="Cities">
+      <h3>Cities</h3>
+      <a href="/">All cities</a>
+      <a href="/toronto">Toronto</a>
+      <a href="/new-york">New York</a>
+      <a href="/feedback?city=other&amp;mode=idea">Suggest a city</a>
+    </div>
+    <div class="sf-col" role="navigation" aria-label="For brands">
+      <h3>For brands</h3>
+      <a href="/toronto/advertise">Advertise in Toronto</a>
+      <a href="/new-york/advertise">Advertise in New York</a>
+    </div>
+    <div class="sf-col" role="navigation" aria-label="Help and legal">
+      <h3>Help</h3>
+      <a href="/feedback">Feedback</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/toronto/changelog">Changelog</a>
+    </div>
     <div class="footer-hubs">
+      <p><span>Guides:</span> <a href="/toronto/free-things-to-do">Free things to do in Toronto</a></p>
       <p><span>Categories:</span> <a href="/toronto/food-drink">Food &amp; Drink</a>, <a href="/toronto/beauty">Beauty</a>, <a href="/toronto/fashion">Fashion</a>, <a href="/toronto/tech">Tech</a>, <a href="/toronto/wellness">Wellness</a>, <a href="/toronto/class-workshop">Class &amp; Workshop</a>, <a href="/toronto/concert-screening">Concert &amp; Screening</a>, <a href="/toronto/tour">Tour</a>, <a href="/toronto/festival">Festival</a>, <a href="/toronto/misc">Misc.</a></p>
       <p><span>Neighbourhoods:</span> <a href="/toronto/the-well">The Well</a>, <a href="/toronto/yorkville">Yorkville</a>, <a href="/toronto/liberty-village">Liberty Village</a>, <a href="/toronto/distillery-district">Distillery District</a>, <a href="/toronto/kensington-market">Kensington Market</a>, <a href="/toronto/harbourfront">Harbourfront</a>, <a href="/toronto/king-west">King West</a>, <a href="/toronto/the-junction">The Junction</a></p>
     </div>
+    <p class="sf-note">Every listing is checked before it goes live.</p>
   </div>
 </footer>
 

@@ -461,6 +461,34 @@
   .note{border:0;border-radius:12px;font-size:13.5px;line-height:1.5;padding:14px 16px;}
   .result.ok{color:var(--teal-text);}
   .result.err{color:#B3342A;}
+
+  /* ===== No white cards: cream page, city tint cards, cream again for the previews inside ===== */
+  .brands{--cream:#FAF6EE;--tint:#FDEEE2;background:var(--cream);}
+  .stat,.brands .why-grid > div,.inquire-card,.premium-tease,.brands .pl-pill{background:var(--tint);}
+  .inquire-card{box-shadow:none;}
+  .brands .why-visual{background:transparent;}
+  .pt-badge,.pt-ico{background:var(--cream);color:var(--ink);}
+  .brands .kicker,.brands .pl-pill,.brands .cc .sponsored-flag{color:var(--ink);}
+  .brands .cc{--stub:var(--tint);}
+  .brands .cc .card,.brands .cc .card.sponsored,.brands .cc .cat-chip:not(.active){background:var(--cream);}
+  .brands .cc .card-top .tag.cat{background:transparent !important;color:var(--ink) !important;}
+  .brands .cc .status-badge.live{background:var(--tint);color:var(--ink);}
+  .inquire-card input,.inquire-card select,.inquire-card textarea{background:#FDFBF7;}
+  /* ===== Footer: the same columns on every page, city or not ===== */
+  .sf{max-width:1440px;margin:0 auto;padding:40px 28px 36px;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px 24px;}
+  .sf-brand p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);}
+  .sf-col{display:flex;flex-direction:column;gap:8px;}
+  .sf-col h3{margin:0 0 4px;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted);}
+  .sf-col a{font-size:14px;font-weight:500;line-height:1.5;text-decoration:none;color:var(--ink);}
+  .sf-col a:hover{text-decoration:underline;}
+  .sf .footer-hubs{grid-column:1 / -1;gap:6px;margin:0;}
+  .sf .footer-hubs p{font-size:12.5px;white-space:normal;overflow:visible;}
+  .sf .sf-note{grid-column:1 / -1;margin:0;font-size:12.5px;color:var(--muted);}
+  @media (max-width:760px){
+    .sf{grid-template-columns:1fr 1fr;gap:26px 20px;padding:32px 18px 28px;}
+    .sf-brand{grid-column:1 / -1;}
+    .sf .footer-hubs p{line-height:2;}
+  }
 </style>
 </head>
 <body>
@@ -652,24 +680,38 @@
 </main>
 
 <footer>
-  <div class="footer-inner">
-    <a class="logo" href="/new-york"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">New York</span></span></a>
-    <div class="footer-links">
-      <a class="feedback-link" href="/new-york/free-things-to-do">Free things to do</a>
-      <a class="feedback-link" href="/new-york/advertise">Advertise</a>
-      <a class="feedback-link" href="/feedback">Feedback</a>
-      <a class="feedback-link" href="/new-york/changelog">Changelog</a>
-      <a class="feedback-link" href="/about">About</a>
-      <a class="feedback-link" href="/contact">Contact</a>
-      <a class="feedback-link" href="/privacy">Privacy</a>
-      <a class="feedback-link" href="/terms">Terms</a>
-      <a class="feedback-link" href="/">All cities</a>
+  <div class="sf">
+    <div class="sf-brand">
+      <a class="logo" href="/new-york"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">New York</span></span></a>
+      <p>Free things for hunters, a built-in audience for brands.</p>
     </div>
-    <p>Every listing is checked before it goes live.</p>
+    <div class="sf-col" role="navigation" aria-label="Cities">
+      <h3>Cities</h3>
+      <a href="/">All cities</a>
+      <a href="/toronto">Toronto</a>
+      <a href="/new-york">New York</a>
+      <a href="/feedback?city=other&amp;mode=idea">Suggest a city</a>
+    </div>
+    <div class="sf-col" role="navigation" aria-label="For brands">
+      <h3>For brands</h3>
+      <a href="/toronto/advertise">Advertise in Toronto</a>
+      <a href="/new-york/advertise">Advertise in New York</a>
+    </div>
+    <div class="sf-col" role="navigation" aria-label="Help and legal">
+      <h3>Help</h3>
+      <a href="/feedback">Feedback</a>
+      <a href="/about">About</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/new-york/changelog">Changelog</a>
+    </div>
     <div class="footer-hubs">
+      <p><span>Guides:</span> <a href="/new-york/free-things-to-do">Free things to do in New York</a></p>
       <p><span>Categories:</span> <a href="/new-york/food-drink">Food &amp; Drink</a>, <a href="/new-york/beauty">Beauty</a>, <a href="/new-york/fashion">Fashion</a>, <a href="/new-york/tech">Tech</a>, <a href="/new-york/wellness">Wellness</a>, <a href="/new-york/class-workshop">Class &amp; Workshop</a>, <a href="/new-york/concert-screening">Concert &amp; Screening</a>, <a href="/new-york/tour">Tour</a>, <a href="/new-york/festival">Festival</a>, <a href="/new-york/misc">Misc.</a></p>
       <p><span>Neighbourhoods:</span> <a href="/new-york/times-square">Times Square</a>, <a href="/new-york/soho">SoHo</a>, <a href="/new-york/chelsea-market">Chelsea Market</a>, <a href="/new-york/hudson-yards">Hudson Yards</a>, <a href="/new-york/east-village">East Village</a>, <a href="/new-york/williamsburg">Williamsburg</a>, <a href="/new-york/dumbo">DUMBO</a>, <a href="/new-york/bryant-park">Bryant Park</a></p>
     </div>
+    <p class="sf-note">Every listing is checked before it goes live.</p>
   </div>
 </footer>
 

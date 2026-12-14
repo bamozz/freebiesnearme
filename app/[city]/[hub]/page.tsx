@@ -19,6 +19,7 @@ import { hubCopy } from '@/lib/hub-copy';
 import { withClearedImages } from '@/lib/image-hosts';
 import { assignStockPhotos } from '@/lib/stock-photos';
 import ListingCard from '@/app/components/ListingCard';
+import EqualCards from '@/app/components/EqualCards';
 import type { Listing, PseoCategoryStats, PseoNeighbourhoodStats } from '@/types/pseo_types';
 
 
@@ -328,6 +329,7 @@ export default async function HubPage({ params }: Props) {
       {/* eslint-disable-next-line react/no-danger */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="hub-wrap">
+        <EqualCards />
         <Breadcrumbs items={crumbs} />
         <h1 className="hub-title display">
           {heading ? (

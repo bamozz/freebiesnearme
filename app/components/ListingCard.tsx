@@ -28,6 +28,9 @@ function placeLabel(address: string | null, neighbourhood: string, cityName: str
   return norm(address).includes(norm(neighbourhood)) ? address : `${address}, ${neighbourhood}`;
 }
 
+// Long date and stop lists fold away so every card keeps the same height.
+const DATES_SHOWN = 2;
+
 export default function ListingCard({
   listing,
   cityConfig,
@@ -42,6 +45,7 @@ export default function ListingCard({
     ? { alt: (listing as GroupedListing & StockFields).image_alt ?? '' }
     : null;
   const avail = availInfo(listing);
+  const windows = listing.stops[0]?.windows ?? [{ start_time: listing.start_time, end_time: listing.end_time }];
   return (
     <li
       className={`card${listing.sponsored ? ' sponsored' : ''}`}
@@ -99,6 +103,8 @@ export default function ListingCard({
       )}
       {listing.description && <div className="card-description">{listing.description}</div>}
       {listing.stops.length > 1 && (
+        <details className="card-more">
+          <summary>All {listing.stops.length} places and times</summary>
         <div className="card-stops">
           {listing.stops.map((stop, i) => (
             <div className="card-stop" key={i}>
@@ -121,14 +127,23 @@ export default function ListingCard({
             </div>
           ))}
         </div>
+        </details>
       )}
       <div className="card-meta">
         {listing.stops.length <= 1 && (
           <>
             <span>{placeLabel(listing.address, listing.neighbourhood, cityConfig.name)}</span>
-            {(listing.stops[0]?.windows ?? [{ start_time: listing.start_time, end_time: listing.end_time }]).map((w, i) => (
+            {windows.slice(0, DATES_SHOWN).map((w, i) => (
               <span key={i}>{formatTimeRange(w.start_time, w.end_time)}</span>
             ))}
+            {windows.length > DATES_SHOWN && (
+              <details className="card-more">
+                <summary>{windows.length - DATES_SHOWN} more {windows.length - DATES_SHOWN === 1 ? 'date' : 'dates'}</summary>
+                {windows.slice(DATES_SHOWN).map((w, i) => (
+                  <span key={i}>{formatTimeRange(w.start_time, w.end_time)}</span>
+                ))}
+              </details>
+            )}
           </>
         )}
         {avail && <span className={`avail ${avail.cls}`}>{avail.text}</span>}

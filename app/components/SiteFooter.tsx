@@ -16,21 +16,36 @@ export default function SiteFooter({
   const base = `/${getCity(city)?.slug ?? 'toronto'}`;
   return (
     <footer>
-      <div className="footer-inner">
-        <Logo href={base} cityName={cityName} />
-        <div className="footer-links">
-          <a className="feedback-link" href={`${base}/free-things-to-do`}>Free things to do</a>
-          <a className="feedback-link" href={`${base}/advertise`}>Advertise</a>
-          <a className="feedback-link" href="/feedback">Feedback</a>
-          <a className="feedback-link" href={`${base}/changelog`}>Changelog</a>
-          <a className="feedback-link" href="/about">About</a>
-          <a className="feedback-link" href="/contact">Contact</a>
-          <a className="feedback-link" href="/privacy">Privacy</a>
-          <a className="feedback-link" href="/terms">Terms</a>
-          <a className="feedback-link" href="/">All cities</a>
+      <div className="sf">
+        <div className="sf-brand">
+          <Logo href={base} cityName={cityName} />
+          <p>Free things for hunters, a built-in audience for brands.</p>
         </div>
-        <p>Every listing is checked before it goes live.</p>
+        <div className="sf-col" role="navigation" aria-label="Cities">
+          <h3>Cities</h3>
+          <a href="/">All cities</a>
+          <a href="/toronto">Toronto</a>
+          <a href="/new-york">New York</a>
+          <a href="/feedback?city=other&mode=idea">Suggest a city</a>
+        </div>
+        <div className="sf-col" role="navigation" aria-label="For brands">
+          <h3>For brands</h3>
+          <a href="/toronto/advertise">Advertise in Toronto</a>
+          <a href="/new-york/advertise">Advertise in New York</a>
+        </div>
+        <div className="sf-col" role="navigation" aria-label="Help and legal">
+          <h3>Help</h3>
+          <a href="/feedback">Feedback</a>
+          <a href="/about">About</a>
+          <a href="/contact">Contact</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href={`${base}/changelog`}>Changelog</a>
+        </div>
         <div className="footer-hubs">
+          <p>
+            <span>Guides:</span> <a href={`${base}/free-things-to-do`}>Free things to do in {cityName}</a>
+          </p>
           <p>
             <span>Categories:</span>{' '}
             {categories.map((c, i, arr) => (
@@ -50,6 +65,7 @@ export default function SiteFooter({
             ))}
           </p>
         </div>
+        <p className="sf-note">Every listing is checked before it goes live.</p>
       </div>
     </footer>
   );
