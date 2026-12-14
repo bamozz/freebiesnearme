@@ -29,6 +29,7 @@ const CRUMB_NAMES: Record<string, string> = {
   queens: 'Queens',
   bronx: 'The Bronx',
   skating: 'Skating',
+  'free-museums': 'Free museums',
 };
 
 // Layout shared by the city guide pages: H1, intro, listings in the raw HTML,
@@ -47,6 +48,7 @@ export default async function CityGuide({
   areaGroups,
   browseHeading,
   extraGuides = [],
+  children,
 }: {
   city: string;
   path: string;
@@ -62,6 +64,9 @@ export default async function CityGuide({
   browseHeading?: string;
   // Extra links in the guide pill row, e.g. a seasonal page (P4.2).
   extraGuides?: { href: string; label: string; key: string }[];
+  // The page's own content, shown above the listings. With it, a page with no
+  // listings shows no empty state and no Event data (P6).
+  children?: React.ReactNode;
 }) {
   const cityConfig = getCity(city) as CityConfig;
   const isAndroid = /android/i.test((await headers()).get('user-agent') || '');
@@ -78,13 +83,16 @@ export default async function CityGuide({
     { href: `${base}/this-week`, label: 'Free things to do this week', key: 'this-week' },
     { href: `${base}/this-weekend`, label: 'Free events this weekend', key: 'this-weekend' },
     ...(city === 'new-york' ? NYC_BOROUGH_GUIDES : []),
+    ...(city === 'toronto' ? [{ href: '/toronto/free-museums', label: 'Free museums in Toronto', key: 'free-museums' }] : []),
     ...extraGuides,
   ].filter((g) => g.key !== path);
 
   return (
     <>
-      {/* eslint-disable-next-line react/no-danger */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      {(!children || listed.length > 0) && (
+        // eslint-disable-next-line react/no-danger
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      )}
       <div className="hub-wrap">
         <Breadcrumbs items={[...cityCrumbs(city, cityConfig.name), { name: CRUMB_NAMES[path] ?? h1, path: `/${city}/${path}` }]} />
         <h1 className="hub-title display">{h1}</h1>
@@ -101,7 +109,9 @@ export default async function CityGuide({
           <a href={`${base}/map`}>Map</a>
         </div>
 
-        {shown.length === 0 ? (
+        {children}
+
+        {shown.length === 0 ? (children ? null : (
           <>
             <div className="hub-empty">{emptyText}</div>
             {fallback && fallback.length > 0 && (
@@ -115,7 +125,7 @@ export default async function CityGuide({
               </>
             )}
           </>
-        ) : (
+        )) : (
           sections
             .filter((s) => s.items.length > 0)
             .map((s, i) => (
