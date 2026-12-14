@@ -475,3 +475,7 @@ footer{box-shadow:inset 0 3px 0 var(--city-primary);}
   .fact-grid{grid-template-columns:minmax(0,1fr);gap:12px;}
   .fact-panel{padding:18px;}
 }
+/* Jump links to the sections of a fact guide (P7); the margin clears the sticky header. */
+.guide-jump{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 24px;font-size:14px;}
+.guide-jump a{color:var(--city-primary-text);padding:4px 0;}
+.guide-facts[id]{scroll-margin-top:110px;}

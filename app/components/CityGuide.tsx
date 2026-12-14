@@ -18,6 +18,12 @@ const NYC_BOROUGH_GUIDES = [
   { href: '/new-york/bronx', label: 'Free things to do in the Bronx', key: 'bronx' },
 ];
 
+// Toronto's guides built on outside facts (P6 and P7), linked from every Toronto guide.
+const TORONTO_FACT_GUIDES = [
+  { href: '/toronto/free-museums', label: 'Free museums in Toronto', key: 'free-museums' },
+  { href: '/toronto/birthday-freebies', label: 'Birthday freebies in Toronto', key: 'birthday-freebies' },
+];
+
 // The breadcrumb name of each guide page (SEO brief P4.3).
 const CRUMB_NAMES: Record<string, string> = {
   'free-things-to-do': 'Free things to do',
@@ -30,6 +36,7 @@ const CRUMB_NAMES: Record<string, string> = {
   bronx: 'The Bronx',
   skating: 'Skating',
   'free-museums': 'Free museums',
+  'birthday-freebies': 'Birthday freebies',
 };
 
 // Layout shared by the city guide pages: H1, intro, listings in the raw HTML,
@@ -83,7 +90,7 @@ export default async function CityGuide({
     { href: `${base}/this-week`, label: 'Free things to do this week', key: 'this-week' },
     { href: `${base}/this-weekend`, label: 'Free events this weekend', key: 'this-weekend' },
     ...(city === 'new-york' ? NYC_BOROUGH_GUIDES : []),
-    ...(city === 'toronto' ? [{ href: '/toronto/free-museums', label: 'Free museums in Toronto', key: 'free-museums' }] : []),
+    ...(city === 'toronto' ? TORONTO_FACT_GUIDES : []),
     ...extraGuides,
   ].filter((g) => g.key !== path);
 

@@ -6,6 +6,7 @@ import { ALWAYS_INDEXED, hubIndexable, recentEventCount } from '@/lib/hub-live';
 import { HUB_COPY } from '@/lib/hub-copy';
 import { BOROUGHS } from '@/lib/areas';
 import { SKATING_RE, skatingRowsIndexable } from '@/lib/skating';
+import { BIRTHDAY_LAST_CHECKED } from '@/lib/birthday-freebies';
 import { MUSEUMS_LAST_CHECKED } from '@/lib/free-museums';
 import type { Listing } from '@/types/pseo_types';
 
@@ -42,13 +43,17 @@ function staticRoutes(): MetadataRoute.Sitemap {
     changeFrequency: 'daily' as const,
     priority: 0.8,
   }));
-  // The Toronto museum guide (SEO brief P6); its date is the last fact check.
-  const museums = {
-    url: `${BASE_URL}/toronto/free-museums`,
-    lastModified: new Date(`${MUSEUMS_LAST_CHECKED}T12:00:00Z`),
+  // Toronto guides built on outside facts (SEO briefs P6 and P7); the date is
+  // the last fact check.
+  const factGuides = [
+    { path: 'free-museums', checked: MUSEUMS_LAST_CHECKED },
+    { path: 'birthday-freebies', checked: BIRTHDAY_LAST_CHECKED },
+  ].map((g) => ({
+    url: `${BASE_URL}/toronto/${g.path}`,
+    lastModified: new Date(`${g.checked}T12:00:00Z`),
     changeFrequency: 'monthly' as const,
     priority: 0.8,
-  };
+  }));
   // Sitewide pages have one address for every city.
   const sitewide = [
     { url: `${BASE_URL}/about`, changeFrequency: 'monthly' as const, priority: 0.5 },
@@ -57,7 +62,7 @@ function staticRoutes(): MetadataRoute.Sitemap {
     { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly' as const, priority: 0.2 },
     { url: `${BASE_URL}/terms`, changeFrequency: 'yearly' as const, priority: 0.2 },
   ];
-  return [root, ...cities, ...boroughs, museums, ...sitewide];
+  return [root, ...cities, ...boroughs, ...factGuides, ...sitewide];
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
