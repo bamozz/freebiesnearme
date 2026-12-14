@@ -26,7 +26,7 @@ export const FREE_SIGN_UP: BirthdayOffer[] = [
   { brand: "East Side Mario's", url: "https://www.eastsidemarios.com/en/faq.html", gift: "A dinner pasta", how: "Sign up by email at least a week before, then show the coupon. Dine in only.", photo: "pasta" },
   { brand: "Kelseys", url: "https://www.kelseys.ca/en/faq.html", gift: "A dessert", how: "Join the Road Tripper Club by email.", photo: "cheesecake" },
   { brand: "Boston Pizza", url: "https://bostonpizza.com/en/mybp.html", gift: "A dessert, dine in", how: "Join MyBP. It shows up 7 days before your birthday.", photo: "chocolate-cake-ice-cream" },
-  { brand: "Left Field Brewery", url: "https://www.leftfieldbrewery.ca/pages/fan-club", gift: "A $10 reward for beer, food or merch", how: "Join the Fan Club before your birthday. Use it up to 7 days before or after. Ages 19 and over.", photo: "beer" },
+  { brand: "Left Field Brewery", url: "https://www.leftfieldbrewery.ca/pages/fan-club", gift: "A $10 reward for beer, food or merch", how: "Join the Fan Club before your birthday. Use it up to 7 days before or after. Ages 19 and over.", photo: "soft-pretzel" },
   { brand: "Sephora", url: "https://newsroom.sephora.com/sephora-unwraps-another-year-of-beauty-with-its-2026-beauty-insider-birthday-gift-offerings/", gift: "A beauty gift set", how: "Join Beauty Insider. Free in store; online needs a $25 purchase.", photo: "makeup-brush" },
 ];
 
@@ -35,7 +35,7 @@ export const PAST_PURCHASE: BirthdayOffer[] = [
   { brand: "Tim Hortons", url: "https://help.timhortons.ca/hc/en-ca/articles/33452510390427-What-is-a-birthday-offer", gift: "A free treat", how: "Add your birth date at least 7 days before and scan for Tims Rewards once in the last 12 months.", photo: "donuts" },
   { brand: "Booster Juice", url: "https://boosterjuice.com/en-ca/a/faq", gift: "A birthday reward", how: "Have a Booster Rewards account at least 7 days old and one purchase in the past year. Valid for 7 days.", photo: "mango-smoothie" },
   { brand: "Good Earth Coffeehouse", url: "https://goodearthcoffeehouse.com/rewards/", gift: "A medium specialty drink or a bakery item", how: "Join Good Earth Rewards and make one purchase in the 6 months before.", photo: "croissants" },
-  { brand: "Kiehl's", url: "https://www.kiehls.ca/en/customer-service/rewards-terms-condition.html", gift: "A birthday gift", how: "Join My Kiehl's Rewards. Free in store if you bought something in the last 12 months.", photo: "face-cream" },
+  { brand: "Kiehl's", url: "https://www.kiehls.ca/en/customer-service/rewards-terms-condition.html", gift: "A birthday gift", how: "Join My Kiehl's Rewards. Free in store if you bought something in the last 12 months.", photo: "cream-jar" },
 ];
 
 export const WITH_PURCHASE: BirthdayOffer[] = [

@@ -14,7 +14,7 @@ export function Ext({ href, children }: { href: string; children: React.ReactNod
 // `stock` marks photos that do not show the brand on the card.
 function Credit({ photo, stock }: { photo: GuidePhoto; stock?: boolean }) {
   if (photo.licence === 'Unsplash') {
-    return <p className="photo-credit">{stock ? 'Stock photo, not from this brand' : 'Photo'}: {photo.author} on <Ext href={photo.source}>Unsplash</Ext></p>;
+    return <p className="photo-credit">{stock ? 'Stock photo, not the actual item' : 'Photo'}: {photo.author} on <Ext href={photo.source}>Unsplash</Ext></p>;
   }
   const whole = photo.licence === 'CC BY-SA 4.0';
   return (
