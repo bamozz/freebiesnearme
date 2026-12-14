@@ -26,6 +26,7 @@
 <meta name="description" content="Reach people in Toronto who are looking for free things to try and do. Sponsored listings sort first, and featured cards show under every filter.">
 <link rel="icon" type="image/svg+xml" href="/toronto/assets/favicon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="/toronto/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/toronto/assets/app-icon-180.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="canonical" href="https://www.freebiesnearme.app/toronto/advertise">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -462,18 +463,33 @@
   .result.ok{color:var(--teal-text);}
   .result.err{color:#B3342A;}
 
-  /* ===== No white cards: cream page, city tint cards, cream again for the previews inside ===== */
-  .brands{--cream:#FAF6EE;--tint:#E9EEF9;background:var(--cream);}
-  .stat,.brands .why-grid > div,.inquire-card,.premium-tease,.brands .pl-pill{background:var(--tint);}
-  .inquire-card{box-shadow:none;}
-  .brands .why-visual{background:transparent;}
-  .pt-badge,.pt-ico{background:var(--cream);color:var(--ink);}
-  .brands .kicker,.brands .pl-pill,.brands .cc .sponsored-flag{color:var(--ink);}
-  .brands .cc{--stub:var(--tint);}
-  .brands .cc .card,.brands .cc .card.sponsored,.brands .cc .cat-chip:not(.active){background:var(--cream);}
+  /* ===== One coloured card only: the inquiry form. The pitch sits open on the page,
+     and the live previews are one quiet neutral. No white cards. ===== */
+  .brands{--tint:#E9EEF9;--quiet:#F3F5F9;background:linear-gradient(var(--city-tint),#fff 420px);}
+  .brands .kicker,.brands .cc .sponsored-flag{color:var(--ink);}
+  .stat,.brands .why-grid > div,.premium-tease{background:none;border-radius:0;overflow:visible;}
+  .stat{padding:0;}
+  .stats{margin:0 0 20px;}
+  .stats-note{margin-bottom:40px;}
+  .brands .pl-pill,.pt-badge{background:none;padding:0;color:var(--muted);font-size:14px;}
+  .brands .why-grid{gap:40px 32px;}
+  .pitch-main .brands-grid .why-body{padding:0;}
+  .pitch-main .brands .why-visual,.brands .pitch-main .why-visual{background:none;padding:18px 0 0;justify-content:flex-start;}
+  .brands .cc > *{max-width:none;}
+  .brands .placement-head{margin-bottom:28px;}
+  .brands .cc .live-note,.brands .cc .sample-note{text-align:left;}
+  .brands .cc{--stub:#fff;}
+  .brands .cc .card,.brands .cc .card.sponsored,.brands .cc .cat-chip:not(.active){background:var(--quiet);}
   .brands .cc .card-top .tag.cat{background:transparent !important;color:var(--ink) !important;}
-  .brands .cc .status-badge.live{background:var(--tint);color:var(--ink);}
+  .brands .cc .status-badge.live{background:none;padding:0;}
+  .brands .placement + .placement,.pitch-main .premium-tease{margin-top:64px;}
+  .premium-tease{padding:0;}
+  .pt-ico{background:none;width:auto;height:auto;justify-content:flex-start;color:var(--city-primary-text);}
+  .pt-ico svg{width:24px;height:24px;}
+  .inquire-card{background:var(--tint);box-shadow:none;}
   .inquire-card input,.inquire-card select,.inquire-card textarea{background:#FDFBF7;}
+  @media (max-width:759px){.brands .placement + .placement,.pitch-main .premium-tease{margin-top:48px;}.stats{gap:20px 10px;}.pitch-grid{gap:48px;}}
+
   /* ===== Footer: the same columns on every page, city or not ===== */
   .sf{max-width:1440px;margin:0 auto;padding:40px 28px 36px;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px 24px;}
   .sf-brand p{margin:8px 0 0;font-size:13.5px;line-height:1.5;color:var(--muted);}
