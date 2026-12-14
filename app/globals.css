@@ -688,3 +688,6 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 .cal-day-item{overflow:hidden;}
 .cal-day-item .card-main{display:block;margin:0;}
 .cal-day-item .card-media{width:auto;aspect-ratio:16/9;margin:-14px -16px 12px;border-radius:0;}
+
+/* One column on phones: each card is only as tall as its own content. */
+@media (max-width:620px){.hub-list > .card{min-height:0;}}

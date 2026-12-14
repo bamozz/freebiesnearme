@@ -20,7 +20,7 @@ export const metadata: Metadata = {
       { url: '/toronto/assets/favicon.svg', type: 'image/svg+xml' },
       { url: '/toronto/assets/favicon-192.png', type: 'image/png', sizes: '192x192' },
     ],
-    apple: '/toronto/assets/app-icon-180.png',
+    apple: '/toronto/assets/app-icon-180.png?v=2',
   },
 };
 
