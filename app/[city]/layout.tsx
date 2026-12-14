@@ -22,7 +22,6 @@ export async function generateMetadata({
         { url: `/${city.slug}/assets/favicon-192.png`, type: 'image/png', sizes: '192x192' },
       ],
       apple: `/${city.slug}/assets/app-icon-180.png`,
-      apple: `/${city.slug}/assets/app-icon-180.png`,
     },
     manifest: city.slug === DEFAULT_CITY_SLUG ? '/manifest.json' : `/${city.slug}/manifest.json`,
   };
