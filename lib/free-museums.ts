@@ -15,7 +15,12 @@ type Place = {
   venue: RegExp;
 };
 export type FreePlace = Place & { hours: string; note: string };
-export type FreeDayPlace = Place & { freeWhen: string; booking: string };
+export type FreeDayPlace = Place & {
+  freeWhen: string;
+  booking: string;
+  // A word of freeWhen that links to a second official page.
+  freeWhenLink?: { text: string; url: string };
+};
 
 export const CITY_MUSEUMS_URL = 'https://www.toronto.ca/explore-enjoy/history-art-culture/museums/';
 export const ZION_URL = `${CITY_MUSEUMS_URL}zion-schoolhouse/`;
@@ -35,7 +40,7 @@ export const ALWAYS_FREE: FreePlace[] = [
   { name: 'Scarborough Museum', url: `${CITY_MUSEUMS_URL}scarborough-museum/`, type: 'Museum', venue: /scarborough museum/i, hours: CITY_HOURS, note: 'Four heritage buildings in Thomson Memorial Park.' },
   { name: 'Todmorden Mills', url: `${CITY_MUSEUMS_URL}todmorden-mills/`, type: 'Museum', venue: /todmorden mills/i, hours: CITY_HOURS, note: 'Free tours at 11:30 a.m., 1 p.m. and 2:30 p.m. In the Don Valley.' },
   { name: 'The Power Plant Contemporary Art Gallery', url: 'https://www.thepowerplant.org/visit', type: 'ArtGallery', venue: /power plant|\b231 queens quay/i, hours: 'Wed to Sat, 11 a.m. to 7:30 p.m. Sun, 11 a.m. to 6 p.m.', note: 'Contemporary art on the waterfront. 231 Queens Quay W.' },
-  { name: 'Art Museum at the University of Toronto', url: 'https://artmuseum.utoronto.ca/visiting/', type: 'Museum', venue: /art museum at the university|university of toronto art (museum|centre)|justina m\.? barnicke/i, hours: 'Tue, Thu, Fri and Sat, noon to 5 p.m. Wed, noon to 8 p.m.', note: 'No tickets needed. Two galleries, in Hart House and University College.' },
+  { name: 'Art Museum at the University of Toronto', url: 'https://artmuseum.utoronto.ca/visiting/', type: 'Museum', venue: /art museum at the university|university of toronto art (museum|centre)|justina m\.? barnicke/i, hours: 'Tue, Thu, Fri and Sat, noon to 5 p.m. Wed, noon to 8 p.m. Closed on statutory holidays.', note: 'No tickets needed. Two galleries, in Hart House and University College.' },
 ];
 
 export const FREE_DAYS: FreeDayPlace[] = [
@@ -43,7 +48,7 @@ export const FREE_DAYS: FreeDayPlace[] = [
   { name: 'Art Gallery of Ontario (AGO)', url: 'https://ago.ca/visit/visit-free', type: 'ArtGallery', venue: /art gallery of ontario|\b317 dundas/i, freeWhen: 'First Wednesday of the month, 6 p.m. to 9 p.m.', booking: 'Book online. Tickets come out at 10 a.m. on the Monday before. The date can move around holidays.' },
   { name: 'Aga Khan Museum', url: 'https://agakhanmuseum.org/plan-your-visit/', type: 'Museum', venue: /aga khan museum|\b77 wynford/i, freeWhen: 'Wednesdays, 4 p.m. to 8 p.m.', booking: "See the museum's site." },
   { name: 'Gardiner Museum', url: 'https://www.gardinermuseum.on.ca/visit/hours-admission/', type: 'Museum', venue: /gardiner museum|\b111 queen'?s park\b/i, freeWhen: 'Wednesdays after 4 p.m., open until 9 p.m.', booking: 'No registration needed.' },
-  { name: 'Museum of Contemporary Art (MOCA)', url: 'https://moca.ca/free-friday-nights/', type: 'Museum', venue: /museum of contemporary art|\bMOCA\b|\b158 sterling/i, freeWhen: "Friday, 5 p.m. to 8 p.m., and Sunday, 11 a.m. to 5 p.m., of the month's first full weekend. The ground floor is always free.", booking: 'Book ahead or drop in.' },
+  { name: 'Museum of Contemporary Art (MOCA)', url: 'https://moca.ca/free-friday-nights/', type: 'Museum', venue: /museum of contemporary art|\bMOCA\b|\b158 sterling/i, freeWhen: "Friday, 5 p.m. to 8 p.m., and Sunday, 11 a.m. to 5 p.m., of the month's first full weekend. The ground floor is always free.", freeWhenLink: { text: 'Sunday', url: 'https://moca.ca/td-community-sunday/' }, booking: 'Book ahead or drop in.' },
   { name: 'Bata Shoe Museum', url: 'https://batashoemuseum.ca/visit-us/', type: 'Museum', venue: /bata shoe museum|\b327 bloor/i, freeWhen: 'Sundays, noon to 5 p.m.', booking: 'Tickets are recommended, not required.' },
 ];
 

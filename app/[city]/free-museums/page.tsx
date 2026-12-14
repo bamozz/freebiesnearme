@@ -36,9 +36,14 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   return <a href={href} target="_blank" rel="noopener">{children}</a>;
 }
 
+function linkWord(text: string, link: { text: string; url: string }) {
+  const [before, ...rest] = text.split(link.text);
+  return <>{before}<Ext href={link.url}>{link.text}</Ext>{rest.join(link.text)}</>;
+}
+
 // A table on wide screens, stacked rows on phones (globals.css). The roles
 // keep it a table for screen readers when the CSS changes its display.
-function PlaceTable({ label, columns, rows }: { label: string; columns: [string, string, string]; rows: { name: string; url: string; a: string; b: string }[] }) {
+function PlaceTable({ label, columns, rows }: { label: string; columns: [string, string, string]; rows: { name: string; url: string; a: React.ReactNode; b: string }[] }) {
   return (
     <table className="place-table" role="table" aria-label={label}>
       <thead role="rowgroup">
@@ -71,7 +76,7 @@ export default async function FreeMuseumsPage({ params }: Props) {
       h1="Free Museums in Toronto"
       intro={[
         'Toronto has museums you can visit free any day they are open, and others that open their doors free on set days or nights. This guide lists both, with when to go and whether you need to book.',
-        `Last updated ${updated}. Details come from each museum's own website and can change, especially around holidays, so confirm on the museum's site before you go.`,
+        `Last updated ${updated}. Details come from the museums' and Toronto Public Library's own websites and can change, especially around holidays, so confirm on the official page before you go. Freebies Near Me is not affiliated with these museums or the library.`,
       ]}
       extraGuides={[{ href: '/toronto/fort-york', label: 'Free events at Fort York', key: 'fort-york' }]}
       sections={[{ heading: 'Free museum and gallery events on now', items: listings }]}
@@ -93,11 +98,11 @@ export default async function FreeMuseumsPage({ params }: Props) {
       </section>
       <section className="guide-section guide-facts">
         <h2 className="guide-heading">Are there any free museum nights in Toronto?</h2>
-        <p>Yes. These museums charge admission at other times and are free for everyone on the days below.</p>
+        <p>Yes. These museums charge admission at other times. On the days below, general admission is free for everyone. Special exhibitions may cost extra.</p>
         <PlaceTable
           label="Free museum days and nights in Toronto"
           columns={['Museum', 'Free when', 'Booking']}
-          rows={FREE_DAYS.map((p) => ({ name: p.name, url: p.url, a: p.freeWhen, b: p.booking }))}
+          rows={FREE_DAYS.map((p) => ({ name: p.name, url: p.url, a: p.freeWhenLink ? linkWord(p.freeWhen, p.freeWhenLink) : p.freeWhen, b: p.booking }))}
         />
       </section>
       <section className="guide-section guide-facts">
@@ -109,7 +114,7 @@ export default async function FreeMuseumsPage({ params }: Props) {
       <section className="guide-section guide-facts">
         <h2 className="guide-heading">Free museum passes from Toronto Public Library</h2>
         <p>
-          With an adult Toronto Public Library card you can book a <Ext href={LIBRARY_PASS_URL}>free tpl:map pass</Ext> for places such as the ROM, AGO, Aga Khan Museum, Bata Shoe Museum, Gardiner Museum, MOCA and Textile Museum of Canada. Passes come out on the first Wednesday of every month at 2 p.m. and run on availability. How many people a pass covers depends on the place.
+          With an adult Toronto Public Library card you can book a <Ext href={LIBRARY_PASS_URL}>free tpl:map pass</Ext> for places such as the ROM, AGO, Aga Khan Museum, Bata Shoe Museum, Gardiner Museum, MOCA and Textile Museum of Canada. Passes come out on the first Wednesday of every month at 2 p.m. and run on availability. How many people a pass covers, and what it includes, depends on the place.
         </p>
       </section>
     </CityGuide>
