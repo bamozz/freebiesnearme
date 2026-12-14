@@ -41,7 +41,7 @@ export const PAST_PURCHASE: BirthdayOffer[] = [
 export const WITH_PURCHASE: BirthdayOffer[] = [
   { brand: "Denny's", url: "https://www.dennys.ca/promotions/free-birthday-breakfast/", gift: "A Build Your Own Grand Slam breakfast", how: "Buy one beverage. Dine in on your birthday and show photo ID before you order. The Dundas location in Toronto does not take part.", photo: "breakfast" },
   { brand: "Nando's", url: "https://www.nandos.ca/faqs", gift: "A Naughty Nata", how: "Join PERi-Perks and spend at least $1 to use the reward.", photo: "custard-tarts" },
-  { brand: "Jollibee", url: "https://www.jollibeefoods.com/rewards-terms", gift: "A pie", how: "Join Jollibee Rewards and order a qualifying item. Use it within 30 days of the email.", photo: "hand-pie" },
+  { brand: "Jollibee", url: "https://www.jollibeefoods.com/rewards-terms", gift: "A pie", how: "Join Jollibee Rewards and order a qualifying item. Use it within 30 days of the email.", photo: "cherry-pie" },
   { brand: "Mandarin", url: "https://mandarinrestaurant.com/faqs/", gift: "A buffet lunch or dinner", how: "Sign up for the Mandarin Dish email coupon, bring photo ID and dine with 3 adults paying the buffet price.", photo: "shared-table" },
   { brand: "Lindt", url: "https://www.lindt.ca/en/eshop-offers/my-lindt-birthday-rewards", gift: "A 150 g LINDOR bag", how: "Join MyLindt and add your birthday at least a day before. Spend $20 in store or $35 online.", photo: "truffles" },
   { brand: "Elmwood Spa", url: "https://www.elmwoodspa.com/birthday", gift: "A 3 course lunch, Monday to Friday", how: "Sign up by email and book $180 or more of spa services in your birthday month.", photo: "salad-lunch" },
