@@ -484,12 +484,132 @@
   @media (max-width:420px){
     .btn-city .cta-city{display:block;}
   }
+
+  /* ===== Calm refresh, matching the city pages: white page, soft fills, no hard lines ===== */
+  :root{
+    --brand:#0A7A66;--paper:#FFFFFF;--paper-alt:#F5F8F7;--card-fill:#F5F8F7;--line:#E6ECEA;--muted:#566070;
+    --soft:0 1px 2px rgba(18,60,52,.05),0 4px 16px rgba(18,60,52,.07);
+  }
+  :focus-visible{outline:3px solid var(--brand);outline-offset:2px;}
+  .wrap,.site-top,.sf{max-width:1440px;padding-left:28px;padding-right:28px;}
+  .top-band,.explore{background:#F6FBF9;}
+  /* the picker is a section of .wrap width, so its band is drawn out to both edges */
+  .explore{box-shadow:0 0 0 100vmax #F6FBF9;clip-path:inset(0 -100vmax);}
+  .logo,.site-top .logo,.sf-brand .logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-0.02em;}
+  .logo-mark{width:38px;height:38px;flex:0 0 auto;}
+  .top-city{border-radius:10px;}
+  .top-city:hover{background:#E5F2EE;}
+  .top-link{border-radius:10px;padding:10px 18px;background:var(--brand);}
+  .top-link:hover{background:#075C4D;}
+  .hero{padding-top:34px;padding-bottom:28px;}
+  .hero h1 em,.brands .sec-head h2 em{color:var(--brand);}
+  .hero p{color:#3F4A5C;}
+
+  .globe-wrap{border:0;border-radius:18px;}
+  .globe-btn{border:0;border-radius:10px;padding:10px 14px;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);}
+  .globe-btn:hover{background:rgba(255,255,255,.28);}
+  .globe-hint{border-radius:10px;}
+  .city-tab{border:0;border-radius:12px;padding:14px 16px;box-shadow:var(--soft);}
+  .city-tab:hover{box-shadow:var(--soft);background:#EEF7F4;}
+  .city-tab[aria-pressed="true"]{background:var(--c,var(--brand));}
+  .city-tab[aria-pressed="true"] .ct-name,.city-tab[aria-pressed="true"] .ct-sub{color:#fff;}
+  .ct-you{border-radius:7px;font-weight:600;font-size:11px;}
+  .city-tab[aria-pressed="true"] .ct-you{background:rgba(255,255,255,.2);}
+  .go-link{font-size:14.5px;font-weight:600;}
+  .live-grid{--lcard-h:156px;gap:14px;}
+  .lcard{border:0;border-radius:14px;box-shadow:var(--soft);}
+  .lcard:hover{transform:none;box-shadow:0 2px 4px rgba(18,60,52,.07),0 8px 24px rgba(18,60,52,.12);}
+  .lcard .body{padding:14px 18px;}
+  .lcard .when{border-radius:7px;font-size:12.5px;font-weight:600;}
+  .lcard .brand{font-size:17px;margin-top:6px;}
+  .lcard .what{font-size:14px;}
+  .lcard .where{font-size:13px;}
+  .live-empty{border:0;box-shadow:var(--soft);}
+
+  /* the two pitches: quiet text on a soft card, the live preview underneath */
+  .why-band{background:#fff;border:0;}
+  .why .kicker,.brands .kicker{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;margin-bottom:8px;}
+  .why-grid{gap:22px;}
+  .why-grid > div{border:0;border-radius:18px;background:var(--card-fill);}
+  .why-grid:not(.brands-grid) .why-body,.brands-grid .why-body{background:none;padding:28px 30px 4px;}
+  .why-grid h3{font-size:22px;}
+  .why-grid:not(.brands-grid) .why-text h3,.brands-grid .why-text h3{color:var(--ink);}
+  .why-grid:not(.brands-grid) .why-text p,.brands-grid .why-text p{color:#3F4A5C;}
+  .why-visual,.brands .why-visual{background:none;border:0;padding:24px 30px 30px;}
+  .brands{background:#FFF9EE;color:var(--ink);}
+  .brands .kicker{color:#79500B;}
+  .brands .sec-head h2,.brands .placement-title{color:var(--ink);}
+  .brands .lead,.brands .placement-head p,.stats-note,.stat span{color:#4F4A40;}
+  .brands .why-grid > div{background:#fff;}
+  .btn-city{border-radius:10px;}
+  .stat{background:#fff;border:0;}
+  .brands .pl-pill,.pt-badge{background:var(--amber-dim);color:#79500B;border-radius:7px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;padding:4px 10px;}
+  .brands .placement + .placement{margin-top:44px;}
+  .premium-tease{border:0;background:#FCEED8;border-radius:18px;}
+  .pt-badge{background:#fff;}
+  .pt-head h3,.pt-item h4{color:var(--ink);}
+  .pt-head p,.pt-item p{color:#4F4A40;}
+  .pt-ico{background:#fff;color:#A36A0C;}
+
+  /* the previews, redrawn as the new city page cards */
+  .cc{--paper:var(--card-fill);--stub:var(--card-fill);}
+  .brands .cc{--stub:#fff;}
+  .cc .card{border:0 !important;border-radius:14px;padding:16px 18px 14px;background:#fff;overflow:hidden;}
+  .brands .cc .card:not(.sponsored){background:#F8F6F2;}
+  .cc .card::before,.cc .card::after{display:none;}
+  .cc .tag.cat{background:none !important;padding:0;font-size:13px;font-weight:600;}
+  .cc .status-badge{font-size:12.5px;font-weight:600;border-radius:7px;}
+  .cc .status-badge.live{color:#0A7562;}
+  .cc .status-badge.soon{background:var(--card-fill);color:#3F4A5C;}
+  .cc .status-badge.soon .dot{display:none;}
+  .cc .card-what{font-size:18px;line-height:1.25;letter-spacing:-0.01em;}
+  .cc .card-brand,.cc .card-description{font-size:14px;font-weight:400;}
+  .cc .card-meta{position:relative;border-top:0;margin:12px 0 0;padding-top:12px;font-size:13px;}
+  .cc .card-meta::before,.cc .card-meta::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--stub);}
+  .cc .card-meta::before{left:-27px;}
+  .cc .card-meta::after{right:-27px;}
+  .cc .card-actions span{font-size:13.5px;font-weight:600;color:var(--brand);}
+  .cc .card.sponsored{background:#FFF9EE;}
+  .cc .sponsored-flag{position:static;transform:none;border:0;background:none;color:#79500B;font:600 12.5px 'Inter',sans-serif;letter-spacing:0;text-transform:none;padding:0 0 8px;}
+  .cc .status-chip,.cc .cat-chip{border-color:transparent;border-radius:10px;padding:8px 13px;color:var(--ink);}
+  .cc .status-chip.active,.cc .cat-chip.active{color:#fff;}
+  .brands .cc .cat-chip:not(.active){background:#F8F6F2;}
+  .cc .report-chip{border-color:transparent;background:var(--card-fill);border-radius:8px;font-size:12.5px;}
+  .cc .cal-grid,.cc .map-box{border:0;border-radius:14px;}
+  .cc .cal-weekday{border-bottom:0;text-transform:none;letter-spacing:0;font-weight:600;}
+  .cc .cal-day,.cc .cal-day-empty{border:0;background:#fff;}
+  .cc .cal-day-selected{border-radius:10px;background:var(--teal-dim);}
+  .cc .cal-nav-btn{border:0;background:#fff;}
+  .cc .live-note,.cc .sample-note{font-size:13px;}
+
+  footer{background:var(--paper-alt);border:0;}
+  .sf-col h3{font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;}
+  .sf-col a{font-weight:500;}
+  .sf-note{border:0;padding-top:4px;}
+  @media (max-width:520px){
+    .wrap,.site-top,.sf{padding-left:18px;padding-right:18px;}
+    .logo,.site-top .logo{font-size:17px;gap:9px;}
+    .logo-mark{width:36px;height:36px;}
+    .top-link{font-size:13px;padding:10px 12px;}
+    .hero{padding-top:18px;}
+    .why-grid:not(.brands-grid) .why-body,.brands-grid .why-body{padding:22px 20px 0;}
+    .why-visual,.brands .why-visual{padding:18px 16px 20px;}
+  }
+  @media (max-width:350px){.site-top .logo{font-size:15px;gap:7px;}.logo-mark{width:30px;height:30px;}.top-link{font-size:12.5px;padding:9px 10px;}}
+  .globe-btn{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.25);}
+  .globe-btn:hover{background:#E5F2EE;}
+  .globe-hint{bottom:46px;background:rgba(12,22,38,.85);color:#fff;}
+  .cc .card.sponsored:has(.ad-inquire-link) .card-top{display:none;}
+  .cc .card.sponsored:has(.ad-inquire-link) .card-what{margin-top:0;}
+  .cc .card.sponsored .card-meta:has(.ad-inquire-link)::before,.cc .card.sponsored .card-meta:has(.ad-inquire-link)::after{display:none;}
+  .cc .ad-inquire-link{align-self:flex-start;background:var(--city-primary);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;}
 </style>
 </head>
 <body>
 
+<div class="top-band">
 <header class="site-top">
-  <a class="logo" href="/">Freebies <span class="accent">Near Me</span></a>
+  <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--brand)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg>Freebies Near Me</a>
   <div class="nav-actions">
     <a class="top-city" style="--c:#274490" href="/toronto" data-ev="city_select" data-city="toronto" data-loc="header">Toronto</a>
     <a class="top-city" style="--c:#FF6600" href="/new-york" data-ev="city_select" data-city="new-york" data-loc="header">New York</a>
@@ -501,6 +621,7 @@
   <h1 class="display">Free things are happening near you,<br> <em>never miss them</em></h1>
   <p>Brands get found while hunters discover free things to try and do.<br class="br-wide"> Pick your city to start.</p>
 </section>
+</div>
 
 <main>
 <section class="wrap explore" id="cities" aria-label="Free right now, by city">
@@ -523,7 +644,7 @@
       </div>
       <div class="go-row" id="goRow"></div>
       <div class="live-grid" id="liveGrid"></div>
-      <a class="suggest-row" href="/feedback?city=other&amp;mode=idea" data-ev="suggest_city" data-loc="explore">Your city next? <b>Suggest a city &rarr;</b></a>
+      <a class="suggest-row" href="/feedback?city=other&amp;mode=idea" data-ev="suggest_city" data-loc="explore">Your city next? <b>Suggest a city</b></a>
     </div>
   </div>
 </section>
@@ -576,8 +697,8 @@
     </div>
 
     <div class="cta-row">
-      <a class="btn-city" style="--c:#274490" href="/toronto/advertise" data-ev="advertise_click" data-city="toronto" data-loc="brands"><span class="cta-label">Advertise in <span class="cta-city">Toronto &rarr;</span></span></a>
-      <a class="btn-city" style="--c:#FF6600" href="/new-york/advertise" data-ev="advertise_click" data-city="new-york" data-loc="brands"><span class="cta-label">Advertise in <span class="cta-city">New York &rarr;</span></span></a>
+      <a class="btn-city" style="--c:#274490" href="/toronto/advertise" data-ev="advertise_click" data-city="toronto" data-loc="brands"><span class="cta-label">Advertise in <span class="cta-city">Toronto</span></span></a>
+      <a class="btn-city" style="--c:#FF6600" href="/new-york/advertise" data-ev="advertise_click" data-city="new-york" data-loc="brands"><span class="cta-label">Advertise in <span class="cta-city">New York</span></span></a>
     </div>
 
     <div class="stats" id="stats">
@@ -651,7 +772,7 @@
 <footer>
   <div class="sf">
     <div class="sf-brand">
-      <a class="logo" href="/">Freebies <span class="accent">Near Me</span></a>
+      <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--brand)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg>Freebies Near Me</a>
       <p>Free things for hunters, a built-in audience for brands.</p>
     </div>
     <div class="sf-col" role="navigation" aria-label="Cities">
@@ -1096,14 +1217,14 @@
       + '<div class="card-top"><span class="tag cat" style="color:#9C6B14;background:#fff">Featured spot</span></div>'
       + '<div class="card-what">Your message, front and centre</div>'
       + '<div class="card-brand">Your brand, your offer and your link.</div>'
-      + '<div class="card-meta"><span class="ad-inquire-link">Your call to action &rarr;</span></div></div>'
+      + '<div class="card-meta"><span class="ad-inquire-link">Your call to action</span></div></div>'
       + '<div class="sample-note">Sample featured card, shown with every filter</div>');
     // 4. your own message: it does not have to be a dated event
     function ad(what, brand){
       return '<div class="card sponsored"><div class="sponsored-flag">Advertisement</div>'
         + '<div class="card-top"><span class="tag cat" style="color:#9C6B14;background:#fff">Featured spot</span></div>'
         + '<div class="card-what">' + what + '</div><div class="card-brand">' + brand + '</div>'
-        + '<div class="card-meta"><span class="ad-inquire-link">Your call to action &rarr;</span></div></div>';
+        + '<div class="card-meta"><span class="ad-inquire-link">Your call to action</span></div></div>';
     }
     put('wbLocal', ad('Grand opening this weekend', 'Your store, your address, your welcome offer')
       + ad('New range now in store', 'Your product, your story, your link')
@@ -1209,7 +1330,7 @@
     CITIES.forEach(function(c){
       if (liveTab === 'all' || liveTab === c.slug){
         links.push('<a class="go-link" style="--c:' + c.color + ';--t:' + (c.slug === 'new-york' ? '#C24E00' : c.color) + '" href="/' + c.slug
-          + '" data-ev="city_select" data-city="' + c.slug + '" data-loc="explore">Explore all ' + c.name + ' freebies &rarr;</a>');
+          + '" data-ev="city_select" data-city="' + c.slug + '" data-loc="explore">Explore all ' + c.name + ' freebies</a>');
       }
     });
     $('goRow').innerHTML = links.join('');
@@ -1231,7 +1352,7 @@
       var img = ev.image_url
         ? '<div class="img' + (ev.image_fit === 'contain' ? ' contain' : '') + '"><img src="' + esc(ev.image_url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display=\'none\'"></div>'
         : '';
-      var where = c.name + (ev.neighbourhood ? ' · ' + esc(ev.neighbourhood) : '');
+      var where = (ev.neighbourhood ? esc(ev.neighbourhood) + ', ' : '') + c.name;
       return '<a class="lcard" style="--c:' + c.color + '" href="/' + c.slug + '" data-ev="live_card_click" data-city="' + c.slug + '" data-loc="explore">'
         + img
         + '<div class="body"><span class="when' + (wl.now ? ' now' : '') + '">' + esc(wl.text) + '</span>'
