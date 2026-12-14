@@ -95,7 +95,12 @@ export default async function CityGuide({
       )}
       <div className="hub-wrap">
         <Breadcrumbs items={[...cityCrumbs(city, cityConfig.name), { name: CRUMB_NAMES[path] ?? h1, path: `/${city}/${path}` }]} />
-        <h1 className="hub-title display">{h1}</h1>
+        <h1 className="hub-title display">
+          {/* Fact guides show the city's name in its colour, as the city homes do. */}
+          {children && h1.endsWith(cityConfig.name) ? (
+            <>{h1.slice(0, -cityConfig.name.length)}<span className="city-name">{cityConfig.name}</span></>
+          ) : h1}
+        </h1>
         <div className="guide-intro">
           {intro.map((text, i) => (
             <p key={i}>{text}</p>

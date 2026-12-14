@@ -438,23 +438,40 @@ footer{box-shadow:inset 0 3px 0 var(--city-primary);}
 .crumbs a:hover{text-decoration:underline;}
 .crumbs [aria-current]{color:var(--ink,#1a1a1a);font-weight:600;}
 
-/* Fact sections of a guide page (SEO brief P6): a table on wide screens,
-   stacked rows on phones, never a sideways scroll. */
-.guide-facts{margin:0 0 32px;}
-.guide-facts p,.guide-facts li{font-size:15px;line-height:1.6;max-width:720px;}
-.guide-facts p{margin:0 0 12px;}
-.guide-facts ul{margin:0;padding-left:20px;}
-.guide-facts a{color:var(--city-primary-text);}
-.place-table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14.5px;line-height:1.5;table-layout:fixed;}
-.place-table th,.place-table td{text-align:left;vertical-align:top;padding:11px 16px 11px 0;border-bottom:1px solid var(--line);overflow-wrap:break-word;}
-.place-table thead th{font-size:12.5px;color:var(--muted);font-weight:600;}
-.place-table tbody th{font-weight:600;}
-@media (max-width:760px){
-  .place-table,.place-table tbody,.place-table tr,.place-table tbody th,.place-table td{display:block;}
-  .place-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);}
-  .place-table tr{padding:12px 0;border-bottom:1px solid var(--line);}
-  .place-table tbody th,.place-table td{padding:0;border:0;}
-  .place-table tbody th{font-size:15.5px;margin-bottom:4px;}
-  .place-table td + td{margin-top:4px;}
-  .place-table td::before{content:attr(data-label) ": ";color:var(--muted);font-weight:600;}
+/* Fact sections of a guide page (SEO briefs P6 and P7): ticket cards in the
+   look of the listing cards, one tone per section, one column on phones. */
+.tone-teal{--tone:var(--teal);--tone-dim:var(--teal-dim);--tone-text:#0A6E5C;}
+.tone-amber{--tone:var(--amber);--tone-dim:var(--amber-dim);--tone-text:#80560D;}
+.tone-blue{--tone:var(--city-primary);--tone-dim:#E6EBF7;--tone-text:var(--city-primary-text);}
+.tone-coral{--tone:var(--coral);--tone-dim:#FDE7E4;--tone-text:#A93228;}
+.guide-facts{margin:0 0 44px;}
+.guide-facts .guide-heading{font-family:'Space Grotesk',sans-serif;font-size:clamp(21px,2.4vw,27px);line-height:1.2;margin:0 0 10px;}
+.guide-facts .guide-heading::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--tone,var(--teal));margin:0 0 12px;}
+.guide-facts > p,.guide-facts > ul:not(.fact-grid) li{font-size:15px;line-height:1.6;max-width:720px;}
+.guide-facts > p{margin:0 0 16px;}
+.guide-facts > ul:not(.fact-grid){margin:0;padding-left:20px;}
+.guide-facts > ul:not(.fact-grid) li::marker{color:var(--tone,var(--teal));}
+.guide-facts > p a,.guide-facts > ul:not(.fact-grid) a{color:var(--city-primary-text);}
+.fact-grid{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px;}
+.fact-card{border-left-color:var(--tone);padding:16px 18px 14px;}
+.fact-card h3{font-family:'Space Grotesk',sans-serif;font-size:17.5px;line-height:1.25;margin:0 0 10px;}
+.fact-card h3 a{text-decoration:none;}
+.fact-card h3 a::after{content:"\2197" / "";color:var(--tone-text);font-size:.8em;margin-left:5px;}
+.fact-card h3 a:hover{color:var(--city-primary-text);text-decoration:underline;text-underline-offset:3px;}
+.fact-card dl,.fact-card dd{margin:0;}
+.fact-card dt{font-size:11px;font-weight:700;margin:0 0 2px;color:var(--muted);}
+.fact-key{background:var(--tone-dim);border-radius:8px;padding:9px 12px;}
+.fact-key dt,.fact-key dd{color:var(--tone-text);}
+.fact-key dd{font-size:14.5px;font-weight:600;line-height:1.4;}
+.fact-note{border-top:1.5px dashed #D6D1BF;margin-top:12px;padding-top:10px;}
+.fact-note dd{font-size:13.5px;line-height:1.5;}
+.fact-panel{background:var(--paper-alt);border:1px solid var(--line);border-radius:12px;padding:22px 24px;}
+.fact-panel > p:last-child{margin-bottom:0;}
+.fact-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:0 0 44px;}
+.fact-panels .fact-panel{margin:0;}
+@media (max-width:860px){.fact-panels{grid-template-columns:minmax(0,1fr);}}
+@media (max-width:1000px){.fact-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:640px){
+  .fact-grid{grid-template-columns:minmax(0,1fr);gap:12px;}
+  .fact-panel{padding:18px;}
 }
