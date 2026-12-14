@@ -665,7 +665,7 @@
   .status-badge.soon .dot{display:none;}
   .card-what{font-size:19px;line-height:1.25;letter-spacing:-0.01em;margin:9px 0 4px;}
   .card-brand{font-size:14.5px;font-weight:500;margin:0;}
-  .card-description{font-size:14px;font-weight:400;line-height:1.5;color:#3F4A5C;margin:0 0 14px;}
+  .card-description{font-size:14px;font-weight:400;line-height:1.5;color:#3F4A5C;margin:8px 0 0;overflow-wrap:anywhere;}
   .ticket-stub{position:relative;border-top:2px dashed #CBD3E3;padding:14px 18px 12px;}
   .ticket-stub::before,.ticket-stub::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:1px solid var(--line);}
   .ticket-stub::before{left:-10px;}
@@ -1922,6 +1922,7 @@ function renderList(){
         </div>
         <div class="card-what">${escHtml(stripFreeWord(ev.what))}</div>
         <div class="card-brand">${escHtml(ev.brand)}</div>
+        ${ev.description ? `<div class="card-description">${escHtml(ev.description)}</div>` : ''}
         ${renderUpdateLine(ev)}
       </div>
       <div class="ticket-stub">
@@ -1934,7 +1935,6 @@ function renderList(){
         </div>
       </div>
       <div class="card-details"${isOpen ? '' : ' hidden'}>
-        ${ev.description ? `<div class="card-description">${escHtml(ev.description)}</div>` : ''}
         ${ev.timeWindows.length > 1 ? `<div class="card-meta">${renderMetaTimes(ev)}</div>` : ''}
         ${renderCardActions(ev)}
         ${renderUpdatePhotos(ev)}
