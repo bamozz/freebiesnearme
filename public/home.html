@@ -487,7 +487,7 @@
 
   /* ===== Calm refresh, matching the city pages: white page, soft fills, no hard lines ===== */
   :root{
-    --brand:#0A7A66;--paper:#FFFFFF;--paper-alt:#DFF2EC;--card-fill:#DFF2EC;--tile:#C8E6DB;--amber-card:#F8DCA6;--amber-bg:#FCEBCB;--line:#D3E6DF;--muted:#566070;
+    --brand:#0A7A66;--paper:#FFFFFF;--paper-alt:#DFF2EC;--card-fill:#DFF2EC;--tile:#A9D8C7;--amber-card:#F3CE85;--amber-bg:#FCEBCB;--line:#D3E6DF;--muted:#566070;
     --soft:0 1px 2px rgba(18,60,52,.05),0 4px 16px rgba(18,60,52,.07);
   }
   :focus-visible{outline:3px solid var(--brand);outline-offset:2px;}
@@ -545,7 +545,7 @@
   .stat{background:#fff;border:0;}
   .brands .pl-pill,.pt-badge{background:var(--amber-dim);color:#79500B;border-radius:7px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;padding:4px 10px;}
   .brands .placement + .placement{margin-top:44px;}
-  .premium-tease{border:0;background:#F3CE85;border-radius:18px;}
+  .premium-tease{border:0;background:var(--amber-card);border-radius:18px;}
   .pt-badge{background:#fff;}
   .pt-head h3,.pt-item h4{color:var(--ink);}
   .pt-head p,.pt-item p{color:#4F4A40;}
@@ -605,14 +605,20 @@
   .cc .ad-inquire-link{align-self:flex-start;background:var(--city-primary);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;}
   /* no white cards: one step deeper than the section behind them (Sharon, Dec 14 2026) */
   .city-tab,.lcard,.live-empty{background:var(--tile);box-shadow:none;}
-  .city-tab:hover,.lcard:hover{background:#BADFD2;box-shadow:none;}
+  .city-tab:hover,.lcard:hover{background:#98CDB9;box-shadow:none;}
   .city-tab[aria-pressed="true"],.city-tab[aria-pressed="true"]:hover{background:var(--c,var(--brand));}
   .lcard .when.now{color:#075E4F;}
   .cc .card,.cc .cal-grid,.cc .cal-day,.cc .cal-day-empty,.cc .cal-nav-btn,.cc .status-chip:not(.active),.cc .cat-chip:not(.active){background:var(--tile);}
-  .cc .cal-day-selected{background:#A5D5C5;}
+  .cc .cal-day-selected{background:#DFF2EC;}
   .cc .card-actions span{color:#075E4F;}
-  .cc .tag.cat{color:#3F4A5C !important;}
-  .cc .star:not(.filled){color:#7E9C92;}
+  /* text on green is dark green or near black, never mid green or grey */
+  .hero h1 em,.why .kicker,.live-note,.go-link[href="/"]{color:#075E4F;}
+  .city-tab .ct-sub,.lcard .what,.lcard .where,.cc .card-brand,.cc .card-description,.cc .card-meta,.cc .rating-row,.cc .cal-weekday,.cc .live-note,.cc .sample-note,.why-grid .why-text p{color:#26313B;}
+  .city-tab[data-tab="new-york"][aria-pressed="true"]{background:#C24E00;}
+  .cc .tag.cat{color:#26313B !important;}
+  .cc .rating-count,.cc .report-toggle{color:#26313B;}
+  .cc .undo-link{color:#8A1F16;}
+  .cc .star:not(.filled){color:#4F7A6C;}
   .cc .avail.ok{color:#075E4F;}
   .maplibregl-popup-content{background:var(--card-fill);}
   [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip{border-top-color:var(--card-fill);}
@@ -623,7 +629,13 @@
   .brands .why-grid > div,.stat{background:var(--amber-card);}
   .brands .cc .card,.brands .cc .card:not(.sponsored),.brands .cc .card.sponsored,.brands .cc .cat-chip:not(.active){background:var(--amber-bg);}
   .pt-badge,.brands .pl-pill{background:var(--amber-bg);}
-  .pt-ico{background:var(--amber-bg);color:#79500B;}
+  .pt-ico{background:var(--amber-bg);color:#5E3C05;}
+  /* text and buttons dark enough for the amber cards */
+  .brands .kicker,.brands .pl-pill,.pt-badge,.brands .cc .sponsored-flag{color:#5E3C05;}
+  .brands .sec-head h2 em{color:#075E4F;}
+  .brands .lead,.brands .placement-head p,.stats-note,.stat span,.brands .why-grid .why-text p,.pt-head p,.pt-item p,.brands .cc .sample-note,.brands .cc .card-brand,.brands .cc .card-meta{color:#3A342A;}
+  .btn-city[href^="/new-york"]{background:#B84A00;}
+  .cc .rating-row .star.filled{color:#A85F00;}
 </style>
 </head>
 <body>
@@ -825,7 +837,7 @@
   // ---- cities: add a new city here, in vercel.json and in lib/cities.ts ----
   var CITIES = [
     { slug:'toronto',  name:'Toronto',  region:'Ontario, Canada',    lng:-79.3832, lat:43.6532, color:'#274490', side:'left',  tz:'America/Toronto' },
-    { slug:'new-york', name:'New York', region:'New York City, USA', lng:-73.9857, lat:40.7484, color:'#FF6600', side:'right', tz:'America/New_York' }
+    { slug:'new-york', name:'New York', region:'New York City, USA', lng:-73.9857, lat:40.7484, color:'#FF6600', deep:'#B84A00', side:'right', tz:'America/New_York' }
   ];
 
   // ---- audience figure shown to advertisers ----
@@ -1217,7 +1229,7 @@
       if (!html){ box.hidden = true; return; }
       box.innerHTML = html;
       box.hidden = false;
-      box.style.setProperty('--city-primary', city.color);
+      box.style.setProperty('--city-primary', city.deep || city.color);
     }
     // 1. first in line: the sponsored card on top, a free listing below it
     var plain = events.filter(function(e){ return e.city.slug === city.slug && e.rows.length <= 2; })[0]
@@ -1277,7 +1289,7 @@
       if (!html){ box.hidden = true; return; }
       box.innerHTML = html;
       box.hidden = false;
-      if (tint && tint.city) box.style.setProperty('--city-primary', tint.city.color);
+      if (tint && tint.city) box.style.setProperty('--city-primary', tint.city.deep || tint.city.color);
     }
     // 1. a clock on every freebie: the status filters and a card badge, as on the city pages
     if (clock){
