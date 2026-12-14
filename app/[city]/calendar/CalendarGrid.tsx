@@ -8,6 +8,7 @@ import { cityForListing } from '@/lib/cities';
 import { creditFor } from '@/lib/image-hosts';
 import PhotoCredit from '@/app/components/PhotoCredit';
 import type { GroupedListing, ListingStop } from '@/lib/group-listings';
+import type { StockFields } from '@/lib/stock-photos';
 
 const WEEKDAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const MONTH_LABELS = [
@@ -204,10 +205,19 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
                     {selectedListings.map((listing) => {
                       const dayKey = selectedKey as string;
                       const stops = stopsOnDay(listing, dayKey);
+                      const stock = (listing as GroupedListing & StockFields).image_stock
+                        ? { alt: (listing as GroupedListing & StockFields).image_alt ?? '' }
+                        : null;
                       return (
                         <li className="cal-day-item" key={listing.id}>
                           <div className={`card-main${listing.image_url ? '' : ' no-media'}`}>
-                            {listing.image_url && (
+                            {stock ? (
+                              <div className="card-media stock">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={listing.image_url!} alt={`${stock.alt ? `${stock.alt}, ` : ''}stock photo, not from this event`} loading="lazy" />
+                                <span className="stock-badge">Stock</span>
+                              </div>
+                            ) : listing.image_url && (
                               <div
                                 className="card-media"
                                 data-image={listing.image_url}
@@ -231,7 +241,14 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
                               <div className="cal-day-item-brand">{listing.brand}</div>
                             </div>
                           </div>
-                          <PhotoCredit listing={listing} />
+                          {stock ? (
+                            <div className="photo-credit">
+                              Stock photo, not from this event: {listing.image_author} on{' '}
+                              <a href={listing.image_source ?? 'https://unsplash.com/'} target="_blank" rel="noopener">Unsplash</a>.
+                            </div>
+                          ) : (
+                            <PhotoCredit listing={listing} />
+                          )}
                           {listing.description && <div className="card-description">{listing.description}</div>}
 
                           {stops.length > 1 ? (

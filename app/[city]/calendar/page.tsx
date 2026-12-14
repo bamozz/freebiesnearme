@@ -5,6 +5,7 @@ import { CATEGORIES } from '@/lib/categories';
 import { getCity, popularNeighbourhoods } from '@/lib/cities';
 import { groupListings } from '@/lib/group-listings';
 import { withClearedImages } from '@/lib/image-hosts';
+import { assignStockPhotos } from '@/lib/stock-photos';
 import type { Listing } from '@/types/pseo_types';
 import SiteFooter from '@/app/components/SiteFooter';
 import CalendarGrid from './CalendarGrid';
@@ -56,7 +57,7 @@ export default async function CalendarPage({ params }: Props) {
     .order('start_time', { ascending: true })
     .returns<Listing[]>();
 
-  const items = groupListings(withClearedImages(listings ?? [])).filter((listing) => listing.groupStatus !== 'ended');
+  const items = groupListings(assignStockPhotos(withClearedImages(listings ?? []))).filter((listing) => listing.groupStatus !== 'ended');
   const liveCount = items.filter((listing) => listing.groupStatus === 'live').length;
 
   return (
