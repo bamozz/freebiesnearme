@@ -16,6 +16,12 @@ export async function generateMetadata({
   const city = getCity((await params).city);
   if (!city) return {};
   return {
+    icons: {
+      icon: [
+        { url: `/${city.slug}/assets/favicon.svg`, type: 'image/svg+xml' },
+        { url: `/${city.slug}/assets/favicon-192.png`, type: 'image/png', sizes: '192x192' },
+      ],
+    },
     manifest: city.slug === DEFAULT_CITY_SLUG ? '/manifest.json' : `/${city.slug}/manifest.json`,
   };
 }

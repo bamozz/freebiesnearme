@@ -223,7 +223,8 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
                               </div>
                             )}
                             <div className="card-content">
-                              <span className="tag cat" style={{ color: CATEGORY_COLOR[listing.category] }}>
+                              <span className="tag cat">
+                <span className="cat-dot" style={{ background: CATEGORY_COLOR[listing.category] }} />
                                 {CATEGORY_LABEL[listing.category]}
                               </span>
                               <div className="cal-day-item-what">{stripFreeWord(listing.what)}</div>
@@ -243,7 +244,7 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
                                     </div>
                                   ))}
                                   <a href={directionsUrlForStop(stop, cityForListing(listing))} target="_blank" rel="noopener" className="directions-link">
-                                    &#128205; Get directions
+                                    Get directions
                                   </a>
                                 </div>
                               ))}
@@ -256,14 +257,14 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
                                 </div>
                               ))}
                               <a href={directionsUrlForStop(stops[0], cityForListing(listing))} target="_blank" rel="noopener" className="directions-link">
-                                &#128205; Get directions
+                                Get directions
                               </a>
                             </>
                           )}
 
                           {listing.signup_url && (
                             <a href={listing.signup_url} target="_blank" rel="noopener" className="signup-link">
-                              &#128221; Register
+                              Register
                             </a>
                           )}
                         </li>

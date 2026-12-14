@@ -73,7 +73,8 @@ export default function ListingCard({
         <div className="card-content">
           <div className="card-top">
             <div className="tag-row">
-              <span className="tag cat" style={{ color: CATEGORY_COLOR[listing.category] }}>
+              <span className="tag cat">
+                <span className="cat-dot" style={{ background: CATEGORY_COLOR[listing.category] }} />
                 {CATEGORY_LABEL[listing.category]}
               </span>
             </div>
@@ -115,7 +116,7 @@ export default function ListingCard({
                 rel="noopener"
                 className="directions-link"
               >
-                &#128205; Get directions
+                Get directions
               </a>
             </div>
           ))}
@@ -140,7 +141,7 @@ export default function ListingCard({
             rel="noopener"
             className="signup-link"
           >
-            &#128221; Register
+            Register
           </a>
         )}
         {hasClockTime(new Date(listing.start_time)) && (
@@ -151,7 +152,7 @@ export default function ListingCard({
               rel="noopener"
               className="calendar-link"
             >
-              &#128197; Add to calendar
+              Add to calendar
             </a>
           ) : (
             <a
@@ -159,7 +160,7 @@ export default function ListingCard({
               download={icsFilename(listing)}
               className="calendar-link"
             >
-              &#128197; Add to calendar
+              Add to calendar
             </a>
           )
         )}
@@ -170,13 +171,13 @@ export default function ListingCard({
             rel="noopener"
             className="directions-link"
           >
-            &#128205; Get directions
+            Get directions
           </a>
         )}
         {/* Invisible stand-ins for any missing action keep the gap the same as a row with all three. */}
-        {!listing.signup_url && <span className="card-action-ghost" aria-hidden="true">&#128221; Register</span>}
-        {!hasClockTime(new Date(listing.start_time)) && <span className="card-action-ghost" aria-hidden="true">&#128197; Add to calendar</span>}
-        {listing.stops.length > 1 && <span className="card-action-ghost" aria-hidden="true">&#128205; Get directions</span>}
+        {!listing.signup_url && <span className="card-action-ghost" aria-hidden="true">Register</span>}
+        {!hasClockTime(new Date(listing.start_time)) && <span className="card-action-ghost" aria-hidden="true">Add to calendar</span>}
+        {listing.stops.length > 1 && <span className="card-action-ghost" aria-hidden="true">Get directions</span>}
       </div>
     </li>
   );

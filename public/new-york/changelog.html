@@ -168,13 +168,63 @@
   .logo-city{font-size:11px;font-weight:600;letter-spacing:0.02em;color:var(--city-primary-text);}
   .logo .accent{color:var(--teal);}
   ::selection{background:rgba(255,102,0,0.18);}
+
+  /* ===== Calm design, the same on every page: white page, soft fills, no hard lines ===== */
+  :root{
+    --paper:#FFFFFF;--paper-alt:#FAF8F6;--card-fill:#FAF8F6;--city-tint:#FFFAF6;--city-soft:#FDEEE2;
+    --line:#E3E7EE;--muted:#566070;--teal-text:#0A7562;
+    --soft:0 1px 2px rgba(96,52,16,.05),0 4px 16px rgba(96,52,16,.07);
+  }
+  :focus-visible{outline:3px solid var(--city-primary);outline-offset:2px;}
+  nav,footer{border:0;box-shadow:none;}
+  nav{background:rgba(255,255,255,.94);}
+  footer,.install-banner{background:var(--paper-alt);border:0;}
+  .nav-inner{max-width:1440px;padding:14px 28px;flex-wrap:nowrap;gap:12px;}
+  .install-banner-inner{max-width:1440px;padding-left:28px;padding-right:28px;}
+  .footer-inner{max-width:1440px;padding-left:28px;padding-right:28px;}
+  .btn-solid{padding:10px 18px;border-radius:10px;}
+  .install-banner-btn{border-radius:10px;}
+  .logo,footer .logo,.site-top .logo,.sf-brand .logo{display:inline-flex;align-items:center;gap:10px;font-size:18px;line-height:1.1;letter-spacing:-0.02em;white-space:nowrap;}
+  .logo-mark{width:38px;height:38px;flex:0 0 auto;}
+  .logo-text .logo-city{display:block;margin-top:2px;font-size:13px;font-weight:600;letter-spacing:0;color:var(--city-primary-text);}
+  .nav-links{gap:4px;}
+  .nav-links > *{padding:9px 16px;border-radius:10px;transition:background-color .15s ease;}
+  .nav-links a:hover{background:var(--card-fill);color:var(--ink);}
+  .nav-links .on{background:var(--city-soft);color:var(--city-primary-text);text-decoration:none;}
+  @media (max-width:760px){
+    .nav-inner{padding:12px 18px 10px;}
+    .footer-inner,.install-banner-inner{padding-left:18px;padding-right:18px;}
+    .btn-solid{font-size:13px;padding:9px 12px;}
+    .logo,footer .logo,.site-top .logo,.sf-brand .logo{font-size:17px;gap:9px;}
+    .logo-mark{width:36px;height:36px;}
+  }
+  @media (max-width:350px){
+    .logo,.site-top .logo{font-size:14px;gap:7px;}.logo-mark{width:30px;height:30px;}
+    .btn-solid,.top-link{font-size:12.5px;padding:9px 10px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+
+  body{background:linear-gradient(var(--city-tint),#fff 460px) no-repeat #fff;}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:10px;text-wrap:balance;}
+  .sub{font-size:16px;line-height:1.55;color:#3F4A5C;}
+
+  .wrap{max-width:820px;}
+  .entry,.entry:first-of-type{border:0;border-radius:18px;background:var(--card-fill);padding:26px 28px;margin-bottom:16px;}
+  .entry-date{font-size:13.5px;letter-spacing:0;text-transform:none;}
+  .entry-title{font-size:22px;letter-spacing:-0.01em;}
+  .entry-blurb{font-size:16px;color:#3F4A5C;max-width:640px;}
+  .section-head{font-size:14.5px;letter-spacing:0;text-transform:none;}
+  .section-head.new{color:var(--teal-text);}
+  .section-head.fixed{color:#B3342A;}
+  .item-list li{font-size:15px;}
+  @media (max-width:520px){.wrap{padding-left:18px;padding-right:18px;}.entry,.entry:first-of-type{padding:20px;}}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <a class="logo" href="/new-york">Freebies <span class="accent">Near Me</span> <span class="logo-city">New York</span></a>
+    <a class="logo" href="/new-york"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">New York</span></span></a>
     <a class="btn-solid" href="/new-york">Back to map</a>
   </div>
 </nav>
@@ -247,7 +297,7 @@
 
 <footer>
   <div class="footer-inner">
-    <a class="logo" href="/new-york">Freebies <span class="accent">Near Me</span> <span class="logo-city">New York</span></a>
+    <a class="logo" href="/new-york"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">New York</span></span></a>
     <div class="footer-links">
       <a class="feedback-link" href="/new-york/free-things-to-do">Free things to do</a>
       <a class="feedback-link" href="/new-york/advertise">Advertise</a>
@@ -272,6 +322,22 @@
   // Newest first. Add a new object to the top of this array whenever you
   // ship something worth telling people about - no build step needed.
   const CHANGELOG = [
+    {
+      date: 'December 14, 2026',
+      emoji: '\u{1F3A8}',
+      title: 'A calmer, clearer look',
+      blurb: 'The whole site has a lighter design that is easier to read on any screen.',
+      sections: [
+        { heading: 'New', tone: 'new', emoji: '\u{1F195}', items: [
+          { label: 'New logo', text: 'A ticket with a map pin, in the color of each city.' },
+        ]},
+        { heading: 'Improved', tone: 'improved', emoji: '\u{2728}', items: [
+          { label: 'Bigger map', text: 'The map on the home page now fills half the screen on a computer.' },
+          { label: 'Simpler cards', text: 'Each card shows what it is, when and where. Open Details for the rest.' },
+          { label: 'Easier filters', text: 'Pick a time right away, then narrow by category or neighborhood.' },
+        ]},
+      ],
+    },
     {
       date: 'December 11, 2026',
       emoji: '\u{1F4CD}',

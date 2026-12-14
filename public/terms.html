@@ -24,8 +24,8 @@
 <script defer src="/_vercel/speed-insights/script.js"></script>
 <title>Terms of Use | Freebies Near Me</title>
 <meta name="description" content="Terms of use for Freebies Near Me: ownership of submitted content, how listings work, and our liability disclaimer.">
-<link rel="icon" type="image/svg+xml" href="/toronto/assets/favicon.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="/toronto/assets/favicon-192.png">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/brand/favicon-192.png">
 <link rel="manifest" href="/home.webmanifest">
 <link rel="canonical" href="https://www.freebiesnearme.app/terms">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -149,12 +149,78 @@
     .site-top .logo{font-size:17px;}
   }
   .logo{font-size:20px;}
+
+  /* ===== Calm design, the same on every page: white page, soft fills, no hard lines ===== */
+  :root{
+    --paper:#FFFFFF;--paper-alt:#F5F8F7;--card-fill:#F5F8F7;--city-tint:#F6FBF9;--city-soft:#E5F2EE;
+    --line:#E3E7EE;--muted:#566070;--teal-text:#0A7562;
+    --soft:0 1px 2px rgba(18,60,52,.05),0 4px 16px rgba(18,60,52,.07);
+  }
+  :focus-visible{outline:3px solid var(--city-primary);outline-offset:2px;}
+  nav,footer{border:0;box-shadow:none;}
+  nav{background:rgba(255,255,255,.94);}
+  footer,.install-banner{background:var(--paper-alt);border:0;}
+  .nav-inner{max-width:1440px;padding:14px 28px;flex-wrap:nowrap;gap:12px;}
+  .install-banner-inner{max-width:1440px;padding-left:28px;padding-right:28px;}
+  .footer-inner{max-width:1440px;padding-left:28px;padding-right:28px;}
+  .btn-solid{padding:10px 18px;border-radius:10px;}
+  .install-banner-btn{border-radius:10px;}
+  .logo,footer .logo,.site-top .logo,.sf-brand .logo{display:inline-flex;align-items:center;gap:10px;font-size:18px;line-height:1.1;letter-spacing:-0.02em;white-space:nowrap;}
+  .logo-mark{width:38px;height:38px;flex:0 0 auto;}
+  .logo-text .logo-city{display:block;margin-top:2px;font-size:13px;font-weight:600;letter-spacing:0;color:var(--city-primary-text);}
+  .nav-links{gap:4px;}
+  .nav-links > *{padding:9px 16px;border-radius:10px;transition:background-color .15s ease;}
+  .nav-links a:hover{background:var(--card-fill);color:var(--ink);}
+  .nav-links .on{background:var(--city-soft);color:var(--city-primary-text);text-decoration:none;}
+  @media (max-width:760px){
+    .nav-inner{padding:12px 18px 10px;}
+    .footer-inner,.install-banner-inner{padding-left:18px;padding-right:18px;}
+    .btn-solid{font-size:13px;padding:9px 12px;}
+    .logo,footer .logo,.site-top .logo,.sf-brand .logo{font-size:17px;gap:9px;}
+    .logo-mark{width:36px;height:36px;}
+  }
+  @media (max-width:350px){
+    .logo,.site-top .logo{font-size:14px;gap:7px;}.logo-mark{width:30px;height:30px;}
+    .btn-solid,.top-link{font-size:12.5px;padding:9px 10px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+
+  body{background:linear-gradient(var(--city-tint),#fff 460px) no-repeat #fff;}
+  h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:10px;text-wrap:balance;}
+  .sub{font-size:16px;line-height:1.55;color:#3F4A5C;}
+
+  .updated{font-size:13.5px;}
+  .legal h2{font-size:20px;letter-spacing:-0.01em;margin-top:36px;}
+  .legal p,.legal li{font-size:16px;line-height:1.65;max-width:660px;}
+  .legal a{color:var(--city-primary-text);}
+  .about-perks{max-width:660px;}
+  .about-perk{border:0;border-radius:14px;background:var(--card-fill);padding:18px 20px;}
+  .about-perk strong{font-size:16px;}
+  .about-perk span{font-size:14.5px;line-height:1.5;}
+  .ad-choice{border:0;border-radius:12px;max-width:660px;}
+
+  /* sitewide header and footer, as on the front page */
+  .site-top,.sf{max-width:1440px;padding-left:28px;padding-right:28px;}
+  .site-top .logo{font-size:19px;}
+  .top-city{border-radius:10px;}
+  .top-city:hover{background:var(--city-soft);}
+  .top-link{border-radius:10px;padding:10px 18px;background:var(--city-primary);}
+  .top-link:hover{background:var(--city-primary-dark);}
+  .sf-col h3{font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;}
+  .sf-col a{font-weight:500;}
+  .sf-note{border:0;padding-top:4px;}
+  @media (max-width:520px){
+    .site-top,.sf{padding-left:18px;padding-right:18px;}
+    .site-top .logo{font-size:17px;}
+    .top-link{font-size:13px;padding:10px 12px;}
+  }
+  @media (max-width:350px){.site-top .logo{font-size:15px;}.top-link{font-size:12.5px;padding:9px 10px;}}
 </style>
 </head>
 <body>
 
 <header class="site-top">
-  <a class="logo" href="/">Freebies <span class="accent">Near Me</span></a>
+  <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg>Freebies Near Me</a>
   <div class="nav-actions">
     <a class="top-city" style="--c:#274490" href="/toronto" data-ev="city_select" data-city="toronto" data-loc="header">Toronto</a>
     <a class="top-city" style="--c:#FF6600" href="/new-york" data-ev="city_select" data-city="new-york" data-loc="header">New York</a>
@@ -255,7 +321,7 @@
 <footer>
   <div class="sf">
     <div class="sf-brand">
-      <a class="logo" href="/">Freebies <span class="accent">Near Me</span></a>
+      <a class="logo" href="/"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg>Freebies Near Me</a>
       <p>Free things for hunters, a built-in audience for brands.</p>
     </div>
     <div class="sf-col" role="navigation" aria-label="Cities">

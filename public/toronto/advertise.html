@@ -329,13 +329,145 @@
   .logo-city{font-size:11px;font-weight:600;letter-spacing:0.02em;color:var(--city-primary-text);}
   .logo .accent{color:var(--teal);}
   ::selection{background:rgba(39,68,144,0.18);}
+
+  /* ===== Calm design, the same on every page: white page, soft fills, no hard lines ===== */
+  :root{
+    --paper:#FFFFFF;--paper-alt:#F7F8FB;--card-fill:#F7F8FB;--city-tint:#F7F9FE;--city-soft:#E9EEF9;
+    --line:#E3E7EE;--muted:#566070;--teal-text:#0A7562;
+    --soft:0 1px 2px rgba(28,50,112,.05),0 4px 16px rgba(28,50,112,.07);
+  }
+  :focus-visible{outline:3px solid var(--city-primary);outline-offset:2px;}
+  nav,footer{border:0;box-shadow:none;}
+  nav{background:rgba(255,255,255,.94);}
+  footer,.install-banner{background:var(--paper-alt);border:0;}
+  .nav-inner{max-width:1440px;padding:14px 28px;flex-wrap:nowrap;gap:12px;}
+  .install-banner-inner{max-width:1440px;padding-left:28px;padding-right:28px;}
+  .footer-inner{max-width:1440px;padding-left:28px;padding-right:28px;}
+  .btn-solid{padding:10px 18px;border-radius:10px;}
+  .install-banner-btn{border-radius:10px;}
+  .logo,footer .logo,.site-top .logo,.sf-brand .logo{display:inline-flex;align-items:center;gap:10px;font-size:18px;line-height:1.1;letter-spacing:-0.02em;white-space:nowrap;}
+  .logo-mark{width:38px;height:38px;flex:0 0 auto;}
+  .logo-text .logo-city{display:block;margin-top:2px;font-size:13px;font-weight:600;letter-spacing:0;color:var(--city-primary-text);}
+  .nav-links{gap:4px;}
+  .nav-links > *{padding:9px 16px;border-radius:10px;transition:background-color .15s ease;}
+  .nav-links a:hover{background:var(--card-fill);color:var(--ink);}
+  .nav-links .on{background:var(--city-soft);color:var(--city-primary-text);text-decoration:none;}
+  @media (max-width:760px){
+    .nav-inner{padding:12px 18px 10px;}
+    .footer-inner,.install-banner-inner{padding-left:18px;padding-right:18px;}
+    .btn-solid{font-size:13px;padding:9px 12px;}
+    .logo,footer .logo,.site-top .logo,.sf-brand .logo{font-size:17px;gap:9px;}
+    .logo-mark{width:36px;height:36px;}
+  }
+  @media (max-width:350px){
+    .logo,.site-top .logo{font-size:14px;gap:7px;}.logo-mark{width:30px;height:30px;}
+    .btn-solid,.top-link{font-size:12.5px;padding:9px 10px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+  /* the two pitches: quiet text on a soft card, the live preview underneath */
+  .why-band{background:#fff;border:0;}
+  .why .kicker,.brands .kicker{font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;margin-bottom:8px;}
+  .why-grid{gap:22px;}
+  .why-grid > div{border:0;border-radius:18px;background:var(--card-fill);}
+  .why-grid:not(.brands-grid) .why-body,.brands-grid .why-body{background:none;padding:28px 30px 4px;}
+  .why-grid h3{font-size:22px;}
+  .why-grid:not(.brands-grid) .why-text h3,.brands-grid .why-text h3{color:var(--ink);}
+  .why-grid:not(.brands-grid) .why-text p,.brands-grid .why-text p{color:#3F4A5C;}
+  .why-visual,.brands .why-visual{background:none;border:0;padding:24px 30px 30px;}
+  .brands{background:#FFF9EE;color:var(--ink);}
+  .brands .kicker{color:#79500B;}
+  .brands .sec-head h2,.brands .placement-title{color:var(--ink);}
+  .brands .lead,.brands .placement-head p,.stats-note,.stat span{color:#4F4A40;}
+  .brands .why-grid > div{background:#fff;}
+  .btn-city{border-radius:10px;}
+  .stat{background:#fff;border:0;}
+  .brands .pl-pill,.pt-badge{background:var(--amber-dim);color:#79500B;border-radius:7px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;padding:4px 10px;}
+  .brands .placement + .placement{margin-top:44px;}
+  .premium-tease{border:0;background:#FCEED8;border-radius:18px;}
+  .pt-badge{background:#fff;}
+  .pt-head h3,.pt-item h4{color:var(--ink);}
+  .pt-head p,.pt-item p{color:#4F4A40;}
+  .pt-ico{background:#fff;color:#A36A0C;}
+
+  /* the previews, redrawn as the new city page cards */
+  .cc{--paper:var(--card-fill);--stub:var(--card-fill);}
+  .brands .cc{--stub:#fff;}
+  .cc .card{border:0 !important;border-radius:14px;padding:16px 18px 14px;background:#fff;overflow:hidden;}
+  .brands .cc .card:not(.sponsored){background:#F8F6F2;}
+  .cc .card::before,.cc .card::after{display:none;}
+  .cc .tag.cat{background:none !important;padding:0;font-size:13px;font-weight:600;}
+  .cc .status-badge{font-size:12.5px;font-weight:600;border-radius:7px;}
+  .cc .status-badge.live{color:#0A7562;}
+  .cc .status-badge.soon{background:var(--card-fill);color:#3F4A5C;}
+  .cc .status-badge.soon .dot{display:none;}
+  .cc .card-what{font-size:18px;line-height:1.25;letter-spacing:-0.01em;}
+  .cc .card-brand,.cc .card-description{font-size:14px;font-weight:400;}
+  .cc .card-meta{position:relative;border-top:0;margin:12px 0 0;padding-top:12px;font-size:13px;}
+  .cc .card-meta::before,.cc .card-meta::after{content:"";position:absolute;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--stub);}
+  .cc .card-meta::before{left:-27px;}
+  .cc .card-meta::after{right:-27px;}
+  .cc .card-actions span{font-size:13.5px;font-weight:600;color:var(--brand);}
+  .cc .card.sponsored{background:#FFF9EE;}
+  .cc .sponsored-flag{position:static;transform:none;border:0;background:none;color:#79500B;font:600 12.5px 'Inter',sans-serif;letter-spacing:0;text-transform:none;padding:0 0 8px;}
+  .cc .status-chip,.cc .cat-chip{border-color:transparent;border-radius:10px;padding:8px 13px;color:var(--ink);}
+  .cc .status-chip.active,.cc .cat-chip.active{color:#fff;}
+  .brands .cc .cat-chip:not(.active){background:#F8F6F2;}
+  .cc .report-chip{border-color:transparent;background:var(--card-fill);border-radius:8px;font-size:12.5px;}
+  .cc .cal-grid,.cc .map-box{border:0;border-radius:14px;}
+  .cc .cal-weekday{border-bottom:0;text-transform:none;letter-spacing:0;font-weight:600;}
+  .cc .cal-day,.cc .cal-day-empty{border:0;background:#fff;}
+  .cc .cal-day-selected{border-radius:10px;background:var(--teal-dim);}
+  .cc .cal-nav-btn{border:0;background:#fff;}
+  .cc .live-note,.cc .sample-note{font-size:13px;}
+
+  .cc .card.sponsored:has(.ad-inquire-link) .card-top{display:none;}
+  .cc .card.sponsored:has(.ad-inquire-link) .card-what{margin-top:0;}
+  .cc .card.sponsored .card-meta:has(.ad-inquire-link)::before,.cc .card.sponsored .card-meta:has(.ad-inquire-link)::after{display:none;}
+  .cc .ad-inquire-link{align-self:flex-start;background:var(--city-primary);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;}
+
+  .brands{padding:56px 0 80px;}
+  .wrap{max-width:1440px;}
+  .brands h1{color:var(--ink);}
+  .brands h1 em{color:#0A7A66;}
+  .placement-head h2{color:var(--ink);}
+  .placement-head p{color:#4F4A40;}
+  .inquire-card{border-radius:18px;box-shadow:var(--soft);}
+  .pitch-main .why-text p{min-height:0;}
+  .pitch-main .why-grid:not(.brands-grid) .why-body,.pitch-main .brands-grid .why-body{padding:24px 24px 0;}
+  .pitch-main .why-visual{padding:20px 24px 24px;}
+  @media (max-width:520px){.wrap{padding-left:18px;padding-right:18px;}.brands{padding:36px 0 56px;}}
+
+  /* forms: filled fields, one clear focus ring */
+  label{font-size:14px;font-weight:600;gap:7px;}
+  input,select,textarea{font-size:16px;padding:12px 14px;border-radius:10px;border-color:transparent;background:#fff;box-shadow:0 0 0 1px rgba(60,75,100,.2),0 2px 8px rgba(40,55,80,.05);min-width:0;}
+  input::placeholder,textarea::placeholder{color:#5D6879;}
+  input:focus,select:focus,textarea:focus{outline:0;box-shadow:0 0 0 3px var(--city-primary);}
+  input[type=file]{font-size:14px;}
+  input.field-error,textarea.field-error{border-color:transparent;box-shadow:0 0 0 2px var(--coral);}
+  .field-error-msg{color:#B3342A;font-size:13px;}
+  .mode-btn{border-color:transparent;border-radius:12px;background:#fff;box-shadow:var(--soft);font-size:15px;}
+  .mode-btn small{font-size:13px;}
+  .mode-btn.active{border-color:transparent;background:var(--city-soft);color:var(--city-primary-text);}
+  .mode-btn.active small{color:var(--city-primary-text);}
+  .location-entry,.datetime-entry{border:0;border-radius:14px;background:var(--card-fill);padding:16px;}
+  .suggestions{border:0;border-radius:12px;box-shadow:0 8px 28px rgba(40,55,80,.16);}
+  .suggestion-item{border:0;}
+  .add-location-btn,.add-datetime-btn,.coords,.coords-label{color:var(--city-primary-text);}
+  .remove-location-btn,.remove-datetime-btn,.photo-remove{color:#B3342A;}
+  #pickMap{border:0;border-radius:14px;}
+  .map-hint{font-size:13px;}
+  .photo-preview img{border:0;}
+  .submit-btn{border-radius:10px;font-size:16px;padding:14px;}
+  .note{border:0;border-radius:12px;font-size:13.5px;line-height:1.5;padding:14px 16px;}
+  .result.ok{color:var(--teal-text);}
+  .result.err{color:#B3342A;}
 </style>
 </head>
 <body>
 
 <nav>
   <div class="nav-inner">
-    <a class="logo" href="/toronto">Freebies <span class="accent">Near Me</span> <span class="logo-city">Toronto</span></a>
+    <a class="logo" href="/toronto"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">Toronto</span></span></a>
     <a class="btn-solid" href="/toronto/submit">Submit an event</a>
   </div>
 </nav>
@@ -521,7 +653,7 @@
 
 <footer>
   <div class="footer-inner">
-    <a class="logo" href="/toronto">Freebies <span class="accent">Near Me</span> <span class="logo-city">Toronto</span></a>
+    <a class="logo" href="/toronto"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">Toronto</span></span></a>
     <div class="footer-links">
       <a class="feedback-link" href="/toronto/free-things-to-do">Free things to do</a>
       <a class="feedback-link" href="/toronto/advertise">Advertise</a>
@@ -904,14 +1036,14 @@
       + '<div class="card-top"><span class="tag cat" style="color:#9C6B14;background:#fff">Featured spot</span></div>'
       + '<div class="card-what">Your message, front and centre</div>'
       + '<div class="card-brand">Your brand, your offer and your link.</div>'
-      + '<div class="card-meta"><span class="ad-inquire-link">Your call to action &rarr;</span></div></div>'
+      + '<div class="card-meta"><span class="ad-inquire-link">Your call to action</span></div></div>'
       + '<div class="sample-note">Sample featured card, shown with every filter</div>');
     // 4. your own message: it does not have to be a dated event
     function ad(what, brand){
       return '<div class="card sponsored"><div class="sponsored-flag">Advertisement</div>'
         + '<div class="card-top"><span class="tag cat" style="color:#9C6B14;background:#fff">Featured spot</span></div>'
         + '<div class="card-what">' + what + '</div><div class="card-brand">' + brand + '</div>'
-        + '<div class="card-meta"><span class="ad-inquire-link">Your call to action &rarr;</span></div></div>';
+        + '<div class="card-meta"><span class="ad-inquire-link">Your call to action</span></div></div>';
     }
     put('wbLocal', ad('Grand opening this weekend', 'Your store, your address, your welcome offer')
       + '<div class="sample-note">Sample: no date, time or event needed</div>');
