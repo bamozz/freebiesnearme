@@ -732,6 +732,34 @@
   @media (max-width:620px){.list-scroll{grid-template-columns:minmax(0,1fr);gap:16px;}}
   @media (max-width:350px){.nav-inner .logo-city{display:none;}}
   @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}
+
+  /* ===== No hard lines: shapes are separated by soft fills, not outlines ===== */
+  :root{--city-tint:#F7F9FE;--card-fill:#F7F8FB;--soft:0 1px 2px rgba(28,50,112,.05),0 4px 16px rgba(28,50,112,.07);}
+  nav,footer{box-shadow:none;border:0;}
+  .bottom-tabbar{border-top:0;box-shadow:0 -4px 18px rgba(28,50,112,.07);}
+  .install-banner{border:0;}
+  #searchInput,.menu-btn,.filter-drawer .chip-row{border-color:transparent;box-shadow:var(--soft);}
+  #searchInput:focus{border-color:transparent;box-shadow:0 0 0 3px rgba(39,68,144,.28);}
+  .menu-btn[aria-expanded="true"]{border-color:transparent;}
+  button.status-chip:hover{background:#E9EEF9;}
+  button.cat-chip{border-color:transparent;background:var(--card-fill);}
+  button.cat-chip:hover{border-color:transparent;background:#E9EEF9;}
+  .hero-guides a,.card-actions a{text-decoration:none;}
+  .hero-guides a:hover,.card-actions a:hover{text-decoration:underline;}
+  .card,.card:hover{border:0;background:var(--card-fill);}
+  .card.selected{border:0;box-shadow:none;background:#EDF2FC;}
+  .card.sponsored,.card.sponsored:hover{border:0;background:#FFF9EE;}
+  .sponsored-flag{background:none;padding-bottom:0;}
+  .card.ad-card .card-body{padding-top:8px;}
+  .ticket-stub{border-top:0;padding-top:12px;}
+  .ticket-stub::before,.ticket-stub::after{border:0;top:-9px;}
+  .card-details{border-top:0;padding-top:4px;}
+  .stub-actions .signup-link{border-color:transparent;background:#fff;box-shadow:var(--soft);}
+  .stub-actions .signup-link:hover{border-color:transparent;background:#E9EEF9;}
+  .report-chip,.report-details,.update-photo-thumb{border-color:transparent;}
+  .status-badge.soon{background:#E9EEF9;}
+  #map,.map-legend,.maplibregl-popup-content{border:0;}
+  .map-legend{box-shadow:var(--soft);}
 </style>
 </head>
 <body>
