@@ -26,6 +26,11 @@ export async function generateMetadata({
   };
 }
 
+// New York's orange is never set on an orange tint, so its tints are neutral greys.
+const NEUTRAL_TINTS: Record<string, string> = {
+  'new-york': '--city-tint:#F3F5F8;--city-soft:#E4E8EE;--card-fill:#F5F6F8;',
+};
+
 export default async function CityLayout({
   children,
   params,
@@ -40,7 +45,7 @@ export default async function CityLayout({
         <style
           // Values come from the static CITIES config, not from user input.
           dangerouslySetInnerHTML={{
-            __html: `:root{--city-primary:${city.primary};--city-primary-dark:${city.primaryDark};--city-primary-text:${city.primaryText};}`,
+            __html: `:root{--city-primary:${city.primary};--city-primary-dark:${city.primaryDark};--city-primary-text:${city.primaryText};${NEUTRAL_TINTS[city.slug] ?? ''}}`,
           }}
         />
       )}

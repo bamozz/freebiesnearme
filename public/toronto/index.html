@@ -786,6 +786,11 @@
     #map{height:min(calc(100vh - 116px),820px);}
   }
   @media (min-width:921px) and (max-width:1140px){.layout{grid-template-columns:340px minmax(0,1fr);}}
+  /* no green on green, no orange on orange (Sharon, Dec 14 2026) */
+  .status-badge.live,.cc .status-badge.live,.update-tag.confirm,.result.ok{background:#0A7562;color:#fff;}
+  .status-badge.live .dot,.status-badge.live .pulse{background:#fff;}
+  .card.sponsored,.card.sponsored:hover,.cc .card.sponsored{background:#E9ECF1;}
+  .sponsored-flag,.cc .sponsored-flag{background:none;color:#151B21;}
 </style>
 </head>
 <body>
