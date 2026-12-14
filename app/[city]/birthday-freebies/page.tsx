@@ -32,12 +32,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const SECTIONS: { id: string; jump: string; heading: string; lead?: string; how: string; tone: FactTone; offers: BirthdayOffer[] }[] = [
-  { id: 'no-sign-up', jump: 'No sign up', heading: 'Birthday freebies with no sign up', how: 'How to get it', tone: 'teal', offers: NO_SIGN_UP },
+  { id: 'no-sign-up', jump: 'No sign up', heading: 'Birthday freebies with no sign up', lead: 'No account needed. These are sit down restaurants, so plan on ordering a meal, and ask about any conditions.', how: 'How to get it', tone: 'teal', offers: NO_SIGN_UP },
   {
     id: 'free-sign-up',
     jump: 'Free sign up',
     heading: 'Birthday freebies with a free sign up',
-    lead: 'Join before your birthday and add your birth date. Some brands need a week or two.',
+    lead: 'Join before your birthday and add your birth date. Some brands need a week or two, and some have a minimum age.',
     how: 'How to get it',
     tone: 'blue', offers: FREE_SIGN_UP,
   },
@@ -45,7 +45,7 @@ const SECTIONS: { id: string; jump: string; heading: string; lead?: string; how:
     id: 'past-purchase',
     jump: 'Past purchase needed',
     heading: 'Birthday freebies for members with a past purchase',
-    lead: 'These are free on the day, but you need to have bought something earlier.',
+    lead: 'These are free, but you need to have bought something earlier.',
     how: 'What you need',
     tone: 'amber', offers: PAST_PURCHASE,
   },
@@ -63,7 +63,7 @@ export default async function BirthdayFreebiesPage({ params }: Props) {
       h1="Birthday Freebies in Toronto"
       intro={[
         'Plenty of Toronto restaurants, cafés and shops give you something free on your birthday. This guide sorts them by what you need to do: just show up, sign up first, or buy something.',
-        `Last updated ${updated}. Details come from each brand's own website. Offers can change and may vary by location, so confirm with the brand before you go. Freebies Near Me is not affiliated with these brands.`,
+        `Last updated ${updated}. Details come from each brand's own website. Offers have their own terms, can change and may only be at participating locations, so confirm with the brand before you go. Freebies Near Me is not affiliated with these brands.`,
       ]}
       sections={[]}
       emptyText=""
@@ -89,7 +89,7 @@ export default async function BirthdayFreebiesPage({ params }: Props) {
         <ul>
           <li>Two weeks before: join the programs you want and add your birth date.</li>
           <li>One week before: look for coupons in your email and apps.</li>
-          <li>On the day: bring photo ID and start with the offers that are only good on your birthday, like Denny&apos;s and Starbucks.</li>
+          <li>On the day: bring photo ID and start with offers that are only good on your birthday, like Denny&apos;s.</li>
         </ul>
       </section>
       <section className="guide-section guide-facts">
