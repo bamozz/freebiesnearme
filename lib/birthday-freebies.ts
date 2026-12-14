@@ -17,7 +17,7 @@ export const NO_SIGN_UP: BirthdayOffer[] = [
 
 export const FREE_SIGN_UP: BirthdayOffer[] = [
   { brand: "Kettlemans Bagel", url: "https://www.kettlemansbagels.ca/faq/", gift: "6 bagels", how: "Join the app at least 14 days before. Valid for 2 days from your birthday.", photo: "bagels" },
-  { brand: "COBS Bread", url: "https://www.cobsbread.com/pages/rewards", gift: "A cinnamon bun, plus a scone on your half birthday", how: "Join COBS Club. Valid for 14 days after your birthday.", photo: "cinnamon-buns" },
+  { brand: "COBS Bread", url: "https://www.cobsbread.com/pages/terms-conditions", gift: "A cinnamon bun, plus a scone on your half birthday", how: "Join COBS Club. Valid for 14 days after your birthday.", photo: "cinnamon-buns" },
   { brand: "BarBurrito", url: "https://www.barburrito.ca/vip-new/", gift: "A Churro + Dip or an Oreo Churro", how: "Save your birth date in the app.", photo: "churros" },
   { brand: "Jugo Juice", url: "https://rewards.jugojuice.com/", gift: "A large smoothie", how: "Join Jugo Juice Rewards.", photo: "berry-smoothie" },
   { brand: "Menchie's", url: "https://www.menchies.com/mysmileage", gift: "$5 of frozen yogurt", how: "Register for My Smileage.", photo: "frozen-yogurt" },

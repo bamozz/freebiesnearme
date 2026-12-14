@@ -46,7 +46,6 @@ export const BIRTHDAY_PHOTOS = {
   "churros": { file: '/guides/birthday/churros.jpg', width: 720, height: 480, alt: "Churros on a plate", author: "Félix Girault", source: "https://unsplash.com/photos/F_eguwdnmNo", licence: 'Unsplash' },
   "berry-smoothie": { file: '/guides/birthday/berry-smoothie.jpg', width: 720, height: 480, alt: "Berry smoothie in a glass", author: "Denis", source: "https://unsplash.com/photos/hsTwPUzFegQ", licence: 'Unsplash' },
   "frozen-yogurt": { file: '/guides/birthday/frozen-yogurt.jpg', width: 720, height: 480, alt: "Cup of frozen yogurt with strawberries", author: "David Trinks", source: "https://unsplash.com/photos/p9D4LTQnbvY", licence: 'Unsplash' },
-  "slush-drinks": { file: '/guides/birthday/slush-drinks.jpg', width: 720, height: 480, alt: "Three colourful slush drinks", author: "joe boshra", source: "https://unsplash.com/photos/okYPWVn9wGk", licence: 'Unsplash' },
   "lattice-pie": { file: '/guides/birthday/lattice-pie.jpg', width: 720, height: 480, alt: "Pie with a lattice crust", author: "Danil Aksenov", source: "https://unsplash.com/photos/bkXzABDt08Q", licence: 'Unsplash' },
   "pasta": { file: '/guides/birthday/pasta.jpg', width: 720, height: 480, alt: "Bowl of penne in tomato sauce", author: "Orkun Orcan", source: "https://unsplash.com/photos/w0GyGNyGo6Y", licence: 'Unsplash' },
   "cheesecake": { file: '/guides/birthday/cheesecake.jpg', width: 720, height: 480, alt: "Slice of cheesecake with berries", author: "Kofi Okyere", source: "https://unsplash.com/photos/xx1USWIvIFc", licence: 'Unsplash' },
