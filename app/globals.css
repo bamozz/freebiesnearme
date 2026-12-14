@@ -678,3 +678,8 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .sf-brand{grid-column:1 / -1;}
   .sf .footer-hubs p{line-height:2;}
 }
+
+/* ===== A city can colour its event cards (eventCard in lib/cities.ts) ===== */
+.hub-list > .card:not(.sponsored),.hub-list > .card:not(.sponsored):hover{background:var(--event-card,var(--card-fill));}
+.hub-list .status-badge.soon{background:var(--event-badge,var(--city-soft));}
+.cal-day-item{background:var(--event-card,#fff);}

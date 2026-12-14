@@ -28,6 +28,11 @@ export type CityConfig = {
   primaryDark: string;
   // Darker shade for small text on white, where the main colour is too light.
   primaryText: string;
+  // Event card background and the 'coming up' label on it, when the city does
+  // not use the neutral defaults in globals.css.
+  eventCard?: string;
+  eventBadge?: string;
+  eventLink?: string;
 };
 
 // Curated New York place list. New York means New York City as defined by
@@ -144,6 +149,9 @@ export const CITIES: Record<string, CityConfig> = {
     primary: '#FF6600',
     primaryDark: '#CC5200',
     primaryText: '#C24E00',
+    eventCard: '#FFF1E4',
+    eventBadge: '#FBDDC6',
+    eventLink: '#AD4500',
     neighbourhoods: NEW_YORK_NEIGHBOURHOODS,
     popularSlugs: [
       'times-square',

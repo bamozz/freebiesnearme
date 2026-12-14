@@ -41,7 +41,7 @@ export default async function CityLayout({
         <style
           // Values come from the static CITIES config, not from user input.
           dangerouslySetInnerHTML={{
-            __html: `:root{--city-primary:${city.primary};--city-primary-dark:${city.primaryDark};--city-primary-text:${city.primaryText};}`,
+            __html: `:root{--city-primary:${city.primary};--city-primary-dark:${city.primaryDark};--city-primary-text:${city.primaryText};${city.eventCard ? `--event-card:${city.eventCard};--event-badge:${city.eventBadge};` : ''}}${city.eventLink ? `.hub-list > .card,.cal-day-item{--city-primary-text:${city.eventLink};}` : ''}`,
           }}
         />
       )}
