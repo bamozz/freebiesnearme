@@ -16,7 +16,11 @@ function Credit({ photo, stock }: { photo: GuidePhoto; stock?: boolean }) {
   if (photo.licence === 'Unsplash') {
     return <p className="photo-credit">{stock ? 'Stock photo, not the actual item' : 'Photo'}: {photo.author} on <Ext href={photo.source}>Unsplash</Ext></p>;
   }
-  const whole = photo.licence === 'CC BY-SA 4.0';
+  if (photo.licence === 'Public domain') {
+    return <p className="photo-credit">Photo: {photo.author}, public domain. <Ext href={photo.source}>Source</Ext>.</p>;
+  }
+  // The museum frame is 4:3, so a 4:3 photo is not trimmed.
+  const whole = Math.abs(photo.width / photo.height - 4 / 3) < 0.01;
   return (
     <p className="photo-credit">
       Photo: {photo.author}, <Ext href={licenceUrl(photo.licence) as string}>{photo.licence}</Ext>. <Ext href={photo.source}>Source</Ext>. {whole ? 'Resized to fit.' : 'Resized and cropped to fit.'}
@@ -30,9 +34,9 @@ export function FactCards({ tone, labels, items, stock }: { tone: FactTone; labe
       {items.map((r) => (
         <li key={r.name} className="card fact-card">
           {r.photo && (
-            <div className={`fact-photo${stock ? ' stock' : ''}`} data-fit={r.photo.licence === 'CC BY-SA 4.0' ? 'contain' : undefined}>
+            <div className={`fact-photo${stock ? ' stock' : ''}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={r.photo.file} alt={r.photo.alt} width={r.photo.width} height={r.photo.height} loading="lazy" decoding="async" />
+              <img src={r.photo.file} alt={r.photo.alt} width={r.photo.width} height={r.photo.height} loading="lazy" decoding="async" style={r.photo.position ? { objectPosition: r.photo.position } : undefined} />
               {stock && <span className="stock-badge" aria-hidden="true">Stock</span>}
             </div>
           )}

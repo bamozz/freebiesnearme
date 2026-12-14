@@ -14,8 +14,7 @@ type Place = {
   // Finds our own listings held at this place, from the listing's address.
   // Fort York goes by name only: The Bentway next door shares its street number.
   venue: RegExp;
-  // Left out when no photo of the place has a licence we accept.
-  photo?: keyof typeof MUSEUM_PHOTOS;
+  photo: keyof typeof MUSEUM_PHOTOS;
 };
 export type FreePlace = Place & { hours: string; note: string };
 export type FreeDayPlace = Place & {
@@ -39,7 +38,7 @@ export const ALWAYS_FREE: FreePlace[] = [
   { name: 'Mackenzie House', photo: 'mackenzie-house', url: `${CITY_MUSEUMS_URL}mackenzie-house/`, type: 'Museum', venue: /mackenzie house|\b82 bond st/i, hours: CITY_HOURS, note: 'The historic part of the house is being restored. The printshop has drop in workshops.' },
   { name: 'Market Gallery', photo: 'market-gallery', url: `${CITY_MUSEUMS_URL}market-gallery/`, type: 'ArtGallery', venue: /\bmarket gallery/i, hours: 'Wed to Sun, 11 a.m. to 4 p.m. Closed on statutory holidays.', note: 'Inside St. Lawrence Market.' },
   { name: 'Gibson House Museum', photo: 'gibson-house', url: `${CITY_MUSEUMS_URL}gibson-house-museum/`, type: 'Museum', venue: /gibson house/i, hours: CITY_HOURS, note: 'An 1850s farmhouse near North York Centre station.' },
-  { name: "Montgomery's Inn", url: `${CITY_MUSEUMS_URL}montgomerys-inn/`, type: 'Museum', venue: /montgomery['’]?s inn/i, hours: CITY_HOURS, note: 'An 1830s inn at Dundas Street West and Islington Avenue.' },
+  { name: "Montgomery's Inn", photo: 'montgomerys-inn', url: `${CITY_MUSEUMS_URL}montgomerys-inn/`, type: 'Museum', venue: /montgomery['’]?s inn/i, hours: CITY_HOURS, note: 'An 1830s inn at Dundas Street West and Islington Avenue.' },
   { name: 'Scarborough Museum', photo: 'scarborough-museum', url: `${CITY_MUSEUMS_URL}scarborough-museum/`, type: 'Museum', venue: /scarborough museum/i, hours: CITY_HOURS, note: 'Four heritage buildings in Thomson Memorial Park.' },
   { name: 'Todmorden Mills', photo: 'todmorden-mills', url: `${CITY_MUSEUMS_URL}todmorden-mills/`, type: 'Museum', venue: /todmorden mills/i, hours: CITY_HOURS, note: 'Free tours at 11:30 a.m., 1 p.m. and 2:30 p.m. In the Don Valley.' },
   { name: 'The Power Plant Contemporary Art Gallery', photo: 'power-plant', url: 'https://www.thepowerplant.org/visit', type: 'ArtGallery', venue: /power plant|\b231 queens quay/i, hours: 'Wed to Sat, 11 a.m. to 7:30 p.m. Sun, 11 a.m. to 6 p.m.', note: 'Contemporary art on the waterfront. 231 Queens Quay W.' },

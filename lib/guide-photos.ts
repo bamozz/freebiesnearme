@@ -1,8 +1,9 @@
 // Photos on the guide pages' cards (Sharon, Dec 14 2026). Museum cards show the
 // place itself; birthday cards show stock food and gift photos, never the brand.
 // Files are our own resized copies. Every entry is either an Unsplash photo (free
-// licence) or CC BY 4.0 / CC BY-SA 4.0, and the card always prints the credit.
-// CC BY-SA photos are shown whole, never cropped.
+// licence), CC BY 4.0 / CC BY-SA 4.0 or public domain, and the card always prints the credit.
+// Photos fill the frame at their own proportions (Sharon, Dec 14 2026); the credit
+// says when the edges are trimmed.
 export type GuidePhoto = {
   file: string;
   width: number;
@@ -10,19 +11,22 @@ export type GuidePhoto = {
   alt: string;
   author: string;
   source: string;
-  licence: 'Unsplash' | 'CC BY 4.0' | 'CC BY-SA 4.0';
+  // Which part stays in view when the edges are trimmed (default: the centre).
+  position?: string;
+  licence: 'Unsplash' | 'CC BY 4.0' | 'CC BY-SA 4.0' | 'Public domain';
 };
 
 export const MUSEUM_PHOTOS = {
-  "fort-york": { file: '/guides/museums/fort-york.jpg', width: 720, height: 382, alt: "Costumed performers in front of the brick barracks at Fort York", author: "Mhsheikholeslami", source: "https://commons.wikimedia.org/wiki/File:Fort_York_National_Historic_Site_of_Canada-Toronto-Ontario-_3677-20150803.jpg", licence: 'CC BY-SA 4.0' },
+  "fort-york": { file: '/guides/museums/fort-york.jpg', width: 960, height: 510, alt: "Costumed performers in front of the brick barracks at Fort York", author: "Mhsheikholeslami", source: "https://commons.wikimedia.org/wiki/File:Fort_York_National_Historic_Site_of_Canada-Toronto-Ontario-_3677-20150803.jpg", licence: 'CC BY-SA 4.0' },
   "spadina-museum": { file: '/guides/museums/spadina-museum.jpg', width: 720, height: 480, alt: "Spadina House, the mansion that holds Spadina Museum", author: "Maksim Sokolov (Maxergon)", source: "https://commons.wikimedia.org/wiki/File:Spadina_House,_Toronto.jpg", licence: 'CC BY-SA 4.0' },
-  "colborne-lodge": { file: '/guides/museums/colborne-lodge.jpg', width: 720, height: 405, alt: "Colborne Lodge among autumn trees in High Park", author: "Peter Broster", source: "https://commons.wikimedia.org/wiki/File:Colborne_Lodge_2.jpg", licence: 'CC BY-SA 4.0' },
+  "colborne-lodge": { file: '/guides/museums/colborne-lodge.jpg', width: 960, height: 540, alt: "Colborne Lodge among autumn trees in High Park", author: "Peter Broster", source: "https://commons.wikimedia.org/wiki/File:Colborne_Lodge_2.jpg", licence: 'CC BY-SA 4.0' },
   "mackenzie-house": { file: '/guides/museums/mackenzie-house.jpg', width: 720, height: 540, alt: "The printshop at Mackenzie House", author: "Ziko", source: "https://commons.wikimedia.org/wiki/File:201708_Mackenzie_House_12.jpg", licence: 'CC BY-SA 4.0' },
   "gibson-house": { file: '/guides/museums/gibson-house.jpg', width: 720, height: 540, alt: "Gibson House, a red brick farmhouse behind a picket fence", author: "Oaktree b", source: "https://commons.wikimedia.org/wiki/File:Gibon_House_view_from_front.jpg", licence: 'CC BY-SA 4.0' },
+  "montgomerys-inn": { file: '/guides/museums/montgomerys-inn.jpg', width: 960, height: 553, alt: "Montgomery's Inn, a stone inn on Dundas Street West", author: "JosephIWMolto", source: "https://commons.wikimedia.org/wiki/File:EtobicokeIslingtonHistoricMontgomerysInn.JPG", licence: 'Public domain' },
   "scarborough-museum": { file: '/guides/museums/scarborough-museum.jpg', width: 720, height: 540, alt: "Cornell House, a white wooden farmhouse at Scarborough Museum", author: "Leventio", source: "https://commons.wikimedia.org/wiki/File:Cornell_House.jpg", licence: 'CC BY-SA 4.0' },
   "todmorden-mills": { file: '/guides/museums/todmorden-mills.jpg', width: 720, height: 540, alt: "A heritage cottage at Todmorden Mills", author: "Alaney2k", source: "https://commons.wikimedia.org/wiki/File:Todmorden_regency_2016.jpg", licence: 'CC BY-SA 4.0' },
   "power-plant": { file: '/guides/museums/power-plant.jpg', width: 720, height: 480, alt: "The Power Plant gallery and its brick smokestack", author: "Canmenwalker", source: "https://commons.wikimedia.org/wiki/File:The_Power_Plant_Toronto_2023.jpg", licence: 'CC BY 4.0' },
-  "gardiner-museum": { file: '/guides/museums/gardiner-museum.jpg', width: 602, height: 720, alt: "A painted Italian dish from the 1520s at the Gardiner Museum", author: "Julie Gerard", source: "https://commons.wikimedia.org/wiki/File:%22Dish_with_a_putto_(winged_infant)%22.pdf", licence: 'CC BY-SA 4.0' },
+  "gardiner-museum": { file: '/guides/museums/gardiner-museum.jpg', width: 602, height: 720, position: '50% 45%', alt: "A painted Italian dish from the 1520s at the Gardiner Museum", author: "Julie Gerard", source: "https://commons.wikimedia.org/wiki/File:%22Dish_with_a_putto_(winged_infant)%22.pdf", licence: 'CC BY-SA 4.0' },
   "moca": { file: '/guides/museums/moca.jpg', width: 720, height: 540, alt: "The MOCA building on a sunny day", author: "Canmenwalker", source: "https://commons.wikimedia.org/wiki/File:Museum_of_Contemporary_Art_Toronto_2025.JPG", licence: 'CC BY 4.0' },
   "bata-shoe-museum": { file: '/guides/museums/bata-shoe-museum.jpg', width: 720, height: 540, alt: "The Bata Shoe Museum building on Bloor Street", author: "Canmenwalker", source: "https://commons.wikimedia.org/wiki/File:Bata_Shoes_Museum_2023.jpg", licence: 'CC BY 4.0' },
   "market-gallery": { file: '/guides/museums/market-gallery.jpg', width: 720, height: 540, alt: "St. Lawrence Market, home of the Market Gallery", author: "tommao wang", source: "https://unsplash.com/photos/M-U02i4nAzk", licence: 'Unsplash' },
