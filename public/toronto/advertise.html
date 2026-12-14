@@ -463,44 +463,32 @@
   .result.ok{color:var(--teal-text);}
   .result.err{color:#B3342A;}
 
-  /* ===== The inquiry form is in the city colour, the sample cards are light grey with large dark text.
-     The pitch sits open on the page. No white cards (Sharon). ===== */
-  .brands{--tint:#E9EEF9;--quiet:#F2F3F5;background:linear-gradient(var(--city-tint),#fff 420px);}
-  .brands .kicker,.brands .cc .sponsored-flag{color:var(--ink);}
-  .stat,.brands .why-grid > div,.premium-tease{background:none;border-radius:0;overflow:visible;}
-  .stat{padding:0;}
-  .stats{margin:0 0 20px;}
-  .stats-note{margin-bottom:40px;}
-  .brands .pl-pill,.pt-badge{background:none;padding:0;color:var(--muted);font-size:14px;}
-  .brands .why-grid{gap:40px 32px;}
-  .pitch-main .brands-grid .why-body{padding:0;}
-  .pitch-main .brands .why-visual,.brands .pitch-main .why-visual{background:none;padding:18px 0 0;justify-content:flex-start;}
-  .brands .cc > *{max-width:none;}
-  .brands .placement-head{margin-bottom:28px;}
-  .brands .cc .live-note,.brands .cc .sample-note{text-align:left;}
-  .brands .cc{--stub:#fff;}
-  .brands .cc .card,.brands .cc .card.sponsored,.brands .cc .cat-chip:not(.active){background:var(--quiet);}
-  .brands .cc .card-top .tag.cat{background:transparent !important;color:var(--ink) !important;}
-  .brands .cc .status-badge.live{background:none;padding:0;}
-  .brands .placement + .placement,.pitch-main .premium-tease{margin-top:64px;}
-  .premium-tease{padding:0;}
-  .pt-ico{background:none;width:auto;height:auto;justify-content:flex-start;color:var(--city-primary-text);}
-  .pt-ico svg{width:24px;height:24px;}
+  /* ===== Boxed cards in light grey, a deeper grey for the samples inside them,
+     and the city colour only for the inquiry form and the buttons. No white cards (Sharon). ===== */
+  .brands{--tint:#E9EEF9;--grey:#F3F4F6;--grey-in:#E5E8EC;background:linear-gradient(var(--city-tint),#fff 420px);}
+  .stat,.brands .why-grid > div,.premium-tease{background:var(--grey);}
   .inquire-card{background:var(--tint);box-shadow:none;}
+  .inquire-card input,.inquire-card select,.inquire-card textarea{background:#fff;}
   .inquire-card .sub{font-size:15px;color:#26313B;}
-  .brands .cc .card{padding:20px 22px 18px;}
-  .brands .cc .card-what{font-size:21px;margin:10px 0 4px;color:var(--ink);}
+  .brands .kicker,.brands .cc .sponsored-flag{color:var(--ink);}
+  .brands .why-visual{background:transparent;}
+  .brands .pl-pill{background:var(--grey);color:var(--ink);}
+  .pt-badge,.pt-ico{background:var(--grey-in);color:var(--ink);}
+  .pt-ico{color:var(--city-primary-text);}
+  .brands .cc{--stub:var(--grey);}
+  .brands .cc .card,.brands .cc .card.sponsored,.brands .cc .cat-chip:not(.active){background:var(--grey-in);}
+  .brands .cc .card-top .tag.cat{background:transparent !important;color:var(--ink) !important;}
+  .brands .cc .status-badge.live{background:none;padding:0;color:#075E4F;}
+  .brands .cc .card-what{font-size:20px;color:var(--ink);}
   .brands .cc .card-brand,.brands .cc .card-description{font-size:16px;line-height:1.45;color:var(--ink);}
   .brands .cc .card-meta,.brands .cc .card-meta *:not(.ad-inquire-link){font-size:15px;line-height:1.5;color:var(--ink);}
   .brands .cc .sponsored-flag,.brands .cc .card-top .tag.cat,.brands .cc .status-badge{font-size:14.5px;}
-  .brands .cc .cat-chip{font-size:14px;}
   .brands .cc .ad-inquire-link{font-size:15px;padding:10px 16px;}
   .brands .cc .live-note,.brands .cc .sample-note{font-size:14px;color:#26313B;}
   .brands .why-grid .why-text p,.brands .placement-head p,.brands .pt-head p{font-size:16px;color:#26313B;}
   .brands .stat span,.brands .pt-item p{font-size:15px;color:#26313B;}
   .brands .stats-note{font-size:14px;color:#26313B;}
-  .inquire-card input,.inquire-card select,.inquire-card textarea{background:#fff;}
-  @media (max-width:759px){.brands .placement + .placement,.pitch-main .premium-tease{margin-top:48px;}.brands .pt-item p{font-size:13px;}.brands .cc .card{padding:18px;}.brands .cc .card-what{font-size:19px;}.stats{gap:20px 10px;}.pitch-grid{gap:48px;}}
+  @media (max-width:759px){.brands .pt-item p{font-size:13px;}}
 
   /* ===== Footer: the same columns on every page, city or not ===== */
   .sf{max-width:1440px;margin:0 auto;padding:40px 28px 36px;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px 24px;}
