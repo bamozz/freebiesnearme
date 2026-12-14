@@ -149,8 +149,8 @@ export const CITIES: Record<string, CityConfig> = {
     primary: '#FF6600',
     primaryDark: '#CC5200',
     primaryText: '#C24E00',
-    eventCard: '#FFF1E4',
-    eventBadge: '#FBDDC6',
+    eventCard: '#FFF9F3',
+    eventBadge: '#FDEBDD',
     eventLink: '#AD4500',
     neighbourhoods: NEW_YORK_NEIGHBOURHOODS,
     popularSlugs: [
