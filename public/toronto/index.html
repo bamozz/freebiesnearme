@@ -760,6 +760,13 @@
   .status-badge.soon{background:#E9EEF9;}
   #map,.map-legend,.maplibregl-popup-content{border:0;}
   .map-legend{box-shadow:var(--soft);}
+
+  /* ===== Logo: a ticket with a map pin, name over city ===== */
+  .logo,footer .logo{align-items:center;gap:10px;font-size:18px;line-height:1.1;letter-spacing:-0.02em;}
+  .logo-mark{width:38px;height:38px;flex:0 0 auto;}
+  .logo-text .logo-city{display:block;margin-top:2px;font-size:13px;font-weight:600;letter-spacing:0;color:var(--city-primary-text);}
+  @media (max-width:760px){.logo{font-size:17px;gap:9px;}.logo-mark{width:36px;height:36px;}}
+  @media (max-width:350px){.nav-inner .logo-city{display:block;}.logo{font-size:15px;}.btn-solid{padding:9px 10px;}}
 </style>
 </head>
 <body>
@@ -768,7 +775,7 @@
 
 <nav>
   <div class="nav-inner">
-    <a class="logo" href="/toronto">Freebies <span class="accent">Near Me</span> <span class="logo-city">Toronto</span></a>
+    <a class="logo" href="/toronto"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">Toronto</span></span></a>
     <div class="nav-links"><span class="on">Explore</span><a href="/toronto/map">Map</a><a href="/toronto/calendar">Calendar</a></div>
     <div class="nav-right">
       <a class="btn-solid" href="/toronto/submit">Submit an event</a>
@@ -887,7 +894,7 @@
 
 <footer>
   <div class="footer-inner">
-    <a class="logo" href="/toronto">Freebies <span class="accent">Near Me</span> <span class="logo-city">Toronto</span></a>
+    <a class="logo" href="/toronto"><svg class="logo-mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="var(--city-primary)" d="M9 2h14a7 7 0 0 1 7 7v3.2a3.8 3.8 0 0 0 0 7.6V23a7 7 0 0 1-7 7H9a7 7 0 0 1-7-7v-3.2a3.8 3.8 0 0 0 0-7.6V9a7 7 0 0 1 7-7z"/><path fill="#fff" fill-rule="evenodd" d="M16 7.2a6.4 6.4 0 0 0-6.4 6.4c0 4.7 6.4 11.2 6.4 11.2s6.4-6.5 6.4-11.2A6.4 6.4 0 0 0 16 7.2zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"/></svg><span class="logo-text">Freebies Near Me <span class="logo-city">Toronto</span></span></a>
     <div class="footer-links">
       <a class="feedback-link" href="/toronto/free-things-to-do">Free things to do</a>
       <a class="feedback-link" href="/toronto/advertise">Advertise</a>
