@@ -9,7 +9,7 @@ export const BIRTHDAY_LAST_CHECKED = '2026-12-14';
 export type BirthdayOffer = { brand: string; url: string; gift: string; how: string; photo: keyof typeof BIRTHDAY_PHOTOS };
 
 export const NO_SIGN_UP: BirthdayOffer[] = [
-  { brand: "East Side Mario's", url: "https://www.eastsidemarios.com/en/faq.html", gift: "A slice of funfetti cake with ice cream", how: "Celebrate your birthday at the restaurant. Dine in only.", photo: "cake" },
+  { brand: "East Side Mario's", url: "https://www.eastsidemarios.com/en/faq.html", gift: "A slice of funfetti cake with ice cream", how: "Celebrate an adult birthday at the restaurant. Dine in only.", photo: "cake" },
   { brand: "Moxies", url: "https://moxies.com/faq/", gift: "A complimentary treat", how: "Tell your server it's your birthday.", photo: "brownie" },
   { brand: "Chop Steakhouse & Bar", url: "https://chop.ca/contact", gift: "A complimentary dessert", how: "Tell your server it's your birthday.", photo: "chocolate-fondant" },
   { brand: "Sunset Grill", url: "https://www.sunsetgrill.ca/faq", gift: "A dessert pancake", how: "Tell your server it's your birthday.", photo: "pancakes" },
@@ -21,7 +21,6 @@ export const FREE_SIGN_UP: BirthdayOffer[] = [
   { brand: "BarBurrito", url: "https://www.barburrito.ca/vip-new/", gift: "A Churro + Dip or an Oreo Churro", how: "Save your birth date in the app.", photo: "churros" },
   { brand: "Jugo Juice", url: "https://rewards.jugojuice.com/", gift: "A large smoothie", how: "Join Jugo Juice Rewards.", photo: "berry-smoothie" },
   { brand: "Menchie's", url: "https://www.menchies.com/mysmileage", gift: "$5 of frozen yogurt", how: "Register for My Smileage.", photo: "frozen-yogurt" },
-  { brand: "7-Eleven", url: "https://www.7-eleven.ca/7rewards", gift: "A Slurpee during your birthday month", how: "Join 7REWARDS.", photo: "slush-drinks" },
   { brand: "Harvey's", url: "https://www.harveys.ca/en/sign-up.html", gift: "A pie", how: "Join the Burger Boss Club by email.", photo: "lattice-pie" },
   { brand: "East Side Mario's", url: "https://www.eastsidemarios.com/en/faq.html", gift: "A dinner pasta", how: "Sign up by email at least a week before, then show the coupon. Dine in only.", photo: "pasta" },
   { brand: "Kelseys", url: "https://www.kelseys.ca/en/faq.html", gift: "A dessert", how: "Join the Road Tripper Club by email.", photo: "cheesecake" },
