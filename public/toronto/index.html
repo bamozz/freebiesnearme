@@ -596,6 +596,142 @@
     .filters-panel{display:none;}
     .filters-panel.open{display:block;}
   }
+  /* ===== Calm refresh: white page, city tint behind the search, ticket cards ===== */
+  :root{
+    --paper:#FFFFFF;--paper-alt:#F3F5FA;--line:#DFE4EE;--muted:#566070;
+    --city-tint:#EEF2FB;--teal-text:#0A7562;
+  }
+  :focus-visible{outline:3px solid var(--city-primary);outline-offset:2px;}
+  .nav-inner{padding-top:14px;padding-bottom:14px;flex-wrap:nowrap;gap:12px;}
+  .btn-solid{padding:10px 18px;border-radius:10px;}
+  .top-band{background:var(--city-tint);padding-bottom:26px;}
+  .hero{display:block;padding:44px 28px 22px;}
+  .hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.06;letter-spacing:-0.02em;margin-bottom:14px;text-wrap:balance;}
+  .hero p{font-size:16px;line-height:1.55;color:#3F4A5C;}
+  .hero-stat,.hero-stat::before{all:unset;}
+  .hero-stat{display:flex;align-items:baseline;gap:7px;margin-top:14px;font-size:15px;color:var(--ink);}
+  .hero-stat::before{display:none;}
+  .hero-stat .num{font-family:inherit;font-size:15px;color:var(--teal-text);}
+  .hero-stat .lbl{font-size:15px;color:var(--ink);margin:0;}
+  #searchInput{font-size:16px;padding:15px 18px;border-radius:12px;border-color:#B9C4DC;}
+  #searchInput::placeholder{color:#5D6879;}
+  #searchInput:focus{border-color:var(--city-primary);box-shadow:0 0 0 3px rgba(39,68,144,.16);}
+
+  .filters{max-width:1220px;margin:14px auto 0;padding:0 28px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .filters .filter-bar{margin:0;padding:0;gap:6px;min-width:0;}
+  .filter-menus{display:flex;gap:8px;flex:0 0 auto;}
+  button.status-chip,button.cat-chip,.menu-btn{font-family:inherit;min-height:40px;border-radius:10px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;}
+  button.status-chip{background:transparent;border-color:transparent;padding:8px 13px;white-space:nowrap;}
+  button.status-chip:hover{background:#fff;}
+  button.status-chip.active,button.cat-chip.active{background:var(--city-primary);border-color:var(--city-primary);color:#fff;}
+  .menu-btn{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #B9C4DC;padding:8px 14px;}
+  .menu-btn svg{width:12px;height:12px;transition:transform .15s ease;}
+  .menu-btn[aria-expanded="true"]{border-color:var(--city-primary);color:var(--city-primary-text);}
+  .menu-btn[aria-expanded="true"] svg{transform:rotate(180deg);}
+  .menu-count{background:var(--city-primary);color:#fff;border-radius:9px;min-width:18px;padding:0 5px;font-size:11px;line-height:18px;text-align:center;}
+  .filter-drawer{max-width:1220px;margin:12px auto 0;padding:0 28px;}
+  .filter-drawer .chip-row{margin:0;max-width:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;max-height:360px;overflow-y:auto;}
+  button.cat-chip{display:flex;align-items:center;gap:8px;padding:7px 13px;background:#fff;}
+  button.cat-chip:hover{border-color:var(--city-primary);}
+  .chip-dot,.cat-dot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;}
+  button.cat-chip.active .chip-dot{background:#fff !important;}
+
+  .hero-guides{max-width:1220px;margin:0 auto;padding:18px 28px 0;gap:4px 22px;}
+  .hero-guides a,.hero-guides a:hover{border:0;border-radius:0;background:none;padding:6px 0;font-size:14px;color:var(--city-primary-text);text-decoration:underline;text-decoration-color:#B9C4DC;text-underline-offset:5px;}
+  .hero-guides a:hover{text-decoration-color:currentColor;}
+
+  .layout{grid-template-columns:minmax(0,1fr) 432px;gap:28px;margin-top:18px;align-items:start;}
+  .list-scroll{max-height:none;overflow:visible;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;}
+  .list-scroll > .list-note{grid-column:1/-1;font-size:15px;line-height:1.5;color:var(--muted);padding:24px 0;}
+  .list-note button{display:block;margin-top:12px;}
+  .map-wrap{position:sticky;top:88px;}
+  #map{height:calc(100vh - 116px);min-height:420px;border-radius:14px;}
+  .map-legend{max-width:190px;padding:0;border-radius:10px;box-shadow:none;}
+  .map-legend summary{padding:9px 12px;font-size:12.5px;font-weight:600;cursor:pointer;}
+  .map-legend .legend-items{padding:2px 12px 10px;font-size:12.5px;}
+
+  /* The ticket: photo, what it is, then a torn line and the when and where. */
+  .card,.card.sponsored{border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;background:#fff;}
+  .card::before,.card::after{display:none;}
+  .card:hover{box-shadow:none;border-color:#AEBBD6;}
+  .card.selected{border-color:var(--city-primary);box-shadow:0 0 0 1px var(--city-primary);}
+  .card-media{aspect-ratio:3/2;border:0;border-radius:0;background:var(--paper-alt);}
+  .card-body{padding:16px 18px 14px;}
+  .card-top{align-items:center;min-height:24px;}
+  .tag.cat{display:inline-flex;align-items:center;gap:7px;background:none;padding:0;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted);}
+  .status-badge{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:7px;white-space:nowrap;}
+  .status-badge.live{color:var(--teal-text);}
+  .status-badge.soon{background:var(--paper-alt);color:#3F4A5C;}
+  .status-badge.soon .dot{display:none;}
+  .card-what{font-size:19px;line-height:1.25;letter-spacing:-0.01em;margin:9px 0 4px;}
+  .card-brand{font-size:14.5px;font-weight:500;margin:0;}
+  .card-description{font-size:14px;font-weight:400;line-height:1.5;color:#3F4A5C;margin:0 0 14px;}
+  .ticket-stub{position:relative;border-top:2px dashed #CBD3E3;padding:14px 18px 12px;}
+  .ticket-stub::before,.ticket-stub::after{content:"";position:absolute;top:-10px;width:18px;height:18px;border-radius:50%;background:var(--paper);border:1px solid var(--line);}
+  .ticket-stub::before{left:-10px;}
+  .ticket-stub::after{right:-10px;}
+  .card.selected .ticket-stub::before,.card.selected .ticket-stub::after{border-color:var(--city-primary);}
+  .when{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--city-primary-text);}
+  .where{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:3px;}
+  .avail{display:block;font-size:13px;margin-top:5px;}
+  .avail.ok{color:var(--teal-text);}
+  .stub-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;}
+  .details-btn{font-family:inherit;font-size:14px;font-weight:600;color:var(--city-primary-text);background:none;border:0;padding:9px 0;min-height:40px;cursor:pointer;display:flex;align-items:center;gap:7px;}
+  .details-btn svg{width:12px;height:12px;transition:transform .15s ease;}
+  .details-btn[aria-expanded="true"] svg{transform:rotate(180deg);}
+  .card-actions{justify-content:flex-start;gap:4px 18px;margin:0 0 10px;}
+  .card-actions a,.stub-actions .signup-link{font-size:14px;font-weight:600;color:var(--city-primary-text);padding:8px 0;text-decoration:underline;text-decoration-color:#B9C4DC;text-underline-offset:4px;}
+  .stub-actions .signup-link{text-decoration:none;border:1px solid #B9C4DC;border-radius:9px;padding:8px 14px;}
+  .stub-actions .signup-link:hover{border-color:var(--city-primary);}
+  .card-details{border-top:1px solid var(--line);padding:16px 18px;cursor:default;}
+  .card-details .card-meta{border:0;padding:0;margin:0 0 12px;font-size:13.5px;line-height:1.45;max-height:190px;overflow-y:auto;}
+  .photo-credit{font-size:11.5px;margin:0;padding:8px 18px 0;color:var(--muted);}
+  .stock-badge{font-size:10px;right:9px;bottom:8px;}
+  .rating-row{margin:0 0 10px;}
+  .rating-label,.rating-count,.report-toggle,.update-disclaimer{font-size:12.5px;}
+  .rating-row .star{font-size:22px;color:#C9D0DD;}
+  .card.sponsored{background:#FFFBF3;border-color:#EFD9AF;}
+  .sponsored-flag{position:static;display:block;transform:none;border:0;border-radius:0;background:var(--amber-dim);color:#79500B;font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;padding:8px 18px;}
+  /* the featured spot runs the full width, so it never leaves a hole in the grid */
+  .card.ad-card{grid-column:1/-1;cursor:default;}
+  .card.ad-card .card-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 24px;padding:16px 18px 18px;}
+  .card.ad-card .card-what{margin-top:0;}
+  .card.ad-card .card-brand{grid-column:1;line-height:1.5;}
+  .card.ad-card .ad-cta{grid-column:2;grid-row:1/3;align-self:center;}
+  @media (max-width:620px){.card.ad-card .card-body{display:block;}.card.ad-card .ad-cta{margin-top:14px;}}
+  .ad-cta{border-radius:10px;font-size:14px;padding:11px 16px;}
+
+  footer,.install-banner{background:var(--paper-alt);}
+  @media (max-width:1140px){.layout{grid-template-columns:minmax(0,1fr) 380px;}.list-scroll{grid-template-columns:minmax(0,1fr);}}
+  @media (max-width:920px){
+    .layout{grid-template-columns:minmax(0,1fr);}
+    .list-scroll{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .filters{flex-direction:column;align-items:stretch;}
+    .menu-btn{flex:1;justify-content:space-between;}
+  }
+  @media (max-width:760px){
+    .nav-inner,.hero,.hero-guides,.search-wrap,.filters,.filter-drawer,.layout{padding-left:18px;padding-right:18px;}
+    .nav-inner{padding-top:12px;padding-bottom:10px;}
+    .btn-solid{font-size:13px;padding:9px 12px;}
+    .top-band{padding-bottom:18px;}
+    .hero{padding-top:24px;padding-bottom:14px;}
+    .hero h1{font-size:31px;margin-bottom:8px;}
+    .hero-stat{margin-top:0;}
+    .hero-stat .num,.hero-stat .lbl{font-size:15px;max-width:none;line-height:1.4;}
+    .search-wrap{margin-top:0;}
+    .filters .filter-bar{margin:0 -18px;padding:0 18px;}
+    button.status-chip,button.cat-chip,.menu-btn{min-height:44px;}
+    .hero-guides{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-top:10px;}
+    .hero-guides::-webkit-scrollbar{display:none;}
+    .hero-guides a{white-space:nowrap;padding:10px 0;}
+    .layout{margin-top:10px;}
+    .card-media{aspect-ratio:16/9;}
+    .details-btn,.stub-actions .signup-link{min-height:44px;display:flex;align-items:center;}
+    .rating-row .star{font-size:27px;}
+  }
+  @media (max-width:620px){.list-scroll{grid-template-columns:minmax(0,1fr);gap:16px;}}
+  @media (max-width:350px){.nav-inner .logo-city{display:none;}}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}
 </style>
 </head>
 <body>
@@ -671,11 +807,11 @@
 })();
 </script>
 
+<div class="top-band">
 <div class="hero">
   <div>
     <h1 class="display">Free Events and Free Stuff in <span class="city-name">Toronto</span></h1>
     <p>Brands get found while hunters discover free things to try and do.<br> Browse what is on below, or <a class="hero-link" href="/toronto/advertise">advertise to get found</a>.</p>
-    <div class="hero-guides" role="navigation" aria-label="Guides"><a href="/toronto/free-things-to-do">Free things to do in Toronto</a><a href="/toronto/today">Today</a><a href="/toronto/this-week">This week</a><a href="/toronto/this-weekend">This weekend</a><a href="/toronto/free-museums">Free museums in Toronto</a><a href="/toronto/birthday-freebies">Birthday freebies in Toronto</a></div>
   </div>
   <div class="hero-stat">
     <div class="num" id="liveCount">0</div>
@@ -684,18 +820,21 @@
 </div>
 
 <div class="search-wrap">
-  <input type="text" id="searchInput" placeholder="Search by brand or location...">
-  <button type="button" class="filters-toggle" id="filtersToggle" aria-expanded="false" aria-controls="filtersPanel" aria-label="Filters">
-    <svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" viewBox="0 0 80 80" aria-hidden="true"><path d="M0 0h80v80H0z" fill="none"/><path fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M21 17a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zm30 17a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM33 51a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2zM12 23h9m8 0h39M12 40h39m8 0h9M12 57h21m8 0h27"/></svg>
-    <span class="filters-toggle-count" id="filtersCount" hidden>0</span>
-  </button>
+  <input type="search" id="searchInput" placeholder="Search by brand or location" aria-label="Search by brand or location">
 </div>
 
-<div class="filters-panel" id="filtersPanel">
-  <div class="filter-bar scroll" id="statusFilters"></div>
-  <div class="chip-row scroll" id="locationFilters"></div>
-  <div class="chip-row scroll" id="catFilters"></div>
+<div class="filters">
+  <div class="filter-bar scroll" id="statusFilters" role="group" aria-label="When"></div>
+  <div class="filter-menus">
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="catDrawer">Category<span class="menu-count" id="catCount" hidden></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="locDrawer">Neighbourhood<span class="menu-count" id="locCount" hidden></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
 </div>
+<div class="filter-drawer" id="catDrawer" hidden><div class="chip-row" id="catFilters" role="group" aria-label="Category"></div></div>
+<div class="filter-drawer" id="locDrawer" hidden><div class="chip-row" id="locationFilters" role="group" aria-label="Neighbourhood"></div></div>
+</div><!-- /top-band -->
+
+<div class="hero-guides" role="navigation" aria-label="Guides"><a href="/toronto/free-things-to-do">Free things to do in Toronto</a><a href="/toronto/today">Today</a><a href="/toronto/this-week">This week</a><a href="/toronto/this-weekend">This weekend</a><a href="/toronto/free-museums">Free museums in Toronto</a><a href="/toronto/birthday-freebies">Birthday freebies in Toronto</a></div>
 
 <div class="layout">
   <div class="sidebar">
@@ -825,6 +964,7 @@ let updateStats = {};
 let updatePhotos = {};
 let reportedByMe = JSON.parse(localStorage.getItem('reportedListings') || '{}');
 let openReportPickerId = null;
+const openCards = new Set(); // cards whose details are showing
 let pendingReport = null;
 let pendingPhoto = {};
 
@@ -1152,34 +1292,36 @@ function placeLabel(address, neighbourhood){
     : neighbourhood;
 }
 
-// Register / Add to calendar / Get directions share one row. Whatever is
-// available comes first, left aligned; an invisible copy of each missing
-// label follows so the gap between the visible links is the same as when all
-// three are shown.
 function renderCardActions(ev){
-  const reg = '&#128221; Register';
-  const cal = '&#128197; Add to calendar';
-  const dir = '&#128205; Get directions';
   const links = [];
-  const ghosts = [];
-  const signupHref = safeHref(ev.signup_url);
-  if (signupHref){
-    links.push(`<a href="${signupHref}" target="_blank" rel="noopener" class="signup-link" onclick="event.stopPropagation()">${reg}</a>`);
-  } else {
-    ghosts.push(reg);
-  }
   if (hasClockTime(new Date(ev.startTime))){
     links.push(isAndroidDevice()
-      ? `<a href="${escHtml(buildGoogleCalendarUrl(ev))}" target="_blank" rel="noopener" class="calendar-link" onclick="event.stopPropagation()">${cal}</a>`
-      : `<a href="${escHtml(buildCalendarUrl(ev))}" download="${icsFilename(ev)}" class="calendar-link" onclick="event.stopPropagation()">${cal}</a>`);
-  } else {
-    ghosts.push(cal);
+      ? `<a href="${escHtml(buildGoogleCalendarUrl(ev))}" target="_blank" rel="noopener" class="calendar-link">Add to calendar</a>`
+      : `<a href="${escHtml(buildCalendarUrl(ev))}" download="${icsFilename(ev)}" class="calendar-link">Add to calendar</a>`);
   }
-  // Directions only appear on the card below 920px; wider screens use the map.
-  links.push(`<a class="mobile-directions-link" href="${escHtml(directionsUrl(ev))}" target="_blank" rel="noopener" onclick="event.stopPropagation()">${dir}</a>`);
-  const ghostHtml = ghosts.map(l => `<span class="card-action-ghost" aria-hidden="true">${l}</span>`).join('')
-    + `<span class="card-action-ghost dir-ghost" aria-hidden="true">${dir}</span>`;
-  return `<div class="card-actions">${links.join('')}${ghostHtml}</div>`;
+  links.push(`<a href="${escHtml(directionsUrl(ev))}" target="_blank" rel="noopener">Get directions</a>`);
+  return `<div class="card-actions">${links.join('')}</div>`;
+}
+
+// One line for the ticket stub. Dates already over are left out; the full list
+// is in the card's details.
+function dateSummary(ev){
+  const now = new Date(), today = torontoDateKey(now);
+  const left = ev.stops.flatMap(s => s.windows)
+    .filter(w => rowEndKey(w) >= today && !isRowPastExactEnd(w, now))
+    .sort((x, y) => new Date(x.start_time) - new Date(y.start_time));
+  if (!left.length) return ev.time;
+  if (left.length === 1 && rowEndKey(left[0]) !== torontoDateKey(new Date(left[0].start_time))) return formatTimeRange(left[0].start_time, left[0].end_time);
+  const days = [...new Set(left.map(w => torontoDateKey(new Date(w.start_time))))];
+  const times = [...new Set(left.map(w => formatTimeRange(w.start_time, w.end_time).replace(/^.*(?:[A-Z][a-z]{2}, [A-Z][a-z]{2} \d+)(?:, )?/, '')))];
+  const sameTime = times.length === 1 ? (times[0] ? '<br>' + times[0] : '') : '<br>Times vary by day';
+  const first = formatDay(new Date(left[0].start_time));
+  if (days.length === 1) return first + sameTime;
+  const lastKey = left.map(rowEndKey).sort().pop();
+  const last = formatDay(new Date(lastKey + 'T17:00:00Z'));
+  const unbroken = (new Date(days[days.length - 1]) - new Date(days[0])) / 86400000 === days.length - 1;
+  if (days.length === 2 && !unbroken) return first + ' and ' + last + sameTime;
+  return (unbroken ? first + ' to ' + last : days.length + ' dates, ' + first + ' to ' + last) + sameTime;
 }
 
 function renderMetaTimes(ev){
@@ -1587,8 +1729,10 @@ function renderStatusFilters(){
   const wrap = document.getElementById('statusFilters');
   wrap.innerHTML = '';
   opts.forEach(o=>{
-    const chip = document.createElement('div');
+    const chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'status-chip' + (activeStatus===o.id ? ' active' : '');
+    chip.setAttribute('aria-pressed', activeStatus===o.id);
     chip.innerHTML = (o.pulse ? '<span class="pulse"></span>' : '') + o.label;
     chip.onclick = ()=>{ activeStatus = o.id; renderStatusFilters(); renderList(); };
     wrap.appendChild(chip);
@@ -1601,8 +1745,10 @@ function renderLocationFilters(){
   locationOptions.forEach(n=>{
     const isAll = n === 'All locations';
     const isActive = isAll ? activeLocations.length === 0 : activeLocations.includes(n);
-    const chip = document.createElement('div');
+    const chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'cat-chip location' + (isActive ? ' active' : '');
+    chip.setAttribute('aria-pressed', isActive);
     chip.textContent = n;
     chip.onclick = ()=>{
       if (isAll){
@@ -1625,10 +1771,11 @@ function renderCatFilters(){
   categories.forEach(c=>{
     const isAll = c.id === 'all';
     const isActive = isAll ? activeCats.length === 0 : activeCats.includes(c.id);
-    const chip = document.createElement('div');
+    const chip = document.createElement('button');
+    chip.type = 'button';
     chip.className = 'cat-chip' + (isActive ? ' active' : '');
-    chip.style.background = isActive ? c.color : '#fff';
-    chip.textContent = c.label;
+    chip.setAttribute('aria-pressed', isActive);
+    chip.innerHTML = (isAll ? '' : `<span class="chip-dot" style="background:${c.color}"></span>`) + escHtml(c.label);
     chip.onclick = ()=>{
       if (isAll){
         activeCats = [];
@@ -1688,49 +1835,62 @@ function renderList(){
   });
 
   if (filtered.length===0){
-    wrap.innerHTML = '<div style="font-size:13.5px;color:#6B7280;padding:20px 4px;">No free stuff matches those filters right now. Try widening your search.</div>';
+    wrap.innerHTML = '<div class="list-note">No free stuff matches those filters right now. Try widening your search.<button type="button" class="menu-btn">Clear filters</button></div>';
+    wrap.querySelector('button').onclick = clearFilters;
     return;
   }
 
   filtered.forEach((ev, i)=>{
     const card = document.createElement('div');
     card.className = 'card' + (ev.sponsored ? ' sponsored' : '') + (selectedId===ev.id ? ' selected' : '');
-    if (!ev.sponsored) card.style.borderLeftColor = catColor[ev.cat];
+    const isOpen = openCards.has(ev.id);
     const a = availInfo(ev);
     card.innerHTML = `
       ${ev.sponsored ? '<div class="sponsored-flag">Sponsored</div>' : ''}
-      <div class="card-main${ev.image_url ? '' : ' no-media'}">
         ${ev.image_stock
           ? `<div class="card-media stock"><img src="${escHtml(ev.image_url)}" alt="${escHtml((ev.image_alt ? ev.image_alt + ', ' : '') + 'stock photo, not from this event')}" loading="lazy"><span class="stock-badge">Stock</span></div>`
           : ev.image_url
           ? `<div class="card-media" data-image="${escHtml(ev.image_url)}" data-insta="${escHtml(ev.insta_url)}" data-image-source="${escHtml(ev.image_source)}" data-fit="${escHtml(ev.image_fit)}"${creditAttrs(ev)}${ev.image_fit === 'contain' ? ` style="background:${catColor[ev.cat]}1F"` : ''}><img src="${escHtml(ev.image_url)}" alt="${escHtml(buildImageAlt(ev))}" loading="lazy"></div>`
           : ''}
-        <div class="card-content">
-          <div class="card-top">
-            <div class="tag-row">
-              <span class="tag cat" style="color:${catColor[ev.cat]}">${catLabel[ev.cat]}</span>
-            </div>
-            ${statusBadge(ev)}
-          </div>
-          <div class="card-text">
-            <div class="card-what">${escHtml(stripFreeWord(ev.what))}</div>
-            <div class="card-brand">${escHtml(ev.brand)}</div>
-          </div>
-          ${renderStars(ev)}
+      ${creditHtml(ev)}
+      <div class="card-body">
+        <div class="card-top">
+          <span class="tag cat"><span class="cat-dot" style="background:${catColor[ev.cat]}"></span>${catLabel[ev.cat]}</span>
+          ${statusBadge(ev)}
+        </div>
+        <div class="card-what">${escHtml(stripFreeWord(ev.what))}</div>
+        <div class="card-brand">${escHtml(ev.brand)}</div>
+        ${renderUpdateLine(ev)}
+      </div>
+      <div class="ticket-stub">
+        <div class="when">${dateSummary(ev)}</div>
+        <div class="where">${escHtml(ev.locations.length > 1 ? ev.locations.join(', ') : placeLabel(ev.address, ev.location))}</div>
+        ${a ? `<span class="avail ${a.cls}">${a.text}</span>` : ''}
+        <div class="stub-actions">
+          <button type="button" class="details-btn" aria-expanded="${isOpen}">${isOpen ? 'Hide details' : 'Details'}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          ${safeHref(ev.signup_url) ? `<a href="${safeHref(ev.signup_url)}" target="_blank" rel="noopener" class="signup-link" onclick="event.stopPropagation()">Register</a>` : ''}
         </div>
       </div>
-      ${creditHtml(ev)}
-      ${renderUpdateLine(ev)}
-      ${renderUpdatePhotos(ev)}
-      ${ev.description ? `<div class="card-description">${escHtml(ev.description)}</div>` : ''}
-      <div class="card-meta">
-        ${renderMetaTimes(ev)}
-        ${a ? `<span class="avail ${a.cls}">${a.text}</span>` : ''}
+      <div class="card-details"${isOpen ? '' : ' hidden'}>
+        ${ev.description ? `<div class="card-description">${escHtml(ev.description)}</div>` : ''}
+        ${ev.timeWindows.length > 1 ? `<div class="card-meta">${renderMetaTimes(ev)}</div>` : ''}
+        ${renderCardActions(ev)}
+        ${renderUpdatePhotos(ev)}
+        ${renderStars(ev)}
+        ${renderReportSection(ev)}
       </div>
-      ${renderCardActions(ev)}
-      ${renderReportSection(ev)}
     `;
-    card.onclick = ()=>selectCard(ev.id, true);
+    card.onclick = ()=>{ openCards.add(ev.id); selectCard(ev.id, true); };
+    card.querySelector('.card-details').onclick = (e) => e.stopPropagation();
+    card.querySelector('.details-btn').onclick = (e) => {
+      e.stopPropagation();
+      const open = !openCards.has(ev.id);
+      if (open) openCards.add(ev.id); else openCards.delete(ev.id);
+      const btn = e.currentTarget;
+      btn.setAttribute('aria-expanded', open);
+      btn.firstChild.textContent = open ? 'Hide details' : 'Details';
+      card.querySelector('.card-details').hidden = !open;
+    };
 
     const cardThumb = card.querySelector('.card-media[data-image]');
     if (cardThumb){
@@ -1850,13 +2010,13 @@ function renderList(){
 
     if ((i+1) % 4 === 0 && i !== filtered.length-1){
       const adCard = document.createElement('div');
-      adCard.className = 'card sponsored';
+      adCard.className = 'card sponsored ad-card';
       adCard.innerHTML = `
         <div class="sponsored-flag">Advertisement</div>
-        <div class="card-top"><span class="tag cat" style="color:#9C6B14;background:#fff">Featured spot</span></div>
+        <div class="card-body">
         <div class="card-what">Let hunters find yours first</div>
         <div class="card-brand">A featured card shows under every filter, in front of everyone browsing Toronto.</div>
-        <div class="card-meta"><a href="/toronto/advertise" class="ad-cta">Advertise in Toronto &rarr;</a></div>
+        <a href="/toronto/advertise" class="ad-cta">Advertise in Toronto</a></div>
       `;
       wrap.appendChild(adCard);
     }
@@ -2285,15 +2445,15 @@ function renderLegend(){
       `<div class="legend-item"><span class="legend-dot" style="background:${c.color}"></span>${c.label}</div>`
     ).join('') +
     `<div class="legend-item"><span class="legend-dot" style="background:var(--amber)"></span>Sponsored</div>`;
-  wrap.innerHTML = `<div class="legend-title">Categories</div><div class="legend-items">${itemsHtml}</div>`;
+  wrap.innerHTML = `<details><summary>Pin colours</summary><div class="legend-items">${itemsHtml}</div></details>`;
 }
 
 async function init(){
-  document.getElementById('list').innerHTML = '<div style="font-size:13.5px;color:#6B7280;padding:20px 4px;">Loading giveaways...</div>';
+  document.getElementById('list').innerHTML = '<div class="list-note">Loading giveaways...</div>';
   renderLegend();
   const [listingsOk] = await Promise.all([loadListings(), loadRatings(), loadUpdates()]);
   if (!listingsOk){
-    document.getElementById('list').innerHTML = '<div style="font-size:13.5px;color:#6B7280;padding:20px 4px;">Could not load listings right now.</div>';
+    document.getElementById('list').innerHTML = '<div class="list-note">Could not load listings right now.</div>';
     return;
   }
   document.getElementById('liveCount').textContent = events.filter(e=>e.status==='live').length;
@@ -2304,17 +2464,28 @@ async function init(){
 renderStatusFilters();
 renderLocationFilters();
 renderCatFilters();
-const filtersToggle = document.getElementById('filtersToggle');
-const filtersPanel = document.getElementById('filtersPanel');
-filtersToggle.addEventListener('click', () => {
-  const open = filtersPanel.classList.toggle('open');
-  filtersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+// Category and Neighbourhood each open one drawer; opening one closes the other.
+document.querySelectorAll('.menu-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    document.querySelectorAll('.menu-btn').forEach(b => {
+      const on = b === btn && open;
+      b.setAttribute('aria-expanded', on ? 'true' : 'false');
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on;
+    });
+  });
 });
 function updateFiltersCount(){
-  const n = (searchQuery ? 1 : 0) + (activeStatus !== 'all' ? 1 : 0) + activeLocations.length + activeCats.length;
-  const el = document.getElementById('filtersCount');
-  el.hidden = n === 0;
-  el.textContent = n;
+  [['catCount', activeCats.length], ['locCount', activeLocations.length]].forEach(([id, n]) => {
+    const el = document.getElementById(id);
+    el.hidden = n === 0;
+    el.textContent = n;
+  });
+}
+function clearFilters(){
+  activeStatus = 'all'; activeCats = []; activeLocations = []; searchQuery = '';
+  document.getElementById('searchInput').value = '';
+  renderStatusFilters(); renderLocationFilters(); renderCatFilters(); renderList();
 }
 document.getElementById('searchInput').addEventListener('input', (e) => {
   searchQuery = e.target.value.trim().toLowerCase();
