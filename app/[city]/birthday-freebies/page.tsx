@@ -11,6 +11,7 @@ import {
   WITH_PURCHASE,
   type BirthdayOffer,
 } from '@/lib/birthday-freebies';
+import { BIRTHDAY_PHOTOS } from '@/lib/guide-photos';
 import CityGuide from '@/app/components/CityGuide';
 import { FactCards, type FactTone } from '@/app/components/FactCards';
 
@@ -80,7 +81,8 @@ export default async function BirthdayFreebiesPage({ params }: Props) {
           <FactCards
             tone={s.tone}
             labels={['What you get', s.how]}
-            items={s.offers.map((o) => ({ name: o.brand, url: o.url, a: o.gift, b: o.how }))}
+            items={s.offers.map((o) => ({ name: o.brand, url: o.url, a: o.gift, b: o.how, photo: BIRTHDAY_PHOTOS[o.photo] }))}
+            stock
           />
         </section>
       ))}

@@ -13,6 +13,7 @@ import {
   MUSEUMS_LAST_CHECKED,
   ZION_URL,
 } from '@/lib/free-museums';
+import { MUSEUM_PHOTOS } from '@/lib/guide-photos';
 import CityGuide from '@/app/components/CityGuide';
 import { Ext, FactCards } from '@/app/components/FactCards';
 
@@ -64,7 +65,7 @@ export default async function FreeMuseumsPage({ params }: Props) {
         <FactCards
           tone="teal"
           labels={['Hours', 'Good to know']}
-          items={ALWAYS_FREE.map((p) => ({ name: p.name, url: p.url, a: p.hours, b: p.note }))}
+          items={ALWAYS_FREE.map((p) => ({ name: p.name, url: p.url, a: p.hours, b: p.note, photo: p.photo && MUSEUM_PHOTOS[p.photo] }))}
         />
         <p>
           The first nine are run by the <Ext href={CITY_MUSEUMS_URL}>City of Toronto</Ext>. Groups of 15 or more pay a fee at most of them. A tenth City museum, <Ext href={ZION_URL}>Zion Schoolhouse</Ext>, opens for private bookings and special events.
@@ -76,7 +77,7 @@ export default async function FreeMuseumsPage({ params }: Props) {
         <FactCards
           tone="amber"
           labels={['Free when', 'Booking']}
-          items={FREE_DAYS.map((p) => ({ name: p.name, url: p.url, a: p.freeWhenLink ? linkWord(p.freeWhen, p.freeWhenLink) : p.freeWhen, b: p.booking }))}
+          items={FREE_DAYS.map((p) => ({ name: p.name, url: p.url, a: p.freeWhenLink ? linkWord(p.freeWhen, p.freeWhenLink) : p.freeWhen, b: p.booking, photo: p.photo && MUSEUM_PHOTOS[p.photo] }))}
         />
       </section>
       <div className="fact-panels">
