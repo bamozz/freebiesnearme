@@ -463,9 +463,9 @@
   .result.ok{color:var(--teal-text);}
   .result.err{color:#B3342A;}
 
-  /* ===== Every card is the same light grey, in both cities. The pitch sits open on the page.
-     No coloured cards and no white cards (Sharon). ===== */
-  .brands{--tint:#F2F3F5;--quiet:#F2F3F5;background:linear-gradient(var(--city-tint),#fff 420px);}
+  /* ===== The inquiry form is in the city colour, the sample cards are light grey with large dark text.
+     The pitch sits open on the page. No white cards (Sharon). ===== */
+  .brands{--tint:#E9EEF9;--quiet:#F2F3F5;background:linear-gradient(var(--city-tint),#fff 420px);}
   .brands .kicker,.brands .cc .sponsored-flag{color:var(--ink);}
   .stat,.brands .why-grid > div,.premium-tease{background:none;border-radius:0;overflow:visible;}
   .stat{padding:0;}
@@ -487,8 +487,20 @@
   .pt-ico{background:none;width:auto;height:auto;justify-content:flex-start;color:var(--city-primary-text);}
   .pt-ico svg{width:24px;height:24px;}
   .inquire-card{background:var(--tint);box-shadow:none;}
+  .inquire-card .sub{font-size:15px;color:#26313B;}
+  .brands .cc .card{padding:20px 22px 18px;}
+  .brands .cc .card-what{font-size:21px;margin:10px 0 4px;color:var(--ink);}
+  .brands .cc .card-brand,.brands .cc .card-description{font-size:16px;line-height:1.45;color:var(--ink);}
+  .brands .cc .card-meta,.brands .cc .card-meta *:not(.ad-inquire-link){font-size:15px;line-height:1.5;color:var(--ink);}
+  .brands .cc .sponsored-flag,.brands .cc .card-top .tag.cat,.brands .cc .status-badge{font-size:14.5px;}
+  .brands .cc .cat-chip{font-size:14px;}
+  .brands .cc .ad-inquire-link{font-size:15px;padding:10px 16px;}
+  .brands .cc .live-note,.brands .cc .sample-note{font-size:14px;color:#26313B;}
+  .brands .why-grid .why-text p,.brands .placement-head p,.brands .pt-head p{font-size:16px;color:#26313B;}
+  .brands .stat span,.brands .pt-item p{font-size:15px;color:#26313B;}
+  .brands .stats-note{font-size:14px;color:#26313B;}
   .inquire-card input,.inquire-card select,.inquire-card textarea{background:#fff;}
-  @media (max-width:759px){.brands .placement + .placement,.pitch-main .premium-tease{margin-top:48px;}.stats{gap:20px 10px;}.pitch-grid{gap:48px;}}
+  @media (max-width:759px){.brands .placement + .placement,.pitch-main .premium-tease{margin-top:48px;}.brands .pt-item p{font-size:13px;}.brands .cc .card{padding:18px;}.brands .cc .card-what{font-size:19px;}.stats{gap:20px 10px;}.pitch-grid{gap:48px;}}
 
   /* ===== Footer: the same columns on every page, city or not ===== */
   .sf{max-width:1440px;margin:0 auto;padding:40px 28px 36px;display:grid;grid-template-columns:1.5fr repeat(3,minmax(0,1fr));gap:28px 24px;}
