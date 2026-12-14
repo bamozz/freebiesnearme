@@ -598,8 +598,8 @@
   }
   /* ===== Calm refresh: white page, city tint behind the search, ticket cards ===== */
   :root{
-    --paper:#FFFFFF;--paper-alt:#F5F6F8;--line:#EAE4DE;--muted:#566070;
-    --city-tint:#F3F5F8;--teal-text:#0A7562;
+    --paper:#FFFFFF;--paper-alt:#F7F4F1;--line:#EAE4DE;--muted:#566070;
+    --city-tint:#FFF4EC;--teal-text:#0A7562;
   }
   :focus-visible{outline:3px solid var(--city-primary);outline-offset:2px;}
   .nav-inner{padding-top:14px;padding-bottom:14px;flex-wrap:nowrap;gap:12px;}
@@ -734,20 +734,20 @@
   @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important;}}
 
   /* ===== No hard lines: shapes are separated by soft fills, not outlines ===== */
-  :root{--city-tint:#F3F5F8;--card-fill:#F5F6F8;--soft:0 1px 2px rgba(90,50,20,.05),0 4px 16px rgba(90,50,20,.07);}
+  :root{--city-tint:#FFFAF6;--card-fill:#FAF8F6;--soft:0 1px 2px rgba(90,50,20,.05),0 4px 16px rgba(90,50,20,.07);}
   nav,footer{box-shadow:none;border:0;}
   .bottom-tabbar{border-top:0;box-shadow:0 -4px 18px rgba(90,50,20,.07);}
   .install-banner{border:0;}
   #searchInput,.menu-btn,.filter-drawer .chip-row{border-color:transparent;box-shadow:var(--soft);}
   #searchInput:focus{border-color:transparent;box-shadow:0 0 0 3px rgba(255,102,0,.3);}
   .menu-btn[aria-expanded="true"]{border-color:transparent;}
-  button.status-chip:hover{background:#E4E8EE;}
+  button.status-chip:hover{background:#FDEEE2;}
   button.cat-chip{border-color:transparent;background:var(--card-fill);}
-  button.cat-chip:hover{border-color:transparent;background:#E4E8EE;}
+  button.cat-chip:hover{border-color:transparent;background:#FDEEE2;}
   .hero-guides a,.card-actions a{text-decoration:none;}
   .hero-guides a:hover,.card-actions a:hover{text-decoration:underline;}
   .card,.card:hover{border:0;background:var(--card-fill);}
-  .card.selected{border:0;box-shadow:none;background:#E9ECF1;}
+  .card.selected{border:0;box-shadow:none;background:#FFF2E8;}
   .card.sponsored,.card.sponsored:hover{border:0;background:#FFF9EE;}
   .sponsored-flag{background:none;padding-bottom:0;}
   .card.ad-card .card-body{padding-top:8px;}
@@ -755,9 +755,9 @@
   .ticket-stub::before,.ticket-stub::after{border:0;top:-9px;}
   .card-details{border-top:0;padding-top:4px;}
   .stub-actions .signup-link{border-color:transparent;background:#fff;box-shadow:var(--soft);}
-  .stub-actions .signup-link:hover{border-color:transparent;background:#E4E8EE;}
+  .stub-actions .signup-link:hover{border-color:transparent;background:#FDEEE2;}
   .report-chip,.report-details,.update-photo-thumb{border-color:transparent;}
-  .status-badge.soon{background:#E4E8EE;}
+  .status-badge.soon{background:#FDEEE2;}
   #map,.map-legend,.maplibregl-popup-content{border:0;}
   .map-legend{box-shadow:var(--soft);}
 
@@ -772,11 +772,11 @@
   .nav-links{gap:4px;}
   .nav-links > *{padding:9px 16px;border-radius:10px;transition:background-color .15s ease;}
   .nav-links a:hover{background:var(--card-fill);color:var(--ink);}
-  .nav-links .on{background:#E4E8EE;color:var(--city-primary-text);text-decoration:none;}
+  .nav-links .on{background:#FDEEE2;color:var(--city-primary-text);text-decoration:none;}
   .tab-item.on::after{display:none;}
   .tab-item{gap:3px;}
   .tab-item .tab-icon{width:56px;height:30px;border-radius:15px;align-items:center;justify-content:center;font-size:20px;}
-  .tab-item.on .tab-icon{background:#E4E8EE;}
+  .tab-item.on .tab-icon{background:#FDEEE2;}
 
   /* ===== Wider page, and the map gets half of it ===== */
   .nav-inner,.hero,.search-wrap,.filters,.filter-drawer,.hero-guides,.layout,.city-about,.footer-inner,.install-banner-inner{max-width:1440px;}
@@ -786,16 +786,6 @@
     #map{height:min(calc(100vh - 116px),820px);}
   }
   @media (min-width:921px) and (max-width:1140px){.layout{grid-template-columns:340px minmax(0,1fr);}}
-  /* no green on green, no orange on orange (Sharon, Dec 14 2026) */
-  .status-badge.live,.cc .status-badge.live,.update-tag.confirm,.result.ok{background:#0A7562;color:#fff;}
-  .status-badge.live .dot,.status-badge.live .pulse{background:#fff;}
-  .card.sponsored,.card.sponsored:hover,.cc .card.sponsored{background:#E9ECF1;}
-  .sponsored-flag,.cc .sponsored-flag{background:none;color:#151B21;}
-  :root{--paper-alt:#F5F6F8;--card-fill:#F5F6F8;--city-tint:#F3F5F8;--city-soft:#E4E8EE;}
-  .nav-links .on{background:#E4E8EE;color:#151B21;}
-  button.status-chip:hover{background:#E4E8EE;}
-  .card.selected{background:#E9ECF1;}
-  .mode-btn.active{color:#151B21;}
 </style>
 </head>
 <body>

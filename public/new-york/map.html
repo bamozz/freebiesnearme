@@ -260,7 +260,7 @@
 
   /* ===== Calm design, the same on every page: white page, soft fills, no hard lines ===== */
   :root{
-    --paper:#FFFFFF;--paper-alt:#F5F6F8;--card-fill:#F5F6F8;--city-tint:#F3F5F8;--city-soft:#E4E8EE;
+    --paper:#FFFFFF;--paper-alt:#FAF8F6;--card-fill:#FAF8F6;--city-tint:#FFFAF6;--city-soft:#FDEEE2;
     --line:#E3E7EE;--muted:#566070;--teal-text:#0A7562;
     --soft:0 1px 2px rgba(96,52,16,.05),0 4px 16px rgba(96,52,16,.07);
   }
@@ -314,16 +314,6 @@
   .tab-item .tab-icon{width:56px;height:30px;border-radius:15px;align-items:center;justify-content:center;font-size:20px;}
   .tab-item.on .tab-icon{background:var(--city-soft);}
   @media (max-width:760px){.filter-bar{padding:4px 18px 12px;}.cat-chip{min-height:44px;}}
-  /* no green on green, no orange on orange (Sharon, Dec 14 2026) */
-  .status-badge.live,.cc .status-badge.live,.update-tag.confirm,.result.ok{background:#0A7562;color:#fff;}
-  .status-badge.live .dot,.status-badge.live .pulse{background:#fff;}
-  .card.sponsored,.card.sponsored:hover,.cc .card.sponsored{background:#E9ECF1;}
-  .sponsored-flag,.cc .sponsored-flag{background:none;color:#151B21;}
-  :root{--paper-alt:#F5F6F8;--card-fill:#F5F6F8;--city-tint:#F3F5F8;--city-soft:#E4E8EE;}
-  .nav-links .on{background:#E4E8EE;color:#151B21;}
-  button.status-chip:hover{background:#E4E8EE;}
-  .card.selected{background:#E9ECF1;}
-  .mode-btn.active{color:#151B21;}
 </style>
 </head>
 <body>

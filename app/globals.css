@@ -629,10 +629,3 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 }
 @media (max-width:350px){.logo{font-size:14px;gap:7px;}.logo-mark{width:30px;height:30px;}.btn-solid{font-size:12.5px;padding:9px 10px;}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
-
-/* no green on green, no orange on orange (Sharon, Dec 14 2026) */
-.status-badge.live,.hub-freshness-badge{background:#0A7562;color:#fff;}
-.status-badge.live .dot{background:#fff;}
-.card.sponsored{background:#E9ECF1;}
-.sponsored-flag{color:#151B21;}
-.fact-key dt,.fact-key dd{color:#151B21;}
