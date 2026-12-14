@@ -21,9 +21,11 @@ function Credit({ photo, stock }: { photo: GuidePhoto; stock?: boolean }) {
   }
   // The museum frame is 4:3, so a 4:3 photo is not trimmed.
   const whole = Math.abs(photo.width / photo.height - 4 / 3) < 0.01;
+  const trimmed = photo.licence === 'CC BY-SA 4.0' ? 'Resized and cropped to fit, shared under the same licence.' : 'Resized and cropped to fit.';
+  const note = whole ? 'Resized to fit.' : trimmed;
   return (
     <p className="photo-credit">
-      Photo: {photo.author}, <Ext href={licenceUrl(photo.licence) as string}>{photo.licence}</Ext>. <Ext href={photo.source}>Source</Ext>. {whole ? 'Resized to fit.' : 'Resized and cropped to fit.'}
+      Photo: {photo.author}, <Ext href={licenceUrl(photo.licence) as string}>{photo.licence}</Ext>. <Ext href={photo.source}>Source</Ext>. {note}
     </p>
   );
 }
