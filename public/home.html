@@ -487,7 +487,7 @@
 
   /* ===== Calm refresh, matching the city pages: white page, soft fills, no hard lines ===== */
   :root{
-    --brand:#0A7A66;--paper:#FFFFFF;--paper-alt:#DFF2EC;--card-fill:#CDEBE0;--green-card:#CDEBE0;--amber-card:#FBE2B0;--amber-bg:#FCEBCB;--line:#D3E6DF;--muted:#566070;
+    --brand:#0A7A66;--paper:#FFFFFF;--paper-alt:#DFF2EC;--card-fill:#D6E6DE;--green-card:#D6E6DE;--sand:#F3EDE1;--sand-light:#FAF7F0;--line:#D3E6DF;--muted:#566070;
     --soft:0 1px 2px rgba(18,60,52,.05),0 4px 16px rgba(18,60,52,.07);
   }
   :focus-visible{outline:3px solid var(--brand);outline-offset:2px;}
@@ -545,7 +545,7 @@
   .stat{background:#fff;border:0;}
   .brands .pl-pill,.pt-badge{background:var(--amber-dim);color:#79500B;border-radius:7px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;padding:4px 10px;}
   .brands .placement + .placement{margin-top:44px;}
-  .premium-tease{border:0;background:var(--amber-card);border-radius:18px;}
+  .premium-tease{border:0;background:var(--green-card);border-radius:18px;}
   .pt-badge{background:#fff;}
   .pt-head h3,.pt-item h4{color:var(--ink);}
   .pt-head p,.pt-item p{color:#4F4A40;}
@@ -603,31 +603,32 @@
   .cc .card.sponsored:has(.ad-inquire-link) .card-what{margin-top:0;}
   .cc .card.sponsored .card-meta:has(.ad-inquire-link)::before,.cc .card.sponsored .card-meta:has(.ad-inquire-link)::after{display:none;}
   .cc .ad-inquire-link{align-self:flex-start;background:var(--city-primary);color:#fff;font-size:13px;font-weight:600;padding:8px 14px;border-radius:10px;}
-  /* Two colours that always alternate: green sits on amber or white, amber sits on green.
+  /* Calm: one sand page, one soft sage for every card, sand again for the previews inside.
      Never green on green, orange on orange, or a white card (Sharon, Dec 14 2026). */
-  .top-band,.explore{background:var(--amber-bg);}
-  .explore{box-shadow:0 0 0 100vmax var(--amber-bg);}
+  .top-band,.explore{background:var(--sand);}
+  .explore{box-shadow:0 0 0 100vmax var(--sand);}
   .city-tab,.lcard,.live-empty{background:var(--green-card);box-shadow:none;}
-  .city-tab:hover,.lcard:hover{background:#B9E0D2;box-shadow:none;}
+  .city-tab:hover,.lcard:hover{background:#C8DCD2;box-shadow:none;}
   .city-tab[aria-pressed="true"],.city-tab[aria-pressed="true"]:hover{background:var(--brand);}
   .city-tab[data-tab="toronto"][aria-pressed="true"],.city-tab[data-tab="toronto"][aria-pressed="true"]:hover{background:var(--c);}
-  .ct-you{background:var(--ink);}
+  .city-tab:not([aria-pressed="true"]) .ct-you{background:var(--sand);color:var(--ink);}
+  .why-band{background:var(--sand-light);}
   .city-tab .ct-sub,.lcard .what,.lcard .where,.explore .go-link,.hero p,.sec-head p,.why-grid .why-text p,.live-note{color:#26313B;}
   .explore .go-link{text-decoration:underline;text-underline-offset:4px;}
-  .lcard .when{background:var(--amber-bg);color:var(--ink);}
-  .lcard .when.now{background:var(--ink);color:#fff;}
-  .maplibregl-popup-content{background:var(--amber-bg);}
-  [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip{border-top-color:var(--amber-bg);}
-  [class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip{border-bottom-color:var(--amber-bg);}
-  .maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:var(--amber-bg);}
-  .maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:var(--amber-bg);}
+  .lcard .when{background:var(--sand);color:var(--ink);}
+  .lcard .when.now{background:var(--sand);color:var(--ink);}
+  .maplibregl-popup-content{background:var(--sand);}
+  [class*="maplibregl-popup-anchor-bottom"] .maplibregl-popup-tip{border-top-color:var(--sand);}
+  [class*="maplibregl-popup-anchor-top"] .maplibregl-popup-tip{border-bottom-color:var(--sand);}
+  .maplibregl-popup-anchor-left .maplibregl-popup-tip{border-right-color:var(--sand);}
+  .maplibregl-popup-anchor-right .maplibregl-popup-tip{border-left-color:var(--sand);}
   .pop a{background:var(--ink);}
 
   /* hunters: white section, green cards, amber previews */
-  .cc .card,.cc .cal-grid,.cc .cal-day,.cc .cal-day-empty,.cc .cal-nav-btn,.cc .status-chip:not(.active),.cc .cat-chip:not(.active){background:var(--amber-card);}
+  .cc .card,.cc .cal-grid,.cc .cal-day,.cc .cal-day-empty,.cc .cal-nav-btn,.cc .status-chip:not(.active),.cc .cat-chip:not(.active){background:var(--sand);}
   .cc .cal-day-selected{background:var(--green-card);}
-  .cc .cal-day-today .cal-day-num{background:var(--ink);}
-  .cc .status-badge.live{background:var(--ink);color:#fff;}
+  .cc .cal-day-today .cal-day-num{background:#26313B;}
+  .cc .status-badge.live{background:var(--green-card);color:var(--ink);}
   .cc .status-badge.soon,.cc .report-chip{background:var(--green-card);color:var(--ink);}
   .cc .card-actions span{color:#075E4F;}
   .cc .card-brand,.cc .card-description,.cc .card-meta,.cc .rating-row,.cc .rating-count,.cc .report-toggle,.cc .cal-weekday,.cc .live-note,.cc .sample-note{color:#26313B;}
@@ -637,18 +638,18 @@
   .cc .star:not(.filled){color:#8B8168;}
   .cc .avail.ok{color:#075E4F;}
 
-  /* brands: green section, amber cards, green previews */
-  .brands{background:var(--green-card);}
-  .brands .kicker,.brands .pl-pill,.pt-badge,.brands .sec-head h2 em,.brands .cc .sponsored-flag,.brands .cc .card-actions span,.brands .cc .avail.ok{color:var(--ink);}
+  /* brands: the same pattern as hunters, on the sand */
+  .brands{background:var(--sand);}
+  .brands .kicker,.brands .pl-pill,.pt-badge,.brands .cc .sponsored-flag{color:var(--ink);}
+  .brands .sec-head h2 em{color:var(--brand);}
   .brands .lead,.brands .placement-head p,.stats-note,.stat span,.pt-head p,.pt-item p{color:#26313B;}
-  .brands .why-grid > div,.stat,.premium-tease{background:var(--amber-card);}
-  .brands .pl-pill{background:var(--amber-card);}
-  .pt-badge,.pt-ico{background:var(--green-card);color:var(--ink);}
-  .brands .cc{--stub:var(--amber-card);}
-  .brands .cc .card,.brands .cc .card:not(.sponsored),.brands .cc .card.sponsored,.brands .cc .cat-chip:not(.active){background:var(--green-card);}
+  .brands .why-grid > div,.stat,.premium-tease,.brands .pl-pill{background:var(--green-card);}
+  .pt-badge,.pt-ico{background:var(--sand);color:var(--ink);}
+  .brands .cc{--stub:var(--green-card);}
+  .brands .cc .card,.brands .cc .card:not(.sponsored),.brands .cc .card.sponsored,.brands .cc .cat-chip:not(.active){background:var(--sand);}
   .btn-city[href^="/new-york"]{background:#B84A00;}
 
-  footer{background:#fff;}
+  footer{background:var(--sand-light);}
   .top-city:hover{background:var(--green-card);}
 </style>
 </head>
