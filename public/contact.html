@@ -161,7 +161,7 @@
 
   /* ===== Calm design, the same on every page: white page, soft fills, no hard lines ===== */
   :root{
-    --paper:#FFFFFF;--paper-alt:#F5F8F7;--card-fill:#F5F8F7;--city-tint:#F6FBF9;--city-soft:#E5F2EE;
+    --paper:#FFFFFF;--paper-alt:#DFF2EC;--card-fill:#FFFFFF;--city-tint:#DFF2EC;--city-soft:#C9E8DD;
     --line:#E3E7EE;--muted:#566070;--teal-text:#0A7562;
     --soft:0 1px 2px rgba(18,60,52,.05),0 4px 16px rgba(18,60,52,.07);
   }
@@ -194,7 +194,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
 
-  body{background:linear-gradient(var(--city-tint),#fff 460px) no-repeat #fff;}
+  body{background:linear-gradient(var(--city-tint),#F3FAF7 460px) no-repeat #F3FAF7;}
   h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:10px;text-wrap:balance;}
   .sub{font-size:16px;line-height:1.55;color:#3F4A5C;}
 
@@ -212,7 +212,7 @@
   .site-top,.sf{max-width:1440px;padding-left:28px;padding-right:28px;}
   .site-top .logo{font-size:19px;}
   .top-city{border-radius:10px;}
-  .top-city:hover{background:var(--city-soft);}
+  .top-city:hover{background:#fff;}
   .top-link{border-radius:10px;padding:10px 18px;background:var(--city-primary);}
   .top-link:hover{background:var(--city-primary-dark);}
   .sf-col h3{font-size:14px;letter-spacing:0;text-transform:none;font-weight:600;}

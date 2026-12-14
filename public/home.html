@@ -487,18 +487,18 @@
 
   /* ===== Calm refresh, matching the city pages: white page, soft fills, no hard lines ===== */
   :root{
-    --brand:#0A7A66;--paper:#FFFFFF;--paper-alt:#F5F8F7;--card-fill:#F5F8F7;--line:#E6ECEA;--muted:#566070;
+    --brand:#0A7A66;--paper:#FFFFFF;--paper-alt:#DFF2EC;--card-fill:#E8F5F1;--line:#D3E6DF;--muted:#566070;
     --soft:0 1px 2px rgba(18,60,52,.05),0 4px 16px rgba(18,60,52,.07);
   }
   :focus-visible{outline:3px solid var(--brand);outline-offset:2px;}
   .wrap,.site-top,.sf{max-width:1440px;padding-left:28px;padding-right:28px;}
-  .top-band,.explore{background:#F6FBF9;}
+  .top-band,.explore{background:#DFF2EC;}
   /* the picker is a section of .wrap width, so its band is drawn out to both edges */
-  .explore{box-shadow:0 0 0 100vmax #F6FBF9;clip-path:inset(0 -100vmax);}
+  .explore{box-shadow:0 0 0 100vmax #DFF2EC;clip-path:inset(-1px -100vmax 0);}
   .logo,.site-top .logo,.sf-brand .logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;letter-spacing:-0.02em;}
   .logo-mark{width:38px;height:38px;flex:0 0 auto;}
   .top-city{border-radius:10px;}
-  .top-city:hover{background:#E5F2EE;}
+  .top-city:hover{background:#fff;}
   .top-link{border-radius:10px;padding:10px 18px;background:var(--brand);}
   .top-link:hover{background:#075C4D;}
   .hero{padding-top:34px;padding-bottom:28px;}
@@ -536,7 +536,7 @@
   .why-grid:not(.brands-grid) .why-text h3,.brands-grid .why-text h3{color:var(--ink);}
   .why-grid:not(.brands-grid) .why-text p,.brands-grid .why-text p{color:#3F4A5C;}
   .why-visual,.brands .why-visual{background:none;border:0;padding:24px 30px 30px;}
-  .brands{background:#FFF9EE;color:var(--ink);}
+  .brands{background:#FCEBCB;color:var(--ink);}
   .brands .kicker{color:#79500B;}
   .brands .sec-head h2,.brands .placement-title{color:var(--ink);}
   .brands .lead,.brands .placement-head p,.stats-note,.stat span{color:#4F4A40;}
@@ -545,7 +545,7 @@
   .stat{background:#fff;border:0;}
   .brands .pl-pill,.pt-badge{background:var(--amber-dim);color:#79500B;border-radius:7px;font-size:12.5px;font-weight:600;letter-spacing:0;text-transform:none;padding:4px 10px;}
   .brands .placement + .placement{margin-top:44px;}
-  .premium-tease{border:0;background:#FCEED8;border-radius:18px;}
+  .premium-tease{border:0;background:#F8DCA6;border-radius:18px;}
   .pt-badge{background:#fff;}
   .pt-head h3,.pt-item h4{color:var(--ink);}
   .pt-head p,.pt-item p{color:#4F4A40;}
@@ -640,7 +640,7 @@
       <div class="city-tabs" role="group" aria-label="Choose a city" id="cityTabs">
         <button type="button" class="city-tab" data-tab="all" aria-pressed="true"><span class="ct-name">All cities</span><span class="ct-sub"></span></button>
         <button type="button" class="city-tab" data-tab="toronto" aria-pressed="false" style="--c:#274490;--t:#274490"><span class="ct-name">Toronto</span><span class="ct-sub"></span><span class="ct-you" hidden></span></button>
-        <button type="button" class="city-tab" data-tab="new-york" aria-pressed="false" style="--c:#FF6600;--t:#C24E00"><span class="ct-name">New York</span><span class="ct-sub"></span><span class="ct-you" hidden></span></button>
+        <button type="button" class="city-tab" data-tab="new-york" aria-pressed="false" style="--c:#FF6600;--t:#A84400"><span class="ct-name">New York</span><span class="ct-sub"></span><span class="ct-you" hidden></span></button>
       </div>
       <div class="go-row" id="goRow"></div>
       <div class="live-grid" id="liveGrid"></div>
@@ -1329,7 +1329,7 @@
     var links = [];
     CITIES.forEach(function(c){
       if (liveTab === 'all' || liveTab === c.slug){
-        links.push('<a class="go-link" style="--c:' + c.color + ';--t:' + (c.slug === 'new-york' ? '#C24E00' : c.color) + '" href="/' + c.slug
+        links.push('<a class="go-link" style="--c:' + c.color + ';--t:' + (c.slug === 'new-york' ? '#A84400' : c.color) + '" href="/' + c.slug
           + '" data-ev="city_select" data-city="' + c.slug + '" data-loc="explore">Explore all ' + c.name + ' freebies</a>');
       }
     });
