@@ -690,7 +690,21 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 .cal-day-item .card-media{width:auto;aspect-ratio:16/9;margin:-14px -16px 12px;border-radius:0;}
 
 /* One column on phones: each card is only as tall as its own content. */
-@media (max-width:620px){.hub-list > .card{min-height:0;}}
+/* Phones: two compact columns; the two cards in a row share a height (Sharon). */
+@media (max-width:620px){
+  .hub-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;}
+  .hub-list > .card{min-height:0;padding:10px 10px 8px;border-radius:12px;}
+  .hub-list .card-media{aspect-ratio:4/3;margin:-10px -10px 8px;}
+  .hub-list .card-top{gap:4px;min-height:0;}
+  .hub-list .card-top .tag,.hub-list .status-badge{font-size:11.5px;}
+  .hub-list .card-what{font-size:15px;line-height:1.22;margin:6px 0 3px;}
+  .hub-list .card-brand{font-size:12.5px;}
+  .hub-list > .card > .card-description{font-size:12.5px;line-height:1.42;margin:6px 0 10px;}
+  .hub-list .card-meta,.hub-list .card-meta *{font-size:12.5px;}
+  .hub-list .card-actions{gap:0 12px;}
+  .hub-list .card-actions a{font-size:12.5px;}
+  .hub-list .photo-credit{font-size:10.5px;}
+}
 
 /* ===== Phones: a pinned strip of days, today picked first; the month grid opens on request ===== */
 .cal-strip-bar{display:none;}

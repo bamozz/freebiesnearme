@@ -793,7 +793,29 @@
   .list-scroll .card:not(.ad-card) > *{flex:0 0 auto;}
   .list-scroll .card:not(.ad-card) > .ticket-stub{margin-top:auto;}
   /* One column on phones: each card is only as tall as its own content. */
-  @media (max-width:620px){.list-scroll .card:not(.ad-card){min-height:0;}}
+  /* Phones: two compact columns; the two cards in a row share a height (Sharon). */
+  @media (max-width:620px){
+    .list-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;}
+    .list-scroll .card:not(.ad-card){min-height:0;border-radius:12px;}
+    .list-scroll .card-media{aspect-ratio:4/3;}
+    .list-scroll .card-body{padding:10px 10px 8px;}
+    .list-scroll .card-top{flex-wrap:wrap;gap:4px;min-height:0;}
+    .list-scroll .card-top .tag,.list-scroll .status-badge{font-size:11.5px;}
+    .list-scroll .card-what{font-size:15px;line-height:1.22;margin:6px 0 3px;}
+    .list-scroll .card-brand{font-size:12.5px;}
+    .list-scroll .card-description{font-size:12.5px;line-height:1.42;margin-top:6px;}
+    .list-scroll .ticket-stub{padding:10px 10px 8px;font-size:12.5px;}
+    .list-scroll .ticket-stub::before,.list-scroll .ticket-stub::after{width:14px;height:14px;top:-7px;}
+    .list-scroll .ticket-stub::before{left:-7px;}
+    .list-scroll .ticket-stub::after{right:-7px;}
+    .list-scroll .ticket-stub *{font-size:12.5px;}
+    .list-scroll .stub-actions{flex-wrap:wrap;gap:6px;}
+    .list-scroll .stub-actions .signup-link,.list-scroll .details-btn{min-height:40px;padding:6px 10px;}
+    .list-scroll .card-details{padding:10px;}
+    .list-scroll .card-actions{flex-wrap:wrap;gap:0 12px;}
+    .list-scroll .card-actions a{font-size:12.5px;}
+    .list-scroll .photo-credit{font-size:10.5px;line-height:1.35;padding:6px 10px 0;}
+  }
   .list-scroll > .near-note{padding:0;font-size:14px;}
 </style>
 </head>
