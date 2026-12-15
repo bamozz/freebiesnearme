@@ -243,3 +243,12 @@ export function conditionText(text: string | null | undefined): string {
     .filter((x) => /first \d+|first[- ]come|while (supplies|quantities|stocks?) last|limit|capacity|some guests|regist|rsvp|\breserv(e|ed|ation)|sign[- ]?ups?\b|required|\bmust\b|in advance|purchase|with (any|an?) (order|meal|drink)|\bonly\b|\bmember|rewards|loyalty|\bapp\b|download|account|students|seniors|residents|ages? \d|\d+ (and|&) (up|over|under)|years? old|\b(18|19|21)\+|\bID\b|library card|per (person|customer|guest|household|family|child)|\$\d|\bfee\b|weather permitting|space (allows|permits)|subject to/i.test(x))
     .join(' ');
 }
+
+// True when a description states a real limit, once "no registration needed"
+// style sentences are dropped. On phones the closed description button then
+// reads "About this event · Limits apply" (Legal, Dec 14 2026).
+const NO_LIMIT = /\bno (online |advance |prior |rink )?(registration|tickets?|reservations?|rsvp|sign[- ]?ups?|purchase|booking)( (or|and) (registration|tickets?|reservations?))?( (is |are )?(needed|required|necessary))?|(advance )?(free )?(registration|rsvp)( online)?( on \w+)? (is )?(optional|recommended|encouraged|offered)/gi;
+const LIMIT_WORDS = /first \d+|first[- ]come|while (supplies|quantities|stocks?) last|limit|capacity|some guests|regist|rsvp|\breserv(e|ed|ation)|sign[- ]?ups?\b|required|\bmust\b|in advance|purchase|with (any|an?) (order|meal|drink)|\bonly\b|\bmember|rewards|loyalty|\bapp\b|download|account|students|seniors|residents|ages? \d|\d+ (and|&) (up|over|under)|years? old|\b(18|19|21)\+|\bID\b|library card|per (person|customer|guest|household|family|child)|\$\d|\bfee\b|weather permitting|space (allows|permits)|subject to/i;
+export function hasLimits(text: string | null | undefined): boolean {
+  return LIMIT_WORDS.test(String(text ?? '').replace(NO_LIMIT, ''));
+}

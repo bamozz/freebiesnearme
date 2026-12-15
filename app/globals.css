@@ -733,7 +733,8 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .card-cond{font-size:12.5px;line-height:1.42;color:#3F4A5C;font-weight:600;}
   .desc-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--city-primary-text);padding:6px 0 2px;list-style:none;}
   .desc-more summary::-webkit-details-marker{display:none;}
-  .desc-more summary{display:flex;align-items:center;gap:5px;}
+  .desc-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;}
+  .desc-limits{order:3;flex-basis:100%;font-weight:700;color:#3F4A5C;}
   .desc-more summary svg{width:11px;height:11px;transition:transform .15s ease;}
   .desc-more[open] summary svg{transform:rotate(180deg);}
   .desc-more .card-description{margin:4px 0 0;font-size:12.5px;line-height:1.42;}

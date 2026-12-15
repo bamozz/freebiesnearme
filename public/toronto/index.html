@@ -801,7 +801,8 @@
     .card-cond{font-size:12.5px;line-height:1.42;color:#3F4A5C;font-weight:600;}
     .desc-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--city-primary-text);padding:6px 0 2px;list-style:none;}
     .desc-more summary::-webkit-details-marker{display:none;}
-    .desc-more summary{display:flex;align-items:center;gap:5px;}
+    .desc-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;}
+    .desc-limits{order:3;flex-basis:100%;font-weight:700;color:#3F4A5C;}
     .desc-more summary svg{width:11px;height:11px;transition:transform .15s ease;}
     .desc-more[open] summary svg{transform:rotate(180deg);}
     .desc-more .card-description{margin-top:4px;}
@@ -1984,8 +1985,13 @@ function matchesSearch(ev, landmark){
 function conditionText(text){
   return String(text || '').split(/(?<!\b(?:St|Ave|Rd|Dr|Blvd|Mt|Mr|Mrs|Ms|No|p\.m|a\.m|e\.g|i\.e)\.)(?<=[.!?])\s+/).filter(x => /first \d+|first[- ]come|while (supplies|quantities|stocks?) last|limit|capacity|some guests|regist|rsvp|\breserv(e|ed|ation)|sign[- ]?ups?\b|required|\bmust\b|in advance|purchase|with (any|an?) (order|meal|drink)|\bonly\b|\bmember|rewards|loyalty|\bapp\b|download|account|students|seniors|residents|ages? \d|\d+ (and|&) (up|over|under)|years? old|\b(18|19|21)\+|\bID\b|library card|per (person|customer|guest|household|family|child)|\$\d|\bfee\b|weather permitting|space (allows|permits)|subject to/i.test(x)).join(' ');
 }
+const NO_LIMIT = /\bno (online |advance |prior |rink )?(registration|tickets?|reservations?|rsvp|sign[- ]?ups?|purchase|booking)( (or|and) (registration|tickets?|reservations?))?( (is |are )?(needed|required|necessary))?|(advance )?(free )?(registration|rsvp)( online)?( on \w+)? (is )?(optional|recommended|encouraged|offered)/gi;
+const LIMIT_WORDS = /first \d+|first[- ]come|while (supplies|quantities|stocks?) last|limit|capacity|some guests|regist|rsvp|\breserv(e|ed|ation)|sign[- ]?ups?\b|required|\bmust\b|in advance|purchase|with (any|an?) (order|meal|drink)|\bonly\b|\bmember|rewards|loyalty|\bapp\b|download|account|students|seniors|residents|ages? \d|\d+ (and|&) (up|over|under)|years? old|\b(18|19|21)\+|\bID\b|library card|per (person|customer|guest|household|family|child)|\$\d|\bfee\b|weather permitting|space (allows|permits)|subject to/i;
+function hasLimits(text){
+  return LIMIT_WORDS.test(String(text || '').replace(NO_LIMIT, ''));
+}
 function descPhone(text){
-  return `<div class="card-desc-phone"><details class="desc-more" name="card-desc"><summary>About this event<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="card-description">${escHtml(text)}</div></details></div>`;
+  return `<div class="card-desc-phone"><details class="desc-more" name="card-desc"><summary>About this event${hasLimits(text) ? '<span class="desc-limits">Limits apply</span>' : ''}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="card-description">${escHtml(text)}</div></details></div>`;
 }
 
 // Every event card is as tall as the tallest closed one. An open card grows on its own.
