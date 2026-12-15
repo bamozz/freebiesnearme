@@ -107,7 +107,7 @@ export default function ListingCard({
         <div className="card-desc-phone">
           {conditionText(listing.description) && <div className="card-cond">{conditionText(listing.description)}</div>}
           <details className="desc-more">
-            <summary>More</summary>
+            <summary><span className="desc-more-open">More</span><span className="desc-more-close">Show less</span></summary>
             <div className="card-description">{listing.description}</div>
           </details>
         </div>

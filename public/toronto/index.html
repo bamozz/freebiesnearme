@@ -801,7 +801,9 @@
     .card-cond{font-size:12.5px;line-height:1.42;color:#3F4A5C;font-weight:600;}
     .desc-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--city-primary-text);padding:6px 0 2px;list-style:none;}
     .desc-more summary::-webkit-details-marker{display:none;}
-    .desc-more[open] summary{display:none;}
+    .desc-more-close,.desc-more[open] .desc-more-open{display:none;}
+    .desc-more[open] .desc-more-close{display:inline;}
+    .card-desc-phone:has(.desc-more[open]) .card-cond{display:none;}
     .desc-more .card-description{margin-top:4px;}
     .card-cond + .desc-more .card-description{margin-top:6px;}
   }
@@ -1984,7 +1986,7 @@ function conditionText(text){
 }
 function descPhone(text){
   const cond = conditionText(text);
-  return `<div class="card-desc-phone">${cond ? `<div class="card-cond">${escHtml(cond)}</div>` : ''}<details class="desc-more"><summary>More</summary><div class="card-description">${escHtml(text)}</div></details></div>`;
+  return `<div class="card-desc-phone">${cond ? `<div class="card-cond">${escHtml(cond)}</div>` : ''}<details class="desc-more"><summary><span class="desc-more-open">More</span><span class="desc-more-close">Show less</span></summary><div class="card-description">${escHtml(text)}</div></details></div>`;
 }
 
 // Every event card is as tall as the tallest closed one. An open card grows on its own.

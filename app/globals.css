@@ -733,6 +733,8 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .card-cond{font-size:12.5px;line-height:1.42;color:#3F4A5C;font-weight:600;}
   .desc-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--city-primary-text);padding:6px 0 2px;list-style:none;}
   .desc-more summary::-webkit-details-marker{display:none;}
-  .desc-more[open] summary{display:none;}
+  .desc-more-close,.desc-more[open] .desc-more-open{display:none;}
+  .desc-more[open] .desc-more-close{display:inline;}
+  .card-desc-phone:has(.desc-more[open]) .card-cond{display:none;}
   .desc-more .card-description{margin:4px 0 0;font-size:12.5px;line-height:1.42;}
 }
