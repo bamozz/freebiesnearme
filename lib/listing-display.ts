@@ -239,7 +239,7 @@ export function icsFilename(listing: Listing): string {
 // description folds under "More" (Legal's fallback, Dec 14 2026).
 export function conditionText(text: string | null | undefined): string {
   return String(text ?? '')
-    .split(/(?<=[.!?])\s+/)
-    .filter((x) => /first \d+|while (supplies|quantities) last|limited|some guests|regist|rsvp|purchase|members|students|ages? \d|\b(19|21)\+/i.test(x))
+    .split(/(?<!\b(?:St|Ave|Rd|Dr|Blvd|Mt|Mr|Mrs|Ms|No|p\.m|a\.m|e\.g|i\.e))(?<=[.!?])\s+/)
+    .filter((x) => /first \d+|first[- ]come|while (supplies|quantities|stocks?) last|limit|capacity|some guests|regist|rsvp|\breserv(e|ed|ation)|sign[- ]?ups?\b|required|\bmust\b|in advance|purchase|with (any|an?) (order|meal|drink)|\bonly\b|\bmember|rewards|loyalty|\bapp\b|download|account|students|seniors|residents|ages? \d|\d+ (and|&) (up|over|under)|years? old|\b(18|19|21)\+|\bID\b|library card|per (person|customer|guest|household|family|child)|\$\d|\bfee\b|weather permitting|space (allows|permits)|subject to/i.test(x))
     .join(' ');
 }
