@@ -674,6 +674,8 @@
   .card.selected .ticket-stub::before,.card.selected .ticket-stub::after{border-color:var(--city-primary);}
   .when{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--city-primary-text);}
   .where{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:3px;}
+  a.where-link{display:block;text-decoration:underline;text-decoration-color:rgba(0,0,0,.25);text-underline-offset:3px;}
+  a.where-link:hover{color:var(--city-primary-text);text-decoration-color:currentColor;}
   .avail{display:block;font-size:13px;margin-top:5px;}
   .avail.ok{color:var(--teal-text);}
   .stub-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;}
@@ -1261,6 +1263,22 @@ function pinElement(ev){
   dot.className = 'pin' + (ev.sponsored ? ' sponsored' : '');
   dot.style.background = color;
   return dot;
+}
+
+// Apple devices open Apple Maps; everything else gets the Google Maps link,
+// which opens the Google Maps app on Android when it is installed.
+const IS_APPLE_MOBILE = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function mapAppUrl(ev){
+  if (!IS_APPLE_MOBILE) return directionsUrl(ev);
+  const q = ev.address ? encodeURIComponent(ev.address + ', ' + ev.location + ', New York, NY') : encodeURIComponent(ev.brand || '');
+  return `https://maps.apple.com/?q=${q}&ll=${ev.lat},${ev.lng}`;
+}
+function zoomToPlace(ev){
+  selectCard(ev.id, false);
+  map.flyTo({center:[ev.lng, ev.lat], zoom:16.5, duration:700});
+  if (!activePopup){
+    activePopup = new maplibregl.Popup({offset:22, closeOnClick:false}).setLngLat([ev.lng, ev.lat]).setHTML(buildPopup(ev, ev.stops.length > 1 ? ev.stops[0] : undefined)).addTo(map);
+  }
 }
 
 function directionsUrl(ev){
@@ -2076,7 +2094,9 @@ function renderList(){
       </div>
       <div class="ticket-stub">
         <div class="when">${dateSummary(ev)}</div>
-        <div class="where">${escHtml(ev.locations.length > 1 ? ev.locations.join(', ') : placeLabel(ev.address, ev.location))}</div>
+        ${ev.locations.length > 1
+          ? `<div class="where">${escHtml(ev.locations.join(', '))}</div>`
+          : `<a class="where where-link" href="${escHtml(mapAppUrl(ev))}" target="_blank" rel="noopener">${escHtml(placeLabel(ev.address, ev.location))}</a>`}
         ${a ? `<span class="avail ${a.cls}">${a.text}</span>` : ''}
         <div class="stub-actions">
           <button type="button" class="details-btn" aria-expanded="${isOpen}">${isOpen ? 'Hide details' : 'Details'}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -2093,6 +2113,16 @@ function renderList(){
     `;
     card.onclick = ()=>{ openCards.add(ev.id); selectCard(ev.id, true); };
     card.querySelector('.card-details').onclick = (e) => e.stopPropagation();
+    // The address: with the page map showing (wider screens) it zooms the map
+    // to the place; otherwise the link opens the phone's map app.
+    const whereLink = card.querySelector('.where-link');
+    if (whereLink) whereLink.onclick = (e) => {
+      e.stopPropagation();
+      const wrap = document.querySelector('.map-wrap');
+      if (!wrap || getComputedStyle(wrap).display === 'none' || typeof map === 'undefined') return;
+      e.preventDefault();
+      zoomToPlace(ev);
+    };
     const descMore = card.querySelector('.desc-more');
     if (descMore) descMore.onclick = (e) => e.stopPropagation();
     card.querySelector('.details-btn').onclick = (e) => {

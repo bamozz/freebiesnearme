@@ -141,7 +141,14 @@ export default function ListingCard({
       <div className="card-meta">
         {listing.stops.length <= 1 && (
           <>
-            <span>{placeLabel(listing.address, listing.neighbourhood, cityConfig.name)}</span>
+            <a
+              className="where-link"
+              href={directionsUrlForStop(listing.stops[0], cityConfig)}
+              target="_blank"
+              rel="noopener"
+            >
+              {placeLabel(listing.address, listing.neighbourhood, cityConfig.name)}
+            </a>
             {windows.slice(0, DATES_SHOWN).map((w, i) => (
               <span key={i}>{formatTimeRange(w.start_time, w.end_time)}</span>
             ))}
