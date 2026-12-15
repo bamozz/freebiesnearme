@@ -5,6 +5,7 @@ import type { GroupedListing } from '@/lib/group-listings';
 import type { StockFields } from '@/lib/stock-photos';
 import {
   stripFreeWord,
+  conditionText,
   buildImageAlt,
   directionsUrlForStop,
   availInfo,
@@ -102,6 +103,15 @@ export default function ListingCard({
         <PhotoCredit listing={listing} />
       )}
       {listing.description && <div className="card-description">{listing.description}</div>}
+      {listing.description && (
+        <div className="card-desc-phone">
+          {conditionText(listing.description) && <div className="card-cond">{conditionText(listing.description)}</div>}
+          <details className="desc-more">
+            <summary>More</summary>
+            <div className="card-description">{listing.description}</div>
+          </details>
+        </div>
+      )}
       {listing.stops.length > 1 && (
         <details className="card-more">
           <summary>All {listing.stops.length} places and times</summary>

@@ -793,6 +793,18 @@
   .list-scroll .card:not(.ad-card) > *{flex:0 0 auto;}
   .list-scroll .card:not(.ad-card) > .ticket-stub{margin-top:auto;}
   /* One column on phones: each card is only as tall as its own content. */
+  /* Phones: the description folds under "More"; its limits (first 100, register, while supplies last) stay on the card (Sharon, Legal's fallback). */
+  .card-desc-phone{display:none;}
+  @media (max-width:620px){
+    .list-scroll .card-body > .card-description{display:none;}
+    .list-scroll .card-desc-phone{display:block;margin-top:6px;}
+    .card-cond{font-size:12.5px;line-height:1.42;color:#3F4A5C;font-weight:600;}
+    .desc-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--city-primary-text);padding:6px 0 2px;list-style:none;}
+    .desc-more summary::-webkit-details-marker{display:none;}
+    .desc-more[open] summary{display:none;}
+    .desc-more .card-description{margin-top:4px;}
+    .card-cond + .desc-more .card-description{margin-top:6px;}
+  }
   /* Phones: two compact columns; the two cards in a row share a height (Sharon). */
   @media (max-width:620px){
     .list-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:stretch;}
@@ -809,8 +821,9 @@
     .list-scroll .ticket-stub::before{left:-7px;}
     .list-scroll .ticket-stub::after{right:-7px;}
     .list-scroll .ticket-stub *{font-size:12.5px;}
-    .list-scroll .stub-actions{flex-wrap:wrap;gap:6px;}
-    .list-scroll .stub-actions .signup-link,.list-scroll .details-btn{min-height:40px;padding:6px 10px;}
+    .list-scroll .stub-actions{flex-wrap:nowrap;gap:6px;margin-top:4px;}
+    .list-scroll .details-btn{min-height:40px;padding:6px 0;gap:4px;}
+    .list-scroll .stub-actions .signup-link{min-height:40px;padding:6px 9px;}
     .list-scroll .card-details{padding:10px;}
     .list-scroll .card-actions{flex-wrap:wrap;gap:0 12px;}
     .list-scroll .card-actions a{font-size:12.5px;}
@@ -1964,6 +1977,16 @@ function matchesSearch(ev, landmark){
   return searchQuery.split(/[^\p{L}\p{N}]+/u).filter(Boolean).every(q => words.some(w => w.startsWith(q)));
 }
 
+// Phones: the limits in a description (first 100, register, while supplies last)
+// stay on the card; the full text opens under "More".
+function conditionText(text){
+  return String(text || '').split(/(?<=[.!?])\s+/).filter(x => /first \d+|while (supplies|quantities) last|limited|some guests|regist|rsvp|purchase|members|students|ages? \d|\b(19|21)\+/i.test(x)).join(' ');
+}
+function descPhone(text){
+  const cond = conditionText(text);
+  return `<div class="card-desc-phone">${cond ? `<div class="card-cond">${escHtml(cond)}</div>` : ''}<details class="desc-more"><summary>More</summary><div class="card-description">${escHtml(text)}</div></details></div>`;
+}
+
 // Every event card is as tall as the tallest closed one. An open card grows on its own.
 function equalizeCards(){
   const wrap = document.getElementById('list');
@@ -2032,7 +2055,7 @@ function renderList(){
         </div>
         <div class="card-what">${escHtml(stripFreeWord(ev.what))}</div>
         <div class="card-brand">${escHtml(ev.brand)}</div>
-        ${ev.description ? `<div class="card-description">${escHtml(ev.description)}</div>` : ''}
+        ${ev.description ? `<div class="card-description">${escHtml(ev.description)}</div>${descPhone(ev.description)}` : ''}
         ${renderUpdateLine(ev)}
       </div>
       <div class="ticket-stub">
@@ -2054,6 +2077,8 @@ function renderList(){
     `;
     card.onclick = ()=>{ openCards.add(ev.id); selectCard(ev.id, true); };
     card.querySelector('.card-details').onclick = (e) => e.stopPropagation();
+    const descMore = card.querySelector('.desc-more');
+    if (descMore) descMore.onclick = (e) => e.stopPropagation();
     card.querySelector('.details-btn').onclick = (e) => {
       e.stopPropagation();
       const open = !openCards.has(ev.id);

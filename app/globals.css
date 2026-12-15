@@ -724,3 +724,15 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .cal-wrap:not(.cal-month-open) .cal-grid-col{display:none;}
   .cal-panel-col{position:static;}
 }
+
+/* ===== Phones: the description folds under "More"; its limits stay on the card (Sharon, Legal's fallback) ===== */
+.card-desc-phone{display:none;}
+@media (max-width:620px){
+  .hub-list > .card > .card-description{display:none;}
+  .hub-list .card-desc-phone{display:block;margin:6px 0 10px;}
+  .card-cond{font-size:12.5px;line-height:1.42;color:#3F4A5C;font-weight:600;}
+  .desc-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--city-primary-text);padding:6px 0 2px;list-style:none;}
+  .desc-more summary::-webkit-details-marker{display:none;}
+  .desc-more[open] summary{display:none;}
+  .desc-more .card-description{margin:4px 0 0;font-size:12.5px;line-height:1.42;}
+}

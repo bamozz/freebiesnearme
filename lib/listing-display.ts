@@ -233,3 +233,13 @@ export function icsFilename(listing: Listing): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '') + '.ics';
 }
+
+// The sentences of a description that carry its limits (first 100, register,
+// while supplies last...). On phones these stay on the card while the full
+// description folds under "More" (Legal's fallback, Dec 14 2026).
+export function conditionText(text: string | null | undefined): string {
+  return String(text ?? '')
+    .split(/(?<=[.!?])\s+/)
+    .filter((x) => /first \d+|while (supplies|quantities) last|limited|some guests|regist|rsvp|purchase|members|students|ages? \d|\b(19|21)\+/i.test(x))
+    .join(' ');
+}
