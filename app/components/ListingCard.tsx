@@ -5,7 +5,6 @@ import type { GroupedListing } from '@/lib/group-listings';
 import type { StockFields } from '@/lib/stock-photos';
 import {
   stripFreeWord,
-  conditionText,
   buildImageAlt,
   directionsUrlForStop,
   availInfo,
@@ -105,9 +104,8 @@ export default function ListingCard({
       {listing.description && <div className="card-description">{listing.description}</div>}
       {listing.description && (
         <div className="card-desc-phone">
-          {conditionText(listing.description) && <div className="card-cond">{conditionText(listing.description)}</div>}
-          <details className="desc-more">
-            <summary><span className="desc-more-open">More</span><span className="desc-more-close">Show less</span></summary>
+          <details className="desc-more" name="card-desc">
+            <summary>About this event<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
             <div className="card-description">{listing.description}</div>
           </details>
         </div>
