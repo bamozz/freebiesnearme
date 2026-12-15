@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { TORONTO_TZ, hasClockTime, torontoDateKey, formatTimeRange } from '@/lib/datetime';
 import { CATEGORY_COLOR, CATEGORY_LABEL } from '@/lib/categories';
 import { stripFreeWord, directionsUrlForStop, buildImageAlt } from '@/lib/listing-display';
@@ -97,6 +97,14 @@ function getMonthWeeks(year: number, month: number): (string | null)[][] {
   return weeks;
 }
 
+// The next 60 days from today, for the pinned date strip on phones.
+function stripKeys(fromKey: string): string[] {
+  const [y, m, d] = fromKey.split('-').map(Number);
+  const keys: string[] = [];
+  for (let i = 0; i < 60; i++) keys.push(new Date(Date.UTC(y, m - 1, d + i)).toISOString().slice(0, 10));
+  return keys;
+}
+
 function todayKey(): string {
   return new Date().toLocaleDateString('en-CA', { timeZone: TORONTO_TZ });
 }
@@ -131,7 +139,10 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
   const [month, setMonth] = useState(Number(nowParts.month) - 1);
   const [selectedKey, setSelectedKey] = useState<string | null>(todayKey());
   const [collapsed, setCollapsed] = useState(false);
+  const [showMonth, setShowMonth] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const listingsByDate = useMemo(() => {
     const map = new Map<string, GroupedListing[]>();
@@ -148,10 +159,46 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
   const weeks = useMemo(() => getMonthWeeks(year, month), [year, month]);
   const today = todayKey();
   const selectedListings = selectedKey ? listingsByDate.get(selectedKey) ?? [] : [];
+  const strip = useMemo(() => stripKeys(today), [today]);
+
+  // Keep the picked day in view inside the date strip.
+  useEffect(() => {
+    const row = stripRef.current;
+    const chip = row?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!row || !chip) return;
+    row.scrollTo({ left: chip.offsetLeft - (row.clientWidth - chip.offsetWidth) / 2, behavior: 'smooth' });
+  }, [selectedKey]);
+
+  // Phones: pick a day from the pinned strip. The list starts right under the strip.
+  function pickFromStrip(key: string) {
+    setSelectedKey(key);
+    setShowMonth(false);
+    setYear(Number(key.slice(0, 4)));
+    setMonth(Number(key.slice(5, 7)) - 1);
+    scrollUnderStrip(panelRef.current);
+  }
+
+  // Phones: put an element just under the pinned header and strip.
+  function scrollUnderStrip(el: HTMLElement | null) {
+    requestAnimationFrame(() => {
+      const bar = stripRef.current?.parentElement;
+      if (!el || !bar || getComputedStyle(bar).display === 'none') return;
+      const pinned = (parseFloat(getComputedStyle(bar).top) || 0) + bar.offsetHeight + 8;
+      const top = el.getBoundingClientRect().top + window.scrollY - pinned;
+      if (Math.abs(top - window.scrollY) > 4) window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    });
+  }
 
   function selectDay(key: string) {
-    setSelectedKey((prev) => (prev === key ? null : key));
     setCollapsed(false);
+    // Phones: a day picked in the opened month closes it and shows the list under the strip.
+    if (showMonth) {
+      setSelectedKey(key);
+      setShowMonth(false);
+      scrollUnderStrip(panelRef.current);
+      return;
+    }
+    setSelectedKey((prev) => (prev === key ? null : key));
     // On the mobile stacked layout the panel sits below the whole grid, so
     // bring it into view instead of leaving the user to scroll down past
     // every week row to see what they just picked.
@@ -171,7 +218,41 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
   }
 
   return (
-    <div className="cal-wrap">
+    <div className={`cal-wrap${showMonth ? ' cal-month-open' : ''}`}>
+      <div className="cal-strip-bar">
+        <div className="cal-strip" ref={stripRef} role="group" aria-label="Pick a day">
+          {strip.map((key) => {
+            const n = (listingsByDate.get(key) ?? []).length;
+            const d = new Date(`${key}T00:00:00Z`);
+            return (
+              <button
+                type="button"
+                key={key}
+                className={`cal-chip${key === today ? ' cal-chip-today' : ''}`}
+                aria-pressed={key === selectedKey}
+                aria-label={`${d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: 'UTC' })}, ${n} ${n === 1 ? 'event' : 'events'}`}
+                onClick={() => pickFromStrip(key)}
+              >
+                <span className="cal-chip-wd">{key === today ? 'Today' : WEEKDAY_LABELS[d.getUTCDay()]}</span>
+                <span className="cal-chip-num">{d.getUTCDate()}</span>
+                <span className="cal-chip-count">{n ? n : ''}</span>
+              </button>
+            );
+          })}
+        </div>
+        <button
+          type="button"
+          className="cal-month-toggle"
+          aria-expanded={showMonth}
+          onClick={() => {
+            const open = !showMonth;
+            setShowMonth(open);
+            scrollUnderStrip(open ? gridRef.current : panelRef.current);
+          }}
+        >
+          {showMonth ? 'Hide month' : 'Month'}
+        </button>
+      </div>
       <div className="cal-layout">
         <div className={`cal-panel-col${collapsed ? ' cal-panel-collapsed' : ''}`}>
           <div className="cal-day-panel" ref={panelRef}>
@@ -294,7 +375,7 @@ export default function CalendarGrid({ listings }: { listings: GroupedListing[] 
           </div>
         </div>
 
-        <div className="cal-grid-col">
+        <div className="cal-grid-col" ref={gridRef}>
           <div className="cal-nav">
             <button type="button" className="cal-nav-btn" onClick={() => goToMonth(-1)} aria-label="Previous month">
               &#8592;

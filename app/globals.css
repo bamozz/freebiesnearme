@@ -691,3 +691,22 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 
 /* One column on phones: each card is only as tall as its own content. */
 @media (max-width:620px){.hub-list > .card{min-height:0;}}
+
+/* ===== Phones: a pinned strip of days, today picked first; the month grid opens on request ===== */
+.cal-strip-bar{display:none;}
+@media (max-width:900px){
+  .cal-strip-bar{display:flex;align-items:center;gap:8px;position:sticky;top:var(--cal-pin,58px);z-index:20;
+    margin:0 -18px;padding:10px 18px;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);box-shadow:0 6px 14px -10px rgba(20,30,50,.25);}
+  .cal-strip{flex:1 1 auto;min-width:0;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;}
+  .cal-strip::-webkit-scrollbar{display:none;}
+  .cal-chip{flex:0 0 52px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;border:0;border-radius:12px;background:var(--card-fill);color:var(--ink);font:inherit;cursor:pointer;}
+  .cal-chip-wd{font-size:11.5px;font-weight:600;color:var(--muted);}
+  .cal-chip-num{font-family:'Space Grotesk',sans-serif;font-size:18px;font-weight:700;line-height:1.15;}
+  .cal-chip-count{font-size:11px;font-weight:700;min-height:14px;color:var(--city-primary-text);}
+  .cal-chip-today .cal-chip-wd{color:var(--city-primary-text);}
+  .cal-chip[aria-pressed="true"]{background:var(--city-primary);color:#fff;}
+  .cal-chip[aria-pressed="true"] .cal-chip-wd,.cal-chip[aria-pressed="true"] .cal-chip-count{color:#fff;}
+  .cal-month-toggle{flex:0 0 auto;border:0;border-radius:12px;padding:10px 12px;background:var(--city-soft);color:var(--city-primary-text);font:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+  .cal-wrap:not(.cal-month-open) .cal-grid-col{display:none;}
+  .cal-panel-col{position:static;}
+}
