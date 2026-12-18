@@ -12,7 +12,6 @@ export const NEEDS_TEXT = new Set([
   'new-york/fort-greene',
   'new-york/crotona-park',
   'new-york/midtown',
-  'new-york/food-drink',
   'new-york/marine-park',
   'new-york/prospect-park',
   'new-york/inwood',
@@ -32,6 +31,11 @@ export const NEEDS_TEXT = new Set([
   'toronto/west-queen-west',
 ]);
 
+// Kept in search while its written section waits for approval, because it already
+// shows up in Google (SEO correction to P9.1, Dec 18 2026). Delete the line once
+// its text is in lib/hub-copy.ts.
+const TEXT_COMING = new Set(['new-york/food-drink']);
+
 // "May search engines index this area, venue or category page", used by the
 // page's robots tag and by the sitemap. A page needs its own written section of
 // about 60 words or more: an entry in lib/hub-copy.ts or a venue section
@@ -42,7 +46,7 @@ export function hubIndexable(city: string, hub: string, allRows: Listing[]): boo
   const path = `${city}/${hub}`;
   if (NEEDS_TEXT.has(path)) return false;
   const hasCopy = hubCopy(city, hub) !== null;
-  if (!hasCopy && !hasVenueRecord(city, hub)) return false;
+  if (!hasCopy && !hasVenueRecord(city, hub) && !TEXT_COMING.has(path)) return false;
   return hubActive(
     allRows.filter((row) => row.is_active),
     hub,
