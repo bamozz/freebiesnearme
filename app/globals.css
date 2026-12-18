@@ -817,3 +817,15 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .samples-stub::after{top:-11px;bottom:auto;left:auto;right:-11px;}
   .samples-row{grid-template-columns:minmax(0,1fr);}
 }
+
+/* ===== /new-york/pop-ups: the samples guide design in New York's colours ===== */
+.guide-facts.popups-short{background:var(--city-primary-text);}
+.popups-short strong{color:#fff;}
+.guide-facts.popups-short > ul{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);}
+.popups-live{margin-bottom:88px;}
+.popups-live .guide-heading{font-size:28px;}
+.popups-live > p{margin:0 0 24px;max-width:720px;font-size:15px;line-height:1.6;}
+.hub-wrap .guide-links.popups-more{margin:24px 0 0;}
+.samples-about p:last-child{margin-bottom:0;}
+@media (max-width:1180px){.guide-facts.popups-short > ul{grid-template-columns:repeat(2,minmax(0,1fr));}.popups-short li:last-child{grid-column:auto;}}
+@media (max-width:760px){.popups-live{margin-bottom:60px;}.popups-live .guide-heading{font-size:24px;}.hub-wrap .guide-links.popups-more{margin:18px -18px 0;}.popups-short li:last-child{grid-column:1 / -1;}}

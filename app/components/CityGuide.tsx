@@ -39,6 +39,7 @@ const CRUMB_NAMES: Record<string, string> = {
   'free-museums': 'Free museums',
   'birthday-freebies': 'Birthday freebies',
   'free-samples': 'Free samples',
+  'pop-ups': 'Pop ups',
 };
 
 // Layout shared by the city guide pages: H1, intro, listings in the raw HTML,
@@ -57,6 +58,7 @@ export default async function CityGuide({
   areaGroups,
   browseHeading,
   extraGuides = [],
+  childListings,
   children,
 }: {
   city: string;
@@ -73,6 +75,8 @@ export default async function CityGuide({
   browseHeading?: string;
   // Extra links in the guide pill row, e.g. a seasonal page (P4.2).
   extraGuides?: { href: string; label: string; key: string }[];
+  // Listings the page shows inside its own content, for the Event data (P11).
+  childListings?: GroupedListing[];
   // The page's own content, shown above the listings. With it, a page with no
   // listings shows no empty state and no Event data (P6).
   children?: React.ReactNode;
@@ -80,7 +84,7 @@ export default async function CityGuide({
   const cityConfig = getCity(city) as CityConfig;
   const isAndroid = /android/i.test((await headers()).get('user-agent') || '');
   const shown = sections.flatMap((s) => s.items);
-  const listed = shown.length ? shown : fallback ?? [];
+  const listed = shown.length ? shown : fallback ?? childListings ?? [];
   const url = `https://www.freebiesnearme.app/${city}/${path}`;
   const jsonLd = buildHubItemList(listed, h1, url);
   const base = `/${city}`;

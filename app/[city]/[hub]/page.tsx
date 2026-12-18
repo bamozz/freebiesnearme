@@ -459,7 +459,14 @@ export default async function HubPage({ params }: Props) {
             <a href={`/${city}/today`}>Today</a>
             <a href={`/${city}/this-weekend`}>This weekend</a>
             {city === 'toronto' && hub === 'union-station' && <a href="/toronto/free-samples">Free samples in Toronto</a>}
+            {city === 'new-york' && hub === 'soho' && <a href="/new-york/pop-ups">Free pop ups in NYC</a>}
             {city === 'toronto' && hub === 'fort-york' && <a href="/toronto/free-museums">Free museums in Toronto</a>}
+          </div>
+        )}
+
+        {city === 'new-york' && hub === 'food-drink' && (
+          <div className="guide-links hub-backlinks" role="navigation" aria-label="More free things to do">
+            <a href="/new-york/pop-ups">Free pop ups in NYC</a>
           </div>
         )}
 
