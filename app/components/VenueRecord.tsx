@@ -23,7 +23,7 @@ const VENUES: Record<string, Venue> = {
     heading: 'Free samples at Union Station: what to expect',
     missed: 'a sampling table',
     intro:
-      'Union Station is where Toronto commuters run into brand sampling most often in our listings. Brands set up in the station’s concourses and hand out drinks, snacks, skincare and other small samples to people passing through. Every giveaway we list here is free, with nothing to buy and no ticket needed. Many end when the samples run out, so it pays to check on the day and go early.',
+      'Union Station is where Toronto commuters run into brand sampling most often in our listings. Brands set up in the station’s concourses and hand out drinks, snacks, skincare and other small samples to people passing through. Nothing listed here requires a purchase unless the listing says so. Many end when the samples run out, so it pays to check on the day and go early.',
   },
   // 28 Bathurst St: 30 events; Clubhouse: 8; West Commons: 2; West Lawn: 2.
   'toronto/stackt-market': {
@@ -168,6 +168,7 @@ export type VenueRecordData = {
   citySlug: string;
   total: number;
   recent: number;
+  knownEnd: number;
   singleDay: number;
   weekday: number;
   firstMonth: string;
@@ -201,6 +202,7 @@ export function venueRecordFor(city: string, hub: string, rows: Listing[]): Venu
   for (const row of firsts) if (row.category !== 'misc') byCategory.set(row.category, (byCategory.get(row.category) ?? 0) + 1);
   const past = firsts.filter((row) => new Date(row.start_time).getTime() <= now);
   const latestRow = past.reduce<Listing | null>((a, b) => (!a || b.start_time > a.start_time ? b : a), null);
+  const ended = [...events.values()].filter((list) => list.every((row) => row.end_time));
   const earliest = firsts.reduce((a, b) => (a.start_time < b.start_time ? a : b));
   return {
     venue,
@@ -208,8 +210,9 @@ export function venueRecordFor(city: string, hub: string, rows: Listing[]): Venu
     total: firsts.length,
     recent: firsts.filter((row) => new Date(row.start_time).getTime() >= since).length,
     // First and last dates are the same day in the city's time zone (both cities
-    // are Eastern), so one record that runs for a week does not count (SEO brief P10).
-    singleDay: [...events.values()].filter(
+    // are Eastern), among listings with a known end date (SEO brief P10).
+    knownEnd: ended.length,
+    singleDay: ended.filter(
       (list) => new Set(list.flatMap((row) => [torontoDateKey(new Date(row.start_time)), rowEndKey(row)])).size === 1,
     ).length,
     weekday: firsts.filter((row) => {
@@ -247,7 +250,13 @@ export default function VenueRecord({ record }: { record: VenueRecordData }) {
         Since {record.firstMonth} we have listed {record.total} free {record.total === 1 ? 'event' : 'events'} {venue.prep} {venue.name},{' '}
         {record.recent} of them in the last {RECURRING_WINDOW_DAYS} days.
         {record.topCategories.length > 0 && <> The most common were {listCategories(record.topCategories)}.</>}{' '}
-        {record.weekday} of them started on a weekday rather than a weekend, and {record.singleDay} ran on a single day only{record.singleDay * 2 > record.total ? ', so most are a one day stop rather than a long run.' : '.'}
+        {record.weekday} of them started on a weekday rather than a weekend.
+        {record.singleDay > 0 && record.knownEnd >= 3 && (
+          <>
+            {' '}Of the {record.knownEnd} with a known end date, {record.singleDay} ran on a single day
+            {record.singleDay * 2 > record.knownEnd ? ', so most are a one day stop rather than a long run.' : '.'}
+          </>
+        )}
         {record.latest && <> The most recent was {record.latest.brand}, on {record.latest.date}.</>}
       </p>
       <p>
