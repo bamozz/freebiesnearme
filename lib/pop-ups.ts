@@ -5,8 +5,8 @@ import { assignStockPhotos } from '@/lib/stock-photos';
 import { loadAllCityRows } from '@/lib/areas';
 import type { Listing, ListingCategory } from '@/types/pseo_types';
 
-// /new-york/pop-ups (SEO brief P11, Dec 18 2026). Set this to the day the guide
-// goes live, then change it only when the guide's text changes: the page shows
+// /new-york/pop-ups (SEO brief P11, Dec 18 2026). The day the guide
+// went live; change it only when the guide's text changes: the page shows
 // it as "Last updated" and the sitemap uses it.
 export const POP_UPS_TEXT_UPDATED = '2026-12-18';
 
