@@ -81,7 +81,7 @@ export default async function FreeSamplesPage({ params }: Props) {
           <h3>The Well</h3>
           <p>486 Front Street West. Pop ups here tend to stay longer.{well && <> Only {well.oneDay} of the {well.total} we listed ran for a single day, so you often have more than one chance to go.</>}</p>
           <h3>Sankofa Square</h3>
-          <p>1 Dundas Street East, formerly Yonge-Dundas Square. Giveaways often come with a festival or a brand event. Most of them are one day only.</p>
+          <p>1 Dundas Street East, formerly Yonge-Dundas Square. Giveaways often come with a festival or a brand event.</p>
           <h3>STACKT Market</h3>
           <p>28 Bathurst Street. It has the most free listings of the five, though many are music, screenings and festivals. It is closed on Mondays.</p>
         </div>
