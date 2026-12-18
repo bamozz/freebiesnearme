@@ -391,7 +391,7 @@ export default async function HubPage({ params }: Props) {
         )}
         {items.length > 0 && (
           <p className="hub-sub">
-            {items.length} free listings happening now or coming up in {hubLabel}, {cityLabel}.
+            {items.length} free {items.length === 1 ? 'listing' : 'listings'} happening now or coming up in {hubLabel}, {cityLabel}.
           </p>
         )}
 
