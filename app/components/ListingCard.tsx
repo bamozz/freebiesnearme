@@ -36,10 +36,13 @@ export default function ListingCard({
   listing,
   cityConfig,
   isAndroid,
+  area,
 }: {
   listing: GroupedListing;
   cityConfig: CityConfig;
   isAndroid: boolean;
+  // Set when the card is shown on another place's page: links to its own page.
+  area?: { slug: string; label: string };
 }) {
   const status = listing.groupStatus;
   const stock = (listing as GroupedListing & StockFields).image_stock
@@ -163,6 +166,7 @@ export default function ListingCard({
           </>
         )}
         {avail && <span className={`avail ${avail.cls}`}>{avail.text}</span>}
+        {area && <a className="card-area" href={`/${cityConfig.slug}/${area.slug}`}>See {area.label}</a>}
       </div>
       <div className="card-actions">
         {listing.signup_url && (

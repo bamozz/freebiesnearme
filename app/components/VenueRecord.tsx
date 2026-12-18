@@ -154,6 +154,14 @@ const VENUES: Record<string, Venue> = {
   },
 };
 
+export function hasVenueRecord(city: string, hub: string): boolean {
+  return `${city}/${hub}` in VENUES;
+}
+
+export function venuePrep(city: string, hub: string): 'at' | 'in' | null {
+  return VENUES[`${city}/${hub}`]?.prep ?? null;
+}
+
 export type VenueRecordData = {
   venue: Venue;
   citySlug: string;

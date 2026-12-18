@@ -43,15 +43,16 @@ export function recentEventCount(rows: Pick<Listing, 'start_time' | 'group_id' |
   return events.size;
 }
 
-// The one rule for "may search engines index this hub", used by the hub page's
-// robots tag and by the sitemap:
+// Is this hub active enough to point people and search engines to? It picks the
+// area links on the free things to do page and is half of the indexing rule:
+// hubIndexable() in lib/hub-index.ts also asks for a written section.
 // 1. misc hubs: never.
 // 2. ALWAYS_INDEXED hubs: always.
 // 3. A hub with its own original text (lib/hub-copy.ts): always, since the page
 //    has real content of its own even with no listings.
 // 4. A recurring place (recentEvents >= RECURRING_MIN_EVENTS): always.
 // 5. Anything else: only with at least MIN_INDEXABLE_LISTINGS live listings.
-export function hubIndexable(
+export function hubActive(
   rows: Listing[],
   hub: string,
   opts: { city?: string; hasCopy?: boolean; recentEvents?: number } = {},

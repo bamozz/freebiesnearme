@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next';
 import { createServerClient, LISTING_PUBLIC_COLUMNS } from '@/lib/supabase';
 import { CATEGORIES } from '@/lib/categories';
 import { CITIES } from '@/lib/cities';
-import { ALWAYS_INDEXED, hubIndexable, recentEventCount } from '@/lib/hub-live';
+import { ALWAYS_INDEXED } from '@/lib/hub-live';
+import { hubIndexable } from '@/lib/hub-index';
 import { HUB_COPY } from '@/lib/hub-copy';
 import { BOROUGHS } from '@/lib/areas';
 import { SKATING_RE, skatingRowsIndexable } from '@/lib/skating';
@@ -97,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     // A hub (category, neighbourhood or venue) goes in only when its page is
     // indexable, by the same rule the page uses for its robots tag
-    // (hubIndexable in lib/hub-live.ts).
+    // (hubIndexable in lib/hub-index.ts).
     // The map and changelog pages are noindex and stay out too.
     // lastModified is the time the newest listing was added to that hub
     // (listings.created_at), a real timestamp.
@@ -109,10 +110,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const paths = new Set([...hubs.keys(), ...Object.keys(HUB_COPY), ...ALWAYS_INDEXED]);
     for (const path of paths) {
       const allRows = hubs.get(path) ?? [];
-      const rows = allRows.filter((row) => row.is_active);
       const [city, hub] = path.split('/');
       if (!CITIES[city]) continue;
-      if (!hubIndexable(rows, hub, { city, hasCopy: path in HUB_COPY, recentEvents: recentEventCount(allRows) })) continue;
+      if (!hubIndexable(city, hub, allRows)) continue;
       hubRoutes.push({
         url: `${BASE_URL}/${path}`,
         lastModified: allRows.length ? new Date(newestCreated(allRows)) : undefined,

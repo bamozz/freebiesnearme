@@ -9,10 +9,12 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import { getCity, neighbourhoodLabels, popularNeighbourhoods, type CityConfig } from '@/lib/cities';
 import SiteFooter from '@/app/components/SiteFooter';
 import { stripFreeWord } from '@/lib/listing-display';
-import { hubIndexable, liveHubListings, recentEventCount } from '@/lib/hub-live';
+import { liveHubListings } from '@/lib/hub-live';
+import { hubIndexable } from '@/lib/hub-index';
+import { nearbyListings } from '@/lib/nearby';
 import { hubDescription, hubHeading } from '@/lib/hub-titles';
 import { groupListings } from '@/lib/group-listings';
-import VenueRecord, { venueRecordFor } from '@/app/components/VenueRecord';
+import VenueRecord, { venuePrep, venueRecordFor } from '@/app/components/VenueRecord';
 import { BOROUGHS, boroughsByArea } from '@/lib/areas';
 import Breadcrumbs, { cityCrumbs } from '@/app/components/Breadcrumbs';
 import { hubCopy } from '@/lib/hub-copy';
@@ -78,6 +80,18 @@ function buildMapUrl(city: string, hub: string, type: 'category' | 'neighbourhoo
     return category ? `/${city}/map?cat=${encodeURIComponent(category.id)}` : `/${city}/map`;
   }
   return `/${city}/map?location=${encodeURIComponent(hubLabel)}`;
+}
+
+// "in" or "at" for a place, the way its page already words it: the venue
+// section, then the H1, then the written section, else "in".
+function placePrep(city: string, hub: string, label: string, texts: (string | undefined)[]): string {
+  const own = venuePrep(city, hub);
+  if (own) return own;
+  for (const text of texts) {
+    const found = ['in', 'at'].find((p) => text?.toLowerCase().includes(` ${p} ${label.toLowerCase()}`));
+    if (found) return found;
+  }
+  return 'in';
 }
 
 type Props = { params: Promise<{ city: string; hub: string }> };
@@ -223,11 +237,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const allRows = await loadHubRows(supabase, city, filterColumn, hub);
   const listings = allRows.filter((row) => row.is_active);
   const activeCount = liveHubListings(listings).length;
-  const indexable = hubIndexable(listings, hub, {
-    city,
-    hasCopy: hubCopy(city, hub) !== null,
-    recentEvents: recentEventCount(allRows),
-  });
+  const indexable = hubIndexable(city, hub, allRows);
 
   const where = resolved.type === 'category' ? `${label.toLowerCase()} in ${cityLabel}` : `${label}, ${cityLabel}`;
   const description =
@@ -250,7 +260,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title,
     description,
     alternates: { canonical: url },
-    // A hub that fails hubIndexable (lib/hub-live.ts) keeps its status code and
+    // A hub that fails hubIndexable (lib/hub-index.ts) keeps its status code and
     // text but asks search engines not to index it; the links on it can still be
     // followed. The sitemap leaves out the same hubs. Indexable hubs say so.
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
@@ -297,6 +307,11 @@ export default async function HubPage({ params }: Props) {
         .filter((listing) => listing.groupStatus === 'ended')
         .sort((a, b) => new Date(b.start_time).getTime() - new Date(a.start_time).getTime())
         .slice(0, 3);
+  // An empty page borrows the city's listings: the closest ones for a place, the
+  // soonest ones for a category (SEO brief P9.2).
+  // "Citywide" is not a place to be near to, so it reads like a category.
+  const isPlace = resolved.type === 'neighbourhood' && hub !== 'citywide';
+  const nearby = items.length ? [] : await nearbyListings(city, isPlace ? { hub, hubRows: allRows } : undefined);
   // map.html's pins only ever show currently-live events, by design (it
   // answers "what can I go to right now," not "what's coming up"). A hub
   // with only upcoming ("soon") listings would send the map CTA into a
@@ -324,12 +339,29 @@ export default async function HubPage({ params }: Props) {
     { name: hubLabel, path: `/${city}/${hub}` },
   ];
 
+  const writtenSection = (
+    <>
+      {record && <VenueRecord record={record} />}
+
+      {about && (
+        <section className="hub-about">
+          <h2>{about.heading}</h2>
+          {about.paragraphs.map((text, i) => (
+            <p key={i}>{text}</p>
+          ))}
+        </section>
+      )}
+    </>
+  );
+
   return (
     <>
       {/* eslint-disable-next-line react/no-danger */}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <div className="hub-wrap">
-        <EqualCards />
+        {/* Not on an empty page: it sets card heights after load, which would
+            move the text below. Cards in a row still match through CSS. */}
+        {items.length > 0 && <EqualCards />}
         <Breadcrumbs items={crumbs} />
         <h1 className="hub-title display">
           {heading ? (
@@ -351,13 +383,34 @@ export default async function HubPage({ params }: Props) {
             </a>
           )}
         </div>
-        <p className="hub-sub">
-          {items.length} free listings happening now or coming up in {hubLabel}, {cityLabel}. Updated {currentMonthYear()}.
-        </p>
+        {items.length > 0 && (
+          <p className="hub-sub">
+            {items.length} free listings happening now or coming up in {hubLabel}, {cityLabel}. Updated {currentMonthYear()}.
+          </p>
+        )}
 
         {items.length === 0 ? (
           <>
-            <div className="hub-empty">Nothing live right now. Check back soon, or explore the full map.</div>
+            {nearby.length > 0 ? (
+              <section className="hub-nearby">
+                <h2>{isPlace ? `Free Things Near ${hubLabel}` : `More Free Things in ${cityLabel}`}</h2>
+                <p className="hub-sub">
+                  {isPlace
+                    ? `Nothing is on ${placePrep(city, hub, hubLabel, [heading?.h1, hubCopy(city, hub)?.heading])} ${hubLabel} right now. These are the closest free things on now or coming up.`
+                    : `No ${hubLabel.toLowerCase()} listings right now. Here is what else is on.`}
+                </p>
+                <ul className="hub-list">
+                  {nearby.map(({ listing, area }) => (
+                    <ListingCard key={listing.id} listing={listing} cityConfig={cityConfig} isAndroid={isAndroid} area={area} />
+                  ))}
+                </ul>
+              </section>
+            ) : (
+              <div className="hub-empty"><a href={`/${city}/map`}>Explore the full map</a></div>
+            )}
+
+            {writtenSection}
+
             {pastItems.length > 0 && (
               <section className="hub-past">
                 <h2>Recently listed here</h2>
@@ -393,16 +446,7 @@ export default async function HubPage({ params }: Props) {
           </div>
         )}
 
-        {record && <VenueRecord record={record} />}
-
-        {about && (
-          <section className="hub-about">
-            <h2>{about.heading}</h2>
-            {about.paragraphs.map((text, i) => (
-              <p key={i}>{text}</p>
-            ))}
-          </section>
-        )}
+        {items.length > 0 && writtenSection}
       </div>
 
       {/* Internal linking mesh: every hub page cross-links to the other

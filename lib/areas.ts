@@ -2,7 +2,7 @@ import { createServerClient, LISTING_PUBLIC_COLUMNS } from '@/lib/supabase';
 import { CATEGORIES } from '@/lib/categories';
 import { getCity } from '@/lib/cities';
 import { hubCopy } from '@/lib/hub-copy';
-import { hubIndexable, recentEventCount } from '@/lib/hub-live';
+import { hubActive, recentEventCount } from '@/lib/hub-live';
 import type { Listing } from '@/types/pseo_types';
 
 // Area and venue pages of a city, and New York's boroughs (SEO brief P2.2 and
@@ -69,9 +69,10 @@ export async function loadAllCityRows(city: string): Promise<Listing[]> {
   return data ?? [];
 }
 
-// The city's indexable area and venue pages, by the same rule as their robots
-// tag and the sitemap (hubIndexable), sorted by name.
-export function indexableAreas(city: string, rows: Listing[]): Area[] {
+// The city's area and venue pages worth linking to (hubActive), sorted by name.
+// Some are noindex until they have a written section (lib/hub-index.ts); they
+// stay open to visitors, so they stay linked.
+export function activeAreas(city: string, rows: Listing[]): Area[] {
   const cityConfig = getCity(city);
   const categorySlugs = new Set(CATEGORIES.map((c) => c.slug));
   const byArea = boroughsByArea(rows);
@@ -83,12 +84,12 @@ export function indexableAreas(city: string, rows: Listing[]): Area[] {
     else groups.set(row.neighbourhood_slug, [row]);
   }
   const labels = new Map((cityConfig?.neighbourhoods ?? []).map((n) => [n.slug, n.label]));
-  // Areas with their own text are indexable even with no listings yet.
+  // Areas with their own text are listed even with no listings yet.
   for (const n of cityConfig?.neighbourhoods ?? []) if (hubCopy(city, n.slug) && !groups.has(n.slug)) groups.set(n.slug, []);
   const areas: Area[] = [];
   for (const [slug, all] of groups) {
     const active = all.filter((r) => r.is_active);
-    if (!hubIndexable(active, slug, { city, hasCopy: hubCopy(city, slug) !== null, recentEvents: recentEventCount(all) })) continue;
+    if (!hubActive(active, slug, { city, hasCopy: hubCopy(city, slug) !== null, recentEvents: recentEventCount(all) })) continue;
     areas.push({ slug, label: labels.get(slug) ?? all[0]?.neighbourhood ?? slug, borough: city === 'new-york' ? byArea.get(slug) ?? null : null });
   }
   return areas.sort((a, b) => a.label.localeCompare(b.label));

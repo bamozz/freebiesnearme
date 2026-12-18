@@ -7,7 +7,7 @@ import { loadCityListings } from '@/lib/city-guide';
 import { guideMetadata } from '@/lib/guide-metadata';
 import CityGuide, { type AreaGroup } from '@/app/components/CityGuide';
 import { SKATING_COPY, skatingIndexable } from '@/lib/skating';
-import { BOROUGHS, indexableAreas, loadAllCityRows } from '@/lib/areas';
+import { BOROUGHS, activeAreas, loadAllCityRows } from '@/lib/areas';
 
 // /<city>/free-things-to-do: every live and upcoming listing of the city,
 // grouped by category, in the raw HTML (SEO brief P1.3).
@@ -30,7 +30,7 @@ export default async function FreeThingsToDoPage({ params }: Props) {
   if (!getCity(city) || !copy) notFound();
   const [listings, allRows] = await Promise.all([loadCityListings(city), loadAllCityRows(city)]);
   // Every indexable area and venue page of the city (P2.3), by borough in New York.
-  const areas = indexableAreas(city, allRows);
+  const areas = activeAreas(city, allRows);
   const areaGroups: AreaGroup[] =
     city === 'new-york'
       ? [
