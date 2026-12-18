@@ -54,21 +54,13 @@ function hubDisplayLabel(hub: string, type: 'category' | 'neighbourhood', city: 
   return neighbourhoodLabels(city)[hub] ?? titleCase(hub);
 }
 
-// "Today" freshness signal for the <title> tag - computed fresh per
-// request (this route is force-dynamic already), not cached. Kept out of
-// the visible H1/subheading on purpose: the page lists upcoming listings
-// too, not just today's, so claiming "Today" in on-page content would
-// reintroduce the exact misleading-copy issue already fixed there.
-function currentMonthYear(): string {
-  return new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: TORONTO_TZ });
-}
-
-// Same freshness signal, full date - for the visible on-page badge rather
-// than the <title> tag. Phrased as the PAGE's own data being current, not
-// as a claim that every listing shown is happening today (the page lists
-// upcoming listings too) - same distinction as currentMonthYear() above.
-function currentFullDate(): string {
-  return new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: TORONTO_TZ });
+// The day the hub's newest approved listing was added to the site, in the city's
+// time: a stored date, current and ended listings alike. Null for a hub that has
+// never had one.
+function newestAdded(rows: Listing[]): string | null {
+  if (!rows.length) return null;
+  const newest = Math.max(...rows.map((row) => new Date(row.created_at).getTime()));
+  return new Date(newest).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: TORONTO_TZ });
 }
 
 // "View on map" jump-link, pre-filtered via map.html's URL param support
@@ -227,9 +219,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const cityConfig = getCity(city) as CityConfig;
   const label = hubDisplayLabel(hub, resolved.type, cityConfig);
   const cityLabel = cityConfig.name;
-  const monthYear = currentMonthYear();
-  // Titles stay under ~60 characters so search results do not cut them off;
-  // the month and year (a freshness signal) live in the description instead.
+  // Titles stay under ~60 characters so search results do not cut them off.
   const heading = hubHeading(cityConfig, hub, resolved.type);
   const title = heading
     ? `${heading.title} | Freebies Near Me`
@@ -254,7 +244,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     fitDescription(
       activeCount > 0
         ? [
-            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, happening now or coming up. Giveaways, samples, classes and pop ups, checked before they go live, updated ${monthYear}.`,
+            `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, happening now or coming up. Giveaways, samples, classes and pop ups, checked before they go live.`,
             `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up. Giveaways, samples, classes and pop ups, checked before they go live.`,
             `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up, checked before they go live.`,
           ]
@@ -337,6 +327,7 @@ export default async function HubPage({ params }: Props) {
   // older hub text carried claims not taken from our data (SEO brief P2 fix).
   const about = venueRecordFor(city, hub, allRows) ? null : hubCopy(city, hub);
   const heading = hubHeading(cityConfig, hub, resolved.type);
+  const added = newestAdded(allRows);
   const record = venueRecordFor(city, hub, allRows);
   // Links back to the city's free things to do hub and, in New York, to the
   // area's borough page (SEO brief P2.3).
@@ -388,20 +379,19 @@ export default async function HubPage({ params }: Props) {
             <>Free Pop-ups, Giveaways &amp; Samples at {hubLabel}, <span className="city-name">{cityLabel}</span></>
           )}
         </h1>
-        <div className="hub-badges">
-          {/* "Verified active" only when something is live; an empty page says when it was checked. */}
-          <span className="hub-freshness-badge">
-            {items.length ? <>&#10003; Verified active today: {currentFullDate()}</> : <>Checked today: {currentFullDate()}</>}
-          </span>
-          {hasLiveListing && (
-            <a href={buildMapUrl(city, hub, resolved.type, hubLabel)} className="hub-map-cta">
-              &#128506; View on map
-            </a>
-          )}
-        </div>
+        {(added || hasLiveListing) && (
+          <div className="hub-badges">
+            {added && <span className="hub-added">Newest listing added: {added}</span>}
+            {hasLiveListing && (
+              <a href={buildMapUrl(city, hub, resolved.type, hubLabel)} className="hub-map-cta">
+                &#128506; View on map
+              </a>
+            )}
+          </div>
+        )}
         {items.length > 0 && (
           <p className="hub-sub">
-            {items.length} free listings happening now or coming up in {hubLabel}, {cityLabel}. Updated {currentMonthYear()}.
+            {items.length} free listings happening now or coming up in {hubLabel}, {cityLabel}.
           </p>
         )}
 

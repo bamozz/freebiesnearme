@@ -115,10 +115,7 @@ footer p{font-size:12px;color:var(--muted);margin:0;}
 .hub-wrap{max-width:1220px;margin:0 auto;padding:32px 28px 60px;}
 .hub-title{font-size:clamp(30px,4.2vw,46px);line-height:1.08;margin:0 0 10px;font-weight:700;max-width:640px;}
 .hub-badges{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 14px;}
-.hub-freshness-badge{
-  display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
-  color:var(--teal);background:var(--teal-dim);padding:5px 11px;border-radius:20px;
-}
+.hub-added{font-size:14px;line-height:1.5;color:#3F4A5C;}
 .hub-map-cta{
   display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;
   color:var(--ink);background:var(--paper-alt);padding:5px 11px;border-radius:20px;
@@ -522,8 +519,7 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 .hero-stat::before{display:none;}
 .hero-stat .num{font-family:inherit;font-size:15px;color:var(--teal-text);}
 .hero-stat .lbl{font-size:15px;color:var(--ink);margin:0;}
-.hub-freshness-badge,.hub-map-cta{font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;}
-.hub-freshness-badge{color:var(--teal-text);}
+.hub-map-cta{font-size:13px;font-weight:600;padding:7px 12px;border-radius:8px;}
 .hub-map-cta{background:var(--city-soft);color:var(--city-primary-text);}
 .hub-map-cta:hover{background:var(--city-soft);text-decoration:underline;}
 .hub-about{border:0;padding-top:0;}
