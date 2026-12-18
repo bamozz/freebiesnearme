@@ -1,5 +1,6 @@
 import { CATEGORY_LABEL } from '@/lib/categories';
-import { TORONTO_TZ } from '@/lib/datetime';
+import { torontoDateKey, TORONTO_TZ } from '@/lib/datetime';
+import { rowEndKey } from '@/lib/group-listings';
 import type { Listing } from '@/types/pseo_types';
 import { RECURRING_WINDOW_DAYS } from '@/lib/hub-live';
 
@@ -206,7 +207,11 @@ export function venueRecordFor(city: string, hub: string, rows: Listing[]): Venu
     citySlug: city,
     total: firsts.length,
     recent: firsts.filter((row) => new Date(row.start_time).getTime() >= since).length,
-    singleDay: [...events.values()].filter((list) => list.length === 1).length,
+    // First and last dates are the same day in the city's time zone (both cities
+    // are Eastern), so one record that runs for a week does not count (SEO brief P10).
+    singleDay: [...events.values()].filter(
+      (list) => new Set(list.flatMap((row) => [torontoDateKey(new Date(row.start_time)), rowEndKey(row)])).size === 1,
+    ).length,
     weekday: firsts.filter((row) => {
       const d = weekdayOf(row.start_time);
       return d >= 1 && d <= 5;
