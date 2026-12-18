@@ -48,7 +48,7 @@ export default function ListingCard({
   const stock = (listing as GroupedListing & StockFields).image_stock
     ? { alt: (listing as GroupedListing & StockFields).image_alt ?? '' }
     : null;
-  const avail = availInfo(listing);
+  const avail = status === 'ended' ? null : availInfo(listing);
   const windows = listing.stops[0]?.windows ?? [{ start_time: listing.start_time, end_time: listing.end_time }];
   return (
     <li
@@ -88,7 +88,7 @@ export default function ListingCard({
             </div>
             <span className={`status-badge ${status}`}>
               {status !== 'ended' && <span className="dot" />}
-              {statusLabel(status, listing.start_time)}
+              {status === 'ended' ? 'Ended' : statusLabel(status, listing.start_time)}
             </span>
           </div>
           <div className="card-text">
@@ -168,7 +168,8 @@ export default function ListingCard({
         {avail && <span className={`avail ${avail.cls}`}>{avail.text}</span>}
         {area && <a className="card-area" href={`/${cityConfig.slug}/${area.slug}`}>See {area.label}</a>}
       </div>
-      <div className="card-actions">
+      {/* Nothing to register for or go to once it has ended. */}
+      {status !== 'ended' && <div className="card-actions">
         {listing.signup_url && (
           <a
             href={listing.signup_url}
@@ -213,7 +214,7 @@ export default function ListingCard({
         {!listing.signup_url && <span className="card-action-ghost" aria-hidden="true">Register</span>}
         {!hasClockTime(new Date(listing.start_time)) && <span className="card-action-ghost" aria-hidden="true">Add to calendar</span>}
         {listing.stops.length > 1 && <span className="card-action-ghost" aria-hidden="true">Get directions</span>}
-      </div>
+      </div>}
     </li>
   );
 }

@@ -1,12 +1,9 @@
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { CATEGORY_COLOR, CATEGORY_LABEL } from '@/lib/categories';
 import { getCity, type CityConfig } from '@/lib/cities';
 import { formatKey } from '@/lib/city-guide';
-import { formatTimeRange } from '@/lib/datetime';
 import { guideMetadata } from '@/lib/guide-metadata';
-import { stripFreeWord } from '@/lib/listing-display';
 import { loadPopUps, POP_UPS_TEXT_UPDATED } from '@/lib/pop-ups';
 import CityGuide from '@/app/components/CityGuide';
 import ListingCard from '@/app/components/ListingCard';
@@ -75,29 +72,12 @@ export default async function PopUpsPage({ params }: Props) {
       <section className="guide-section popups-live">
         <h2 className="guide-heading">Pop Ups On in NYC Now</h2>
         <p>Some listings are checked by software only, and details can change. Confirm with the organizer before you go.</p>
-        {current.length > 0 ? (
-          <ul className="hub-list">
-            {current.map((listing) => (
-              <ListingCard key={listing.id} listing={listing} cityConfig={cityConfig} isAndroid={isAndroid} />
-            ))}
-          </ul>
-        ) : (
-          <>
-            <p>No pop ups are listed right now. These are the last ones we listed.</p>
-            <ul className="hub-past-list">
-              {ended.map((listing) => (
-                <li key={listing.id} className="hub-past-item">
-                  <span className="status-badge ended">Ended</span>
-                  <span className="hub-past-what">{stripFreeWord(listing.what)}</span>
-                  <span className="hub-past-meta">
-                    <span className="cat-dot" style={{ background: CATEGORY_COLOR[listing.category] }} />{' '}
-                    {listing.brand}, {CATEGORY_LABEL[listing.category]}, {formatTimeRange(listing.start_time, listing.end_time)}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </>
-        )}
+        {current.length === 0 && <p>No pop ups are listed right now. These are the last ones we listed.</p>}
+        <ul className="hub-list">
+          {[...current, ...ended].map((listing) => (
+            <ListingCard key={listing.id} listing={listing} cityConfig={cityConfig} isAndroid={isAndroid} />
+          ))}
+        </ul>
         <div className="guide-links popups-more">
           <a href="/new-york/this-weekend">This weekend</a>
           <a href="/new-york/calendar">Calendar</a>
