@@ -359,6 +359,12 @@ export default async function HubPage({ params }: Props) {
           {about.paragraphs.map((text, i) => (
             <p key={i}>{text}</p>
           ))}
+          {about.second && (
+            <>
+              <h2>{about.second.heading}</h2>
+              <p>{about.second.text}</p>
+            </>
+          )}
         </section>
       )}
     </>

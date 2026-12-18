@@ -1,15 +1,22 @@
+import { torontoDateKey } from '@/lib/datetime';
+
 // Original text for the hubs search engines keep (SEO list, Nov 27 2026). Each
 // entry is unique to its page and says only what is true of the place or the
 // category: no invented facts or numbers. Toronto uses Canadian spelling, New
 // York US spelling. A hub without an entry shows no text block.
-export type HubCopy = { heading: string; paragraphs: string[] };
+export type HubCopy = { heading: string; paragraphs: string[]; second?: { heading: string; text: string } };
+
+// A seasonal example, shown up to and including its last day. Replace it when it
+// ends (SEO brief P8.6): search this file for "until:".
+type Part = string | { until: string; text: string };
+type HubText = { heading: string; paragraphs: (string | Part[])[]; second?: { heading: string; text: string } };
 
 const CHECKED_TO =
   'Every listing here is checked against the organizer’s own page before it goes live, and listings that have ended come off the page by themselves each day, so what you see is what is still on.';
 const CHECKED_NY =
   'Every listing here is checked against the organizer’s own page before it goes live, and listings that have ended come off the page by themselves each day, so what you see is what is still on.';
 
-export const HUB_COPY: Record<string, HubCopy> = {
+export const HUB_COPY: Record<string, HubText> = {
   'toronto/class-workshop': {
     heading: 'Free classes and workshops in Toronto',
     paragraphs: [
@@ -352,8 +359,57 @@ export const HUB_COPY: Record<string, HubCopy> = {
       CHECKED_NY,
     ],
   },
+  // The three pages below: SEO brief P8, Dec 18 2026, used as written.
+  'toronto/tour': {
+    heading: 'What Counts as a Free Tour Here',
+    paragraphs: [
+      [
+        'We list tours that cost nothing to join: self guided walks, artist led tours and guided visits.',
+        {
+          until: '2026-12-27',
+          text: 'This month that includes Gingerbread Lane, a self guided walk past 15 gingerbread displays near Yonge and St. Clair, on until December 27. In December an artist also led a tour of the new Skate Trail installation at The Bentway, by Fort York.',
+        },
+      ],
+    ],
+    second: {
+      heading: 'Before You Join a Free Walking Tour',
+      text: 'Some tours advertised as free ask for a tip at the end. Read the organizer’s page first, check the meeting point, and see if you need to book. We list tours with no fee to join. If one asks for a fee, tell us.',
+    },
+  },
+  'new-york/food-drink': {
+    heading: 'Where Free Food Turns Up in New York',
+    paragraphs: [
+      'Shop openings are the pattern in our listings. Bacio di Latte gave away gelato at its West Village opening, and Scoop N Scootery gave sundaes to the first 50 people in Greenwich Village. Brands also run holiday pop ups: Panera handed out lattes and a take home baguette at Hudson Yards in December 2026.',
+    ],
+    second: {
+      heading: 'How to Get There Before It Runs Out',
+      text: 'Look for a number in the listing, such as “first 50” or “first 300”. That tells you to arrive before the start time. If there is no number, go early in the day anyway.',
+    },
+  },
+  'new-york/concert-screening': {
+    heading: 'What Kind of Free Concerts We List',
+    paragraphs: [
+      [
+        'Most of our listings so far are small and local: chamber music, film nights, jazz, a choir and a silent disco.',
+        {
+          until: '2026-12-27',
+          text: 'This December, Bargemusic plays free one hour chamber concerts at the Brooklyn Bridge Park Boathouse, with no tickets or reservations. Doors open 20 minutes before the 2pm start. Check Bargemusic’s site for each day’s players.',
+        },
+      ],
+    ],
+    second: {
+      heading: 'Tips for Free Concerts in New York',
+      text: 'Free seats are usually first come, first served. Check if the listing asks for a reservation, and plan to arrive when doors open. Outdoor shows can change with the weather, so read the organizer’s page on the day of the show.',
+    },
+  },
 };
 
 export function hubCopy(city: string, hub: string): HubCopy | null {
-  return HUB_COPY[`${city}/${hub}`] ?? null;
+  const entry = HUB_COPY[`${city}/${hub}`];
+  if (!entry) return null;
+  const today = torontoDateKey(new Date());
+  const paragraphs = entry.paragraphs.map((p) =>
+    typeof p === 'string' ? p : p.flatMap((x) => (typeof x === 'string' ? [x] : today <= x.until ? [x.text] : [])).join(' '),
+  );
+  return { ...entry, paragraphs };
 }
