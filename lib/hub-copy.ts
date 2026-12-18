@@ -12,9 +12,9 @@ type Part = string | { until: string; text: string };
 type HubText = { heading: string; paragraphs: (string | Part[])[]; second?: { heading: string; text: string } };
 
 const CHECKED_TO =
-  'Every listing here is checked against the organizer’s own page before it goes live, and listings that have ended come off the page by themselves each day, so what you see is what is still on.';
+  'Every listing here is checked before it goes live, and listings that have ended come off the page by themselves each day, so what you see is what is still on.';
 const CHECKED_NY =
-  'Every listing here is checked against the organizer’s own page before it goes live, and listings that have ended come off the page by themselves each day, so what you see is what is still on.';
+  'Every listing here is checked before it goes live, and listings that have ended come off the page by themselves each day, so what you see is what is still on.';
 
 export const HUB_COPY: Record<string, HubText> = {
   'toronto/class-workshop': {
