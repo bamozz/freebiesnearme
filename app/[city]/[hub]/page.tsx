@@ -249,7 +249,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             `${activeCount} free ${activeCount === 1 ? 'listing' : 'listings'} for ${where}, on now or coming up, checked before they go live.`,
           ]
         : [
-            `Free giveaways, samples, classes and pop ups for ${where}. New listings are added often, checked before they go live.`,
+            `Free giveaways, samples, classes and pop ups for ${where}. Listings are checked before they go live.`,
             `Free giveaways, samples and pop ups for ${where}, checked before they go live.`,
           ],
     );
