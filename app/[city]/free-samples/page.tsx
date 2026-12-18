@@ -48,7 +48,7 @@ export default async function FreeSamplesPage({ params }: Props) {
           <li><strong>For beauty samples:</strong> CF Toronto Eaton Centre.</li>
           <li><strong>For longer pop ups:</strong> The Well.</li>
           <li><strong>For weekends:</strong> STACKT Market and Sankofa Square.</li>
-          <li><strong>Before you go:</strong> check the date. Most sampling lasts one day and stops when the samples run out.</li>
+          <li><strong>Before you go:</strong> check the date. Most sampling lasts only a day or two and stops when the samples run out.</li>
         </ul>
       </section>
       <section className="guide-section guide-facts tone-blue">
@@ -77,13 +77,13 @@ export default async function FreeSamplesPage({ params }: Props) {
           <h3>Union Station</h3>
           <p>65 Front Street West. Brands set up for commuters, so weekdays are your best chance. Recent ones were Curél skincare, Yellow Tail wine and Head &amp; Shoulders. The station says sample hours may vary or be cut short when samples run out. Alcohol samples are for ages 19 and over, so bring ID.</p>
           <h3>CF Toronto Eaton Centre</h3>
-          <p>220 Yonge Street. This is the one for beauty. LANEIGE gave out skincare samples and gingerbread cookies here in the fall, and Reese&apos;s let people build a giant peanut butter cup to take home in December.</p>
+          <p>220 Yonge Street. This is the one for beauty. LANEIGE gave out skincare samples and gingerbread cookies here in fall 2026, and Reese&apos;s let people build a giant peanut butter cup to take home in December 2026.</p>
           <h3>The Well</h3>
           <p>486 Front Street West. Pop ups here tend to stay longer.{well && <> Only {well.oneDay} of the {well.total} we listed ran for a single day, so you often have more than one chance to go.</>}</p>
           <h3>Sankofa Square</h3>
           <p>1 Dundas Street East, formerly Yonge-Dundas Square. Giveaways often come with a festival or a brand event. Most of them are one day only.</p>
           <h3>STACKT Market</h3>
-          <p>28 Bathurst Street. It has the most free listings of the five, though most are music, screenings and festivals. It is closed on Mondays.</p>
+          <p>28 Bathurst Street. It has the most free listings of the five, though many are music, screenings and festivals. It is closed on Mondays.</p>
         </div>
       </section>
       <div className="fact-panels">
@@ -92,13 +92,13 @@ export default async function FreeSamplesPage({ params }: Props) {
           <ul>
             <li><strong>Weekdays for Union Station and the Eaton Centre.</strong> Most of what we listed there started between Monday and Friday.</li>
             <li><strong>Early in the day.</strong> Samples run out, and some gifts go to the first 50 or 100 people.</li>
-            <li><strong>Opening days.</strong> New shops and cafés often give something away. KaleMart24 gave acai bowls to the first 100 people when it opened in September.</li>
+            <li><strong>Opening days.</strong> New shops and cafés often give something away. KaleMart24 gave acai bowls to the first 100 people when it opened in September 2026.</li>
           </ul>
         </section>
         <section className="guide-section guide-facts fact-panel tone-coral">
           <h2 className="guide-heading">What to Check Before You Go</h2>
           <ul>
-            <li>Is it today? Most sampling lasts one day.</li>
+            <li>Is it today? Most sampling lasts only a day or two.</li>
             <li>Is there a limit, such as one each or the first 100 people?</li>
             <li>Do you need to register, show ID or download an app?</li>
             <li>Is it really free? Read the organizer&apos;s page for any purchase, sign up or limit.</li>

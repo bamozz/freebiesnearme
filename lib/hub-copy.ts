@@ -379,7 +379,7 @@ export const HUB_COPY: Record<string, HubText> = {
   'new-york/food-drink': {
     heading: 'Where Free Food Turns Up in New York',
     paragraphs: [
-      'Shop openings are the pattern in our listings. Bacio di Latte gave away gelato at its West Village opening, and Scoop N Scootery gave sundaes to the first 50 people in Greenwich Village. Brands also run holiday pop ups: Panera handed out lattes and a take home baguette at Hudson Yards in December.',
+      'Shop openings are the pattern in our listings. Bacio di Latte gave away gelato at its West Village opening, and Scoop N Scootery gave sundaes to the first 50 people in Greenwich Village. Brands also run holiday pop ups: Panera handed out lattes and a take home baguette at Hudson Yards in December 2026.',
     ],
     second: {
       heading: 'How to Get There Before It Runs Out',
@@ -390,7 +390,7 @@ export const HUB_COPY: Record<string, HubText> = {
     heading: 'What Kind of Free Concerts We List',
     paragraphs: [
       [
-        'Most are small and local: chamber music, choirs and community shows more than big names.',
+        'Most of our listings so far are small and local: chamber music, film nights, jazz, a choir and a silent disco.',
         {
           until: '2026-12-27',
           text: 'This December, Bargemusic plays free one hour chamber concerts at the Brooklyn Bridge Park Boathouse, with no tickets or reservations. Doors open 20 minutes before the 2pm start. Check Bargemusic’s site for each day’s players.',
@@ -399,7 +399,7 @@ export const HUB_COPY: Record<string, HubText> = {
     ],
     second: {
       heading: 'Tips for Free Concerts in New York',
-      text: 'Free seats are usually first come, first served. Check if the listing asks for a reservation, and plan to arrive when doors open.',
+      text: 'Free seats are usually first come, first served. Check if the listing asks for a reservation, and plan to arrive when doors open. Outdoor shows can change with the weather, so read the organizer’s page on the day.',
     },
   },
 };
