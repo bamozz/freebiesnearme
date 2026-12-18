@@ -626,12 +626,11 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 @media (max-width:350px){.logo{font-size:14px;gap:7px;}.logo-mark{width:30px;height:30px;}.btn-solid{font-size:12.5px;padding:9px 10px;}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;}}
 
-/* ===== Event cards: one height, when and where at the bottom (EqualCards.tsx) ===== */
+/* ===== Event cards: the cards in a row share a height, when and where at the bottom (Sharon) ===== */
 .hub-list{align-items:stretch;}
-.hub-list > .card{display:flex;flex-direction:column;min-height:var(--hub-card-h,0);}
+.hub-list > .card{display:flex;flex-direction:column;}
 .hub-list > .card > *{flex:0 0 auto;}
 .hub-list > .card > .card-meta{margin-top:auto;}
-.hub-list > .card > .card-description{margin-bottom:14px;}
 .card-more summary{cursor:pointer;font-weight:600;color:var(--city-primary-text);padding:3px 0;}
 .card-more > span{display:block;}
 
@@ -695,7 +694,6 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .hub-list .card-top .tag,.hub-list .status-badge{font-size:11.5px;}
   .hub-list .card-what{font-size:15px;line-height:1.22;margin:6px 0 3px;}
   .hub-list .card-brand{font-size:12.5px;}
-  .hub-list > .card > .card-description{font-size:12.5px;line-height:1.42;margin:6px 0 10px;}
   .hub-list .card-meta,.hub-list .card-meta *{font-size:12.5px;}
   .hub-list .card-actions{gap:0 12px;}
   .hub-list .card-actions a{font-size:12.5px;}
@@ -721,19 +719,19 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .cal-panel-col{position:static;}
 }
 
-/* ===== Phones: the description folds under "More"; its limits stay on the card (Sharon, Legal's fallback) ===== */
-.card-desc-phone{display:none;}
+/* ===== The description folds under "About this event" on every screen; a card with a real limit says so (Sharon; Legal's marker) ===== */
+.hub-list .card-desc{margin:8px 0 14px;}
+.desc-more summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:14px;font-weight:600;color:var(--city-primary-text);padding:6px 0 2px;list-style:none;}
+.desc-more summary::-webkit-details-marker{display:none;}
+.desc-limits{order:3;flex-basis:100%;font-weight:700;color:#3F4A5C;}
+.desc-more summary svg{width:12px;height:12px;transition:transform .15s ease;}
+.desc-more[open] summary svg{transform:rotate(180deg);}
+.desc-more .card-description{margin:4px 0 0;}
 @media (max-width:620px){
-  .hub-list > .card > .card-description{display:none;}
-  .hub-list .card-desc-phone{display:block;margin:6px 0 10px;}
-  .card-cond{font-size:12.5px;line-height:1.42;color:#3F4A5C;font-weight:600;}
-  .desc-more summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--city-primary-text);padding:6px 0 2px;list-style:none;}
-  .desc-more summary::-webkit-details-marker{display:none;}
-  .desc-more summary{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;}
-  .desc-limits{order:3;flex-basis:100%;font-weight:700;color:#3F4A5C;}
-  .desc-more summary svg{width:11px;height:11px;transition:transform .15s ease;}
-  .desc-more[open] summary svg{transform:rotate(180deg);}
-  .desc-more .card-description{margin:4px 0 0;font-size:12.5px;line-height:1.42;}
+  .hub-list .card-desc{margin:6px 0 10px;}
+  .desc-more summary{gap:0 5px;font-size:12.5px;}
+  .desc-more summary svg{width:11px;height:11px;}
+  .desc-more .card-description{font-size:12.5px;line-height:1.42;}
 }
 
 /* The address on a card opens the map app (Sharon, Dec 14 2026). */

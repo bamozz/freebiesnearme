@@ -105,9 +105,8 @@ export default function ListingCard({
       ) : (
         <PhotoCredit listing={listing} />
       )}
-      {listing.description && <div className="card-description">{listing.description}</div>}
       {listing.description && (
-        <div className="card-desc-phone">
+        <div className="card-desc">
           <details className="desc-more" name="card-desc">
             <summary>About this event{hasLimits(listing.description) && <span className="desc-limits">Limits apply</span>}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></summary>
             <div className="card-description">{listing.description}</div>

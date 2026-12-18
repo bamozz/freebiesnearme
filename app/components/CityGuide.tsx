@@ -4,7 +4,6 @@ import { getCity, popularNeighbourhoods, type CityConfig } from '@/lib/cities';
 import { buildHubItemList } from '@/lib/jsonld';
 import type { GroupedListing } from '@/lib/group-listings';
 import ListingCard from '@/app/components/ListingCard';
-import EqualCards from '@/app/components/EqualCards';
 import SiteFooter from '@/app/components/SiteFooter';
 import Breadcrumbs, { cityCrumbs } from '@/app/components/Breadcrumbs';
 
@@ -107,7 +106,6 @@ export default async function CityGuide({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       )}
       <div className="hub-wrap">
-        <EqualCards />
         <Breadcrumbs items={[...cityCrumbs(city, cityConfig.name), { name: CRUMB_NAMES[path] ?? h1, path: `/${city}/${path}` }]} />
         <h1 className="hub-title display">
           {/* Fact guides show the city's name in its colour, as the city homes do. */}
