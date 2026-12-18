@@ -43,9 +43,10 @@ export function recentEventCount(rows: Pick<Listing, 'start_time' | 'group_id' |
   return events.size;
 }
 
-// Is this hub active enough to point people and search engines to? It picks the
-// area links on the free things to do page and is half of the indexing rule:
-// hubIndexable() in lib/hub-index.ts also asks for a written section.
+// Is this hub active enough to point people to? It picks the
+// area links on the free things to do page and the skating pages' indexing.
+// Hub pages are indexed by their written text instead: hubIndexable() in
+// lib/hub-index.ts.
 // 1. misc hubs: never.
 // 2. ALWAYS_INDEXED hubs: always.
 // 3. A hub with its own original text (lib/hub-copy.ts): always, since the page

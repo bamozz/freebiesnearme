@@ -2,7 +2,7 @@ import { createServerClient, LISTING_PUBLIC_COLUMNS } from '@/lib/supabase';
 import { liveHubListings } from '@/lib/hub-live';
 import { withClearedImages } from '@/lib/image-hosts';
 import { assignStockPhotos } from '@/lib/stock-photos';
-import type { GroupedListing } from '@/lib/group-listings';
+import type { GroupedListing, ListingStop } from '@/lib/group-listings';
 import type { Listing } from '@/types/pseo_types';
 
 // What an empty area, venue or category page shows instead (SEO brief P9.2,
@@ -67,6 +67,16 @@ function soonest(a: GroupedListing, b: GroupedListing): number {
   return new Date(a.start_time).getTime() - new Date(b.start_time).getTime();
 }
 
+// Two stops are one venue when they are within about 150 m of each other or share
+// a street address ("28 Bathurst St").
+const SAME_VENUE = (150 / 111000) ** 2;
+const VENUE_MAX = 2;
+const street = (address: string | null) => address?.match(/\b\d+ [A-Z][\w.'’]*(?: [A-Z][\w.'’]*)?/)?.[0].toLowerCase() ?? null;
+
+function sameVenue(a: ListingStop, b: ListingStop): boolean {
+  return distance(a, b) < SAME_VENUE || (street(a.address) !== null && street(a.address) === street(b.address));
+}
+
 export type NearbyListing = { listing: GroupedListing; area: { slug: string; label: string } };
 
 // hubRows: every approved row of the empty page itself, for its position. A
@@ -87,8 +97,18 @@ export async function nearbyListings(city: string, near?: { hub: string; hubRows
     const stop = centre ? listing.stops.reduce((a, b) => (distance(centre, b) < distance(centre, a) ? b : a)) : listing.stops[0];
     return { listing, stop, d: centre ? distance(centre, stop) : 0 };
   });
-  if (centre) ranked.sort((a, b) => a.d - b.d);
-  const top = ranked.slice(0, NEARBY_MAX);
+  let top = ranked.slice(0, NEARBY_MAX);
+  if (centre) {
+    ranked.sort((a, b) => a.d - b.d);
+    // At most VENUE_MAX from one venue; more only when the city has too few venues.
+    const picked: typeof ranked = [];
+    for (const r of ranked) {
+      if (picked.length === NEARBY_MAX) break;
+      if (picked.filter((p) => sameVenue(p.stop, r.stop)).length < VENUE_MAX) picked.push(r);
+    }
+    const rest = ranked.filter((r) => !picked.includes(r));
+    top = [...picked, ...rest].slice(0, NEARBY_MAX).sort((a, b) => a.d - b.d);
+  }
   const withPhotos = assignStockPhotos(top.map((r) => r.listing));
   return top.map((r, i) => ({
     listing: withPhotos[i],

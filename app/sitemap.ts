@@ -112,7 +112,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       const allRows = hubs.get(path) ?? [];
       const [city, hub] = path.split('/');
       if (!CITIES[city]) continue;
-      if (!hubIndexable(city, hub, allRows)) continue;
+      if (!hubIndexable(city, hub)) continue;
       hubRoutes.push({
         url: `${BASE_URL}/${path}`,
         lastModified: allRows.length ? new Date(newestCreated(allRows)) : undefined,

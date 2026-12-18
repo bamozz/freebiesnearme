@@ -82,13 +82,22 @@ function buildMapUrl(city: string, hub: string, type: 'category' | 'neighbourhoo
   return `/${city}/map?location=${encodeURIComponent(hubLabel)}`;
 }
 
+// Places that read with "the" in a sentence ("in the Financial District"). Names
+// that already start with "The" stay as they are.
+const WITH_THE = new Set([
+  'danforth', 'discovery-district', 'distillery-district', 'east-village', 'entertainment-district',
+  'evergreen-brick-works', 'fashion-district', 'financial-district', 'gerrard-india-bazaar',
+  'junction-triangle', 'lower-east-side', 'meatpacking-district', 'old-science-centre', 'port-lands',
+  'south-street-seaport', 'stockyards', 'upper-east-side', 'upper-west-side', 'west-village',
+]);
+
 // "in" or "at" for a place, the way its page already words it: the venue
 // section, then the H1, then the written section, else "in".
 function placePrep(city: string, hub: string, label: string, texts: (string | undefined)[]): string {
   const own = venuePrep(city, hub);
   if (own) return own;
   for (const text of texts) {
-    const found = ['in', 'at'].find((p) => text?.toLowerCase().includes(` ${p} ${label.toLowerCase()}`));
+    const found = ['in', 'at'].find((p) => [` ${p} `, ` ${p} the `].some((w) => text?.toLowerCase().includes(w + label.toLowerCase())));
     if (found) return found;
   }
   return 'in';
@@ -237,7 +246,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const allRows = await loadHubRows(supabase, city, filterColumn, hub);
   const listings = allRows.filter((row) => row.is_active);
   const activeCount = liveHubListings(listings).length;
-  const indexable = hubIndexable(city, hub, allRows);
+  const indexable = hubIndexable(city, hub);
 
   const where = resolved.type === 'category' ? `${label.toLowerCase()} in ${cityLabel}` : `${label}, ${cityLabel}`;
   const description =
@@ -320,6 +329,7 @@ export default async function HubPage({ params }: Props) {
   const hasLiveListing = items.some((listing) => listing.groupStatus === 'live');
   const cityConfig = getCity(city) as CityConfig;
   const hubLabel = hubDisplayLabel(hub, resolved.type, cityConfig);
+  const placeName = WITH_THE.has(hub) ? `the ${hubLabel}` : hubLabel;
   const cityLabel = cityConfig.name;
   const hubUrl = `https://www.freebiesnearme.app/${city}/${hub}`;
   const jsonLd = buildHubItemList(items, hubLabel, hubUrl);
@@ -393,10 +403,10 @@ export default async function HubPage({ params }: Props) {
           <>
             {nearby.length > 0 ? (
               <section className="hub-nearby">
-                <h2>{isPlace ? `Free Things Near ${hubLabel}` : `More Free Things in ${cityLabel}`}</h2>
+                <h2>{isPlace ? `Free Things Near ${placeName}` : `More Free Things in ${cityLabel}`}</h2>
                 <p className="hub-sub">
                   {isPlace
-                    ? `Nothing is on ${placePrep(city, hub, hubLabel, [heading?.h1, hubCopy(city, hub)?.heading])} ${hubLabel} right now. These are the closest free things on now or coming up.`
+                    ? `Nothing is on ${placePrep(city, hub, hubLabel, [heading?.h1, hubCopy(city, hub)?.heading])} ${placeName} right now. These are the closest free things on now or coming up.`
                     : `No ${hubLabel.toLowerCase()} listings right now. Here is what else is on.`}
                 </p>
                 <ul className="hub-list">

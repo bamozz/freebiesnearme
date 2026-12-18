@@ -1,7 +1,5 @@
 import { hubCopy } from '@/lib/hub-copy';
-import { hubActive, recentEventCount } from '@/lib/hub-live';
 import { hasVenueRecord } from '@/app/components/VenueRecord';
-import type { Listing } from '@/types/pseo_types';
 
 // Pages kept out of search until they have a written guide (SEO brief P9.1,
 // Dec 18 2026, after the AdSense refusal for low value content). They stay open
@@ -37,19 +35,12 @@ export const NEEDS_TEXT = new Set([
 const TEXT_COMING = new Set(['new-york/food-drink']);
 
 // "May search engines index this area, venue or category page", used by the
-// page's robots tag and by the sitemap. A page needs its own written section of
-// about 60 words or more: an entry in lib/hub-copy.ts or a venue section
-// (VenueRecord). Live listings alone are not enough, so a new page starts as
-// noindex. A page with text must still pass hubActive() (lib/hub-live.ts).
-// allRows: every approved row of the hub, active or not.
-export function hubIndexable(city: string, hub: string, allRows: Listing[]): boolean {
+// page's robots tag and by the sitemap: yes when it has its own written section
+// of about 60 words or more, an entry in lib/hub-copy.ts or a venue section
+// (VenueRecord), whatever its listings. Live listings alone are not enough, so
+// a new page starts as noindex.
+export function hubIndexable(city: string, hub: string): boolean {
   const path = `${city}/${hub}`;
   if (NEEDS_TEXT.has(path)) return false;
-  const hasCopy = hubCopy(city, hub) !== null;
-  if (!hasCopy && !hasVenueRecord(city, hub) && !TEXT_COMING.has(path)) return false;
-  return hubActive(
-    allRows.filter((row) => row.is_active),
-    hub,
-    { city, hasCopy, recentEvents: recentEventCount(allRows) },
-  );
+  return hubCopy(city, hub) !== null || hasVenueRecord(city, hub) || TEXT_COMING.has(path);
 }
