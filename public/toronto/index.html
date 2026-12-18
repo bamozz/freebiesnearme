@@ -478,8 +478,7 @@
   /* the featured card's call to action: the same "Advertise in <city>" button as the front page and the advertise page */
   .ad-cta{align-self:flex-start;display:inline-block;text-decoration:none;font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:999px;background:var(--city-primary);color:#fff;}
   .ad-cta:hover{background:var(--city-primary-dark);}
-  .avail.low{color:var(--coral);}
-  .avail.ok{color:var(--teal);}
+  .avail{color:var(--teal);}
 
   .card.sponsored{background:linear-gradient(180deg,var(--amber-dim),#fff 60%);border-color:var(--amber);}
   .sponsored-flag{
@@ -677,7 +676,7 @@
   a.where-link{display:block;text-decoration:underline;text-decoration-color:rgba(0,0,0,.25);text-underline-offset:3px;}
   a.where-link:hover{color:var(--city-primary-text);text-decoration-color:currentColor;}
   .avail{display:block;font-size:13px;margin-top:5px;}
-  .avail.ok{color:var(--teal-text);}
+  .avail{color:var(--teal-text);}
   .stub-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;}
   .details-btn{font-family:inherit;font-size:14px;font-weight:600;color:var(--city-primary-text);background:none;border:0;padding:9px 0;min-height:40px;cursor:pointer;display:flex;align-items:center;gap:7px;}
   .details-btn svg{width:12px;height:12px;transition:transform .15s ease;}
@@ -1499,12 +1498,9 @@ function renderMetaTimes(ev){
 }
 
 function availInfo(ev){
-  if (!ev.total) return null;
-  const left = ev.total - ev.claimed;
-  const pct = left/ev.total;
-  const cls = pct <= 0.15 ? 'low' : 'ok';
-  const text = left <= 0 ? 'All claimed' : left + ' left of ' + ev.total;
-  return {cls, text};
+  // The limit only. Nothing counts what has been given out, so never say how many are left.
+  if (!ev.total || ev.status === 'ended') return '';
+  return 'Limited to ' + ev.total + ', may run out';
 }
 
 function reportWarning(ev){
@@ -2088,7 +2084,7 @@ function renderList(){
         ${ev.locations.length > 1
           ? `<div class="where">${escHtml(ev.locations.join(', '))}</div>`
           : `<a class="where where-link" href="${escHtml(mapAppUrl(ev))}" target="_blank" rel="noopener">${escHtml(placeLabel(ev.address, ev.location))}</a>`}
-        ${a ? `<span class="avail ${a.cls}">${a.text}</span>` : ''}
+        ${a ? `<span class="avail">${a}</span>` : ''}
         <div class="stub-actions">
           <button type="button" class="details-btn" aria-expanded="${isOpen}">${isOpen ? 'Hide details' : 'Details'}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           ${safeHref(ev.signup_url) ? `<a href="${safeHref(ev.signup_url)}" target="_blank" rel="noopener" class="signup-link" onclick="event.stopPropagation()">Register</a>` : ''}

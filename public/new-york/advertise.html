@@ -185,8 +185,7 @@
   .cc .card-content .card-top{flex-wrap:wrap;}
   .cc .card-meta{display:flex;flex-direction:column;gap:4px;border-top:1.5px dashed #D6D1BF;padding-top:8px;margin-top:2px;font-size:11.5px;color:var(--muted);}
   .cc .avail{font-weight:700;}
-  .cc .avail.low{color:var(--coral);}
-  .cc .avail.ok{color:var(--teal);}
+  .cc .avail{color:var(--teal);}
   .cc .card.sponsored{background:linear-gradient(180deg,var(--amber-dim),#fff 60%);border-color:var(--amber);}
   .cc .sponsored-flag{
     position:absolute;top:-9px;right:14px;background:var(--amber);color:#fff;
@@ -1014,10 +1013,8 @@
     var tz = CITY.tz, color = CAT_COLOR[ev.cat] || 'var(--line)';
     var windows = ev.rows.map(function(r){ return '<span>' + esc(fmtRange(r.start_time, r.end_time, tz)) + '</span>'; }).join('');
     var avail = '';
-    if (ev.total){
-      var left = ev.total - (ev.claimed || 0), cls = left / ev.total <= 0.15 ? 'low' : 'ok';
-      avail = '<span class="avail ' + cls + '">' + (left <= 0 ? 'All claimed' : left + ' left of ' + ev.total) + '</span>';
-    }
+    // The limit only. Nothing counts what has been given out, so never say how many are left.
+    if (ev.total) avail = '<span class="avail">Limited to ' + ev.total + ', may run out</span>';
     return '<div class="card' + (ev.sponsored ? ' sponsored' : '') + '"' + (ev.sponsored ? '' : ' style="border-left-color:' + color + '"') + '>'
       + (ev.sponsored ? '<div class="sponsored-flag">Sponsored</div>' : '')
       + '<div class="card-main no-media"><div class="card-content"><div class="card-top"><div class="tag-row"><span class="tag cat" style="color:' + color + '">' + esc(CAT_LABEL[ev.cat] || 'Misc.') + '</span></div>' + badgeHTML(ev) + '</div>'

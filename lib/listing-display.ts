@@ -50,13 +50,9 @@ export function directionsUrlForStop(
   return directionsUrlFor(stop.address, stop.neighbourhood, stop.lat, stop.lng, city);
 }
 
-export function availInfo(listing: Listing): { cls: 'low' | 'ok'; text: string } | null {
-  if (!listing.total_count) return null;
-  const left = listing.total_count - listing.claimed_count;
-  const pct = left / listing.total_count;
-  const cls = pct <= 0.15 ? 'low' : 'ok';
-  const text = left <= 0 ? 'All claimed' : `${left} left of ${listing.total_count}`;
-  return { cls, text };
+// The limit only. Nothing counts what has been given out, so never say how many are left.
+export function availInfo(listing: Listing): string | null {
+  return listing.total_count ? `Limited to ${listing.total_count}, may run out` : null;
 }
 
 // A row's own last calendar date, Toronto-local - the half-open-midnight

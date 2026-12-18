@@ -307,8 +307,7 @@
   .cc .undo-link{font-size:11px;color:var(--coral);text-decoration:underline;font-weight:600;margin-left:4px;}
   .cc .card-meta{display:flex;flex-direction:column;gap:4px;border-top:1.5px dashed #D6D1BF;padding-top:8px;margin-top:2px;font-size:11.5px;color:var(--muted);}
   .cc .avail{font-weight:700;}
-  .cc .avail.low{color:var(--coral);}
-  .cc .avail.ok{color:var(--teal);}
+  .cc .avail{color:var(--teal);}
   .cc .card-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 4px;}
   .cc .card-actions span{white-space:nowrap;padding:8px 0;font-size:12px;font-weight:700;color:var(--teal);}
   .cc .report-section{margin-top:8px;}
@@ -637,7 +636,7 @@
   .cc .undo-link{color:#26313B;}
   .cc .rating-row .star.filled{color:var(--brand);}
   .cc .star:not(.filled){color:#8B8168;}
-  .cc .avail.ok{color:#075E4F;}
+  .cc .avail{color:#075E4F;}
 
   /* brands: the same pattern as hunters, on the sand */
   .brands{background:var(--sand);}
@@ -1109,10 +1108,8 @@
       : '';
     var windows = ev.rows.map(function(r){ return '<span>' + esc(fmtRange(r.start_time, r.end_time, tz)) + '</span>'; }).join('');
     var avail = '';
-    if (ev.total){
-      var left = ev.total - (ev.claimed || 0), cls = left / ev.total <= 0.15 ? 'low' : 'ok';
-      avail = '<span class="avail ' + cls + '">' + (left <= 0 ? 'All claimed' : left + ' left of ' + ev.total) + '</span>';
-    }
+    // The limit only. Nothing counts what has been given out, so never say how many are left.
+    if (ev.total) avail = '<span class="avail">Limited to ' + ev.total + ', may run out</span>';
     var actions = '';
     if (o.actions){
       var a = [];

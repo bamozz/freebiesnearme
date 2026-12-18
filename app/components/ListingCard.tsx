@@ -165,7 +165,7 @@ export default function ListingCard({
             )}
           </>
         )}
-        {avail && <span className={`avail ${avail.cls}`}>{avail.text}</span>}
+        {avail && <span className="avail">{avail}</span>}
         {area && <a className="card-area" href={`/${cityConfig.slug}/${area.slug}`}>See {area.label}</a>}
       </div>
       {/* Nothing to register for or go to once it has ended. */}

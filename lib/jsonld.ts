@@ -15,10 +15,8 @@ export function buildHubItemList(listings: Listing[], hubLabel: string, hubUrl: 
   void hubUrl;
   const itemListElement = listings.map((listing, index) => {
     const city = cityForListing(listing);
-    const left = listing.total_count != null ? listing.total_count - listing.claimed_count : null;
-    const availability = left !== null && left <= 0
-      ? 'https://schema.org/SoldOut'
-      : 'https://schema.org/InStock';
+    // Left out for a listing with a limit: we do not know how many are left.
+    const availability = listing.total_count ? undefined : 'https://schema.org/InStock';
 
     return {
       '@type': 'ListItem',
