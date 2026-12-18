@@ -399,7 +399,7 @@ export const HUB_COPY: Record<string, HubText> = {
     ],
     second: {
       heading: 'Tips for Free Concerts in New York',
-      text: 'Free seats are usually first come, first served. Check if the listing asks for a reservation, and plan to arrive when doors open. Outdoor shows can change with the weather, so read the organizer’s page on the day.',
+      text: 'Free seats are usually first come, first served. Check if the listing asks for a reservation, and plan to arrive when doors open. Outdoor shows can change with the weather, so read the organizer’s page on the day of the show.',
     },
   },
 };

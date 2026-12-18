@@ -23,7 +23,7 @@ export type PlaceCount = { slug: string; name: string; total: number; weekday: n
 // Counted from our own listings on every request, the way the venue pages count
 // (VenueRecord): one event per group_id, or per brand and offering without one,
 // and Misc. is not named as a kind. oneDay looks at the dates themselves, so one
-// record that runs for a week is not a single day.
+// record that runs for a week, or has no end date, is not a single day.
 export async function countSamplePlaces(): Promise<PlaceCount[]> {
   const { data } = await createServerClient()
     .from('listings')
@@ -47,7 +47,7 @@ export async function countSamplePlaces(): Promise<PlaceCount[]> {
       const first = rows.reduce((a, b) => (a.start_time < b.start_time ? a : b));
       const day = new Date(first.start_time).toLocaleDateString('en-US', { weekday: 'short', timeZone: TORONTO_TZ });
       if (day !== 'Sat' && day !== 'Sun') weekday += 1;
-      if (new Set(rows.flatMap((r) => [torontoDateKey(new Date(r.start_time)), rowEndKey(r)])).size === 1) oneDay += 1;
+      if (rows.every((r) => r.end_time) && new Set(rows.flatMap((r) => [torontoDateKey(new Date(r.start_time)), rowEndKey(r)])).size === 1) oneDay += 1;
       if (first.category !== 'misc') kinds.set(first.category, (kinds.get(first.category) ?? 0) + 1);
     }
     const top = [...kinds.entries()]
