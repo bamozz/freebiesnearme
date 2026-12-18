@@ -734,6 +734,17 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .desc-more .card-description{font-size:12.5px;line-height:1.42;}
 }
 
+/* ===== Calendar on computers: two event cards a row, a smaller month on the right (Sharon, Dec 18 2026) ===== */
+@media (min-width:901px){
+  .cal-layout{align-items:flex-start;}
+  .cal-panel-col{flex:1 1 auto;min-width:0;}
+  .cal-day-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch;}
+  .cal-panel-col:not(.cal-panel-collapsed) + .cal-grid-col{flex:0 0 clamp(330px,33%,430px);gap:14px;padding:16px 16px 16px 0;}
+  .cal-panel-col:not(.cal-panel-collapsed) + .cal-grid-col .cal-day{min-height:56px;padding:8px 2px 4px;}
+  .cal-panel-col:not(.cal-panel-collapsed) + .cal-grid-col .cal-nav{gap:8px;}
+  .cal-panel-col:not(.cal-panel-collapsed) + .cal-grid-col .cal-nav-btn{width:36px;height:36px;}
+}
+
 /* The address on a card opens the map app (Sharon, Dec 14 2026). */
 .card-meta a.where-link{color:inherit;text-decoration:underline;text-decoration-color:rgba(0,0,0,.25);text-underline-offset:3px;}
 .card-meta a.where-link:hover{color:var(--city-primary-text);text-decoration-color:currentColor;}
