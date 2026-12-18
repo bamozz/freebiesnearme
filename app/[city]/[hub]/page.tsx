@@ -359,6 +359,12 @@ export default async function HubPage({ params }: Props) {
           {about.paragraphs.map((text, i) => (
             <p key={i}>{text}</p>
           ))}
+          {about.second && (
+            <>
+              <h2>{about.second.heading}</h2>
+              <p>{about.second.text}</p>
+            </>
+          )}
         </section>
       )}
     </>
@@ -452,6 +458,7 @@ export default async function HubPage({ params }: Props) {
             {boroughPage && <a href={`/${city}/${boroughPage.slug}`}>Free things to do in {boroughPage.label}</a>}
             <a href={`/${city}/today`}>Today</a>
             <a href={`/${city}/this-weekend`}>This weekend</a>
+            {city === 'toronto' && hub === 'union-station' && <a href="/toronto/free-samples">Free samples in Toronto</a>}
             {city === 'toronto' && hub === 'fort-york' && <a href="/toronto/free-museums">Free museums in Toronto</a>}
           </div>
         )}

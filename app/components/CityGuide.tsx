@@ -38,6 +38,7 @@ const CRUMB_NAMES: Record<string, string> = {
   skating: 'Skating',
   'free-museums': 'Free museums',
   'birthday-freebies': 'Birthday freebies',
+  'free-samples': 'Free samples',
 };
 
 // Layout shared by the city guide pages: H1, intro, listings in the raw HTML,

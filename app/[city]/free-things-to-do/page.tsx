@@ -44,9 +44,11 @@ export default async function FreeThingsToDoPage({ params }: Props) {
   }));
   // The skating page (P4.2), linked while it is indexable.
   const skatingLink = SKATING_COPY[city] && (await skatingIndexable(city)) ? [{ href: `/${city}/skating`, label: SKATING_COPY[city].title, key: 'skating' }] : [];
+  // Toronto's samples guide (P8), linked from here and from Union Station.
+  const samplesLink = city === 'toronto' ? [{ href: '/toronto/free-samples', label: 'Free samples in Toronto', key: 'free-samples' }] : [];
   return (
     <CityGuide
-      extraGuides={skatingLink}
+      extraGuides={[...samplesLink, ...skatingLink]}
       city={city}
       path="free-things-to-do"
       h1={copy.hubH1}

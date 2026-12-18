@@ -9,6 +9,7 @@ import { BOROUGHS } from '@/lib/areas';
 import { SKATING_RE, skatingRowsIndexable } from '@/lib/skating';
 import { BIRTHDAY_LAST_CHECKED } from '@/lib/birthday-freebies';
 import { MUSEUMS_LAST_CHECKED } from '@/lib/free-museums';
+import { SAMPLES_TEXT_UPDATED } from '@/lib/free-samples';
 import type { Listing } from '@/types/pseo_types';
 
 const BASE_URL = 'https://www.freebiesnearme.app';
@@ -44,11 +45,13 @@ function staticRoutes(): MetadataRoute.Sitemap {
     changeFrequency: 'daily' as const,
     priority: 0.8,
   }));
-  // Toronto guides built on outside facts (SEO briefs P6 and P7); the date is
-  // the last fact check.
+  // Toronto guides built on outside facts (SEO briefs P6 and P7), where the date
+  // is the last fact check, and the samples guide (P8), where it is the last
+  // change to the text.
   const factGuides = [
     { path: 'free-museums', checked: MUSEUMS_LAST_CHECKED },
     { path: 'birthday-freebies', checked: BIRTHDAY_LAST_CHECKED },
+    { path: 'free-samples', checked: SAMPLES_TEXT_UPDATED },
   ].map((g) => ({
     url: `${BASE_URL}/toronto/${g.path}`,
     lastModified: new Date(`${g.checked}T12:00:00Z`),
