@@ -254,7 +254,7 @@ export default function VenueRecord({ record }: { record: VenueRecordData }) {
         {record.singleDay > 0 && record.knownEnd >= 3 && (
           <>
             {' '}Of the {record.knownEnd} with a known end date, {record.singleDay} ran on a single day
-            {record.singleDay * 2 > record.knownEnd ? ', so most are a one day stop rather than a long run.' : '.'}
+            {record.singleDay * 2 > record.knownEnd && record.knownEnd * 2 >= record.total ? ', so most are a one day stop rather than a long run.' : '.'}
           </>
         )}
         {record.latest && <> The most recent was {record.latest.brand}, on {record.latest.date}.</>}
