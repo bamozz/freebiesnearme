@@ -30,7 +30,7 @@ export const NYE_COPY: Record<string, NyeCopy> = {
       "Free ways to ring in 2027 in Toronto: the waterfront countdown and fireworks, a DJ skate night and a New Year's Day skate party, with times and transit.",
     h1: "Free New Year's Eve Events in Toronto: 31 December 2026",
     intro:
-      "These are the free New Year events we have listed, as each organizer announced them. Plans can change, so check the organizer's page before you go. Freebies Near Me is not affiliated with the organizers, places or people named here. We are not the City of Toronto, the TTC or NYC Parks.",
+      "These are the free New Year events we have listed, as each organizer announced them. Plans can change, so check the organizer's page before you go. Freebies Near Me is not affiliated with the organizers, places or people named here. We are not the City of Toronto or the TTC.",
     short: [
       { label: 'Main event:', text: "the City's waterfront countdown, from 10 pm." },
       { label: 'Fireworks planned:', text: 'over the inner harbour at midnight.' },
@@ -89,7 +89,7 @@ export const NYE_COPY: Record<string, NyeCopy> = {
       "Free ways to ring in 2027 in New York: Prospect Park fireworks, a noon countdown for kids, and New Year's Day sunrise and ranger hikes.",
     h1: "Free New Year's Eve Events in NYC: 31 December 2026",
     intro:
-      "These are the free New Year events we have listed, as each organizer announced them. Plans can change, so check the organizer's page before you go. Freebies Near Me is not affiliated with the organizers, places or people named here. We are not the City of Toronto, the TTC or NYC Parks.",
+      "These are the free New Year events we have listed, as each organizer announced them. Plans can change, so check the organizer's page before you go. Freebies Near Me is not affiliated with the organizers, places or people named here. We are not NYC Parks.",
     short: [
       { label: 'Fireworks planned:', text: 'Prospect Park, Brooklyn, at midnight. Free with an RSVP.' },
       { label: 'For kids:', text: "a Noon Year's Eve countdown at the Brooklyn Children's Museum." },
