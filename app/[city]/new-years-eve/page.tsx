@@ -71,24 +71,26 @@ export default async function NewYearsEvePage({ params }: Props) {
         </section>
         <section className="guide-section guide-facts">
           <h2 className="guide-heading">New Year&apos;s Eve, 31 December</h2>
-          <ul className="samples-places">
+          <ul className="samples-places nye-events">
             {copy.eve.map((e, i) => <Event key={e.name} tone={TONES[i % TONES.length]} event={e} />)}
           </ul>
         </section>
         <section className="guide-section guide-facts">
           <h2 className="guide-heading">New Year&apos;s Day, 1 January</h2>
-          <ul className="samples-places">
+          <ul className="samples-places nye-events">
             {copy.day.map((e, i) => <Event key={e.name} tone={TONES[(i + 2) % TONES.length]} event={e} />)}
           </ul>
         </section>
-        <section className="guide-section guide-facts fact-panel tone-amber">
-          <h2 className="guide-heading">Plan Your Night</h2>
-          <ul>
-            {copy.plan.map((p) => (
-              <li key={p.label}><strong>{p.label}</strong> {p.text}</li>
-            ))}
-          </ul>
-        </section>
+        <div className="fact-panels samples-tips nye-plan">
+          <section className="guide-section guide-facts fact-panel tone-amber">
+            <h2 className="guide-heading">Plan Your Night</h2>
+            <ul>
+              {copy.plan.map((p) => (
+                <li key={p.label}><strong>{p.label}</strong> {p.text}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
         <section className="guide-section popups-live">
           <h2 className="guide-heading">{copy.liveHeading}</h2>
           {live.length > 0 && (

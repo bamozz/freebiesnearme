@@ -822,6 +822,19 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .samples-row{grid-template-columns:minmax(0,1fr);}
 }
 
+/* ===== /<city>/new-years-eve (P16): one ticket a row, all the same size ===== */
+.guide-facts > ul.samples-places.nye-events{grid-template-columns:minmax(0,1fr);}
+.nye-events .samples-place,.nye-events .samples-place:first-child{grid-template-columns:minmax(0,1fr) 300px;}
+.nye-events .samples-place h3,.nye-events .samples-place:first-child h3{font-size:28px;}
+.nye-events .samples-place p,.nye-events .samples-place:first-child p{font-size:16.5px;}
+.fact-panels.nye-plan{grid-template-columns:minmax(0,1fr);}
+.nye-plan .fact-panel > ul:not(.fact-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;}
+@media (max-width:760px){
+  .nye-events .samples-place,.nye-events .samples-place:first-child{grid-template-columns:minmax(0,1fr);}
+  .nye-events .samples-place h3,.nye-events .samples-place:first-child h3{font-size:24px;}
+  .nye-plan .fact-panel > ul:not(.fact-grid){grid-template-columns:minmax(0,1fr);}
+}
+
 /* ===== /new-york/pop-ups: the samples guide design in New York's colours ===== */
 .guide-facts.popups-short{background:var(--city-primary-text);}
 .popups-short strong{color:#fff;}
