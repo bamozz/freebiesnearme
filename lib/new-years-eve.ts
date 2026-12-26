@@ -119,7 +119,7 @@ export const NYE_COPY: Record<string, NyeCopy> = {
     day: [
       {
         name: 'Sunrise hike, Van Cortlandt Park, Bronx',
-        where: 'the Learning Garden, Broadway and Mosholu Avenue',
+        where: 'The Learning Garden, Broadway and Mosholu Avenue',
         when: '6:30 am',
         text: 'Meet at 6:30 am at the Learning Garden, Broadway and Mosholu Avenue, for the 7:19 am sunrise and a guided meditation. Free, RSVP required, space is limited.',
       },
