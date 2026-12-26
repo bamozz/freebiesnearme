@@ -449,6 +449,9 @@ export default async function HubPage({ params }: Props) {
             {city === 'toronto' && hub === 'union-station' && <a href="/toronto/free-samples">Free samples in Toronto</a>}
             {city === 'new-york' && hub === 'soho' && <a href="/new-york/pop-ups">Free pop ups in NYC</a>}
             {city === 'toronto' && hub === 'fort-york' && <a href="/toronto/free-museums">Free museums in Toronto</a>}
+            {((city === 'toronto' && (hub === 'harbourfront' || hub === 'nathan-phillips-square')) || (city === 'new-york' && (hub === 'prospect-park' || hub === 'central-park'))) && (
+              <a href={`/${city}/new-years-eve`}>{city === 'toronto' ? "Free New Year's Eve in Toronto" : "Free New Year's Eve in NYC"}</a>
+            )}
           </div>
         )}
 

@@ -11,6 +11,7 @@ import { BIRTHDAY_LAST_CHECKED } from '@/lib/birthday-freebies';
 import { MUSEUMS_LAST_CHECKED } from '@/lib/free-museums';
 import { SAMPLES_TEXT_UPDATED } from '@/lib/free-samples';
 import { POP_UPS_TEXT_UPDATED } from '@/lib/pop-ups';
+import { NYE_TEXT_UPDATED } from '@/lib/new-years-eve';
 import type { Listing } from '@/types/pseo_types';
 
 const BASE_URL = 'https://www.freebiesnearme.app';
@@ -54,6 +55,8 @@ function staticRoutes(): MetadataRoute.Sitemap {
     { path: 'toronto/birthday-freebies', checked: BIRTHDAY_LAST_CHECKED },
     { path: 'toronto/free-samples', checked: SAMPLES_TEXT_UPDATED },
     { path: 'new-york/pop-ups', checked: POP_UPS_TEXT_UPDATED },
+    { path: 'toronto/new-years-eve', checked: NYE_TEXT_UPDATED },
+    { path: 'new-york/new-years-eve', checked: NYE_TEXT_UPDATED },
   ].map((g) => ({
     url: `${BASE_URL}/${g.path}`,
     lastModified: new Date(`${g.checked}T12:00:00Z`),
