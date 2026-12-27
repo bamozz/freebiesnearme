@@ -830,7 +830,7 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 .nye-events .samples-place h3,.nye-events .samples-place:first-child h3{font-size:24px;}
 .nye-events .samples-place p,.nye-events .samples-place:first-child p{font-size:16px;}
 .nye-events .samples-about .photo-credit{margin:auto 0 0;}
-.nye-events .nye-has-photo .samples-stub::before{top:-11px;}
+.nye-events .samples-stub::before,.nye-events .samples-stub::after{display:none;}
 .fact-panels.nye-plan{grid-template-columns:minmax(0,1fr);}
 .nye-plan .fact-panel > ul:not(.fact-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;}
 @media (max-width:860px){
