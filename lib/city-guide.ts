@@ -11,7 +11,7 @@ import type { Listing } from '@/types/pseo_types';
 
 // Every approved, active listing of the city that has not wrapped up, grouped
 // the way the hub pages group them, soonest first.
-export async function loadCityListings(city: string): Promise<GroupedListing[]> {
+export async function loadCityListings(city: string, excludeStock: string[] = []): Promise<GroupedListing[]> {
   const supabase = createServerClient();
   const { data } = await supabase
     .from('listings')
@@ -21,7 +21,7 @@ export async function loadCityListings(city: string): Promise<GroupedListing[]> 
     .eq('moderation_status', 'approved')
     .order('start_time', { ascending: true })
     .returns<Listing[]>();
-  return groupListings(assignStockPhotos(withClearedImages(data ?? [])))
+  return groupListings(assignStockPhotos(withClearedImages(data ?? []), excludeStock))
     .filter((listing) => listing.groupStatus !== 'ended')
     .sort((a, b) => (a.groupStatus === b.groupStatus ? 0 : a.groupStatus === 'live' ? -1 : 1));
 }

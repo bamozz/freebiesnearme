@@ -4,7 +4,9 @@
 // data and the sitemap use it.
 export const NYE_TEXT_UPDATED = '2026-12-26';
 
-export type NyeEvent = { name: string; where: string; when: string; text: string };
+// photo: a theme in public/stock/stock-photos.json (Unsplash licence), shown
+// with the stock credit line. Never a picture of the venue itself.
+export type NyeEvent = { name: string; where: string; when: string; text: string; photo: string };
 export type NyeFaq = { q: string; a: string };
 
 export type NyeCopy = {
@@ -41,12 +43,14 @@ export const NYE_COPY: Record<string, NyeCopy> = {
     eve: [
       {
         name: "Toronto New Year's Eve on the waterfront",
+        photo: 'fireworks',
         where: 'Harbour Square Park, 25 Queens Quay West.',
         when: 'From 10 pm',
         text: "The City of Toronto's free countdown to 2027 starts at 10 pm along the waterfront, with a 10 minute fireworks show over the inner harbour at midnight. Harbour Square Park has music and DJs. HTO Park, Sugar Beach and Sherbourne Common also list performers and food vendors. No ticket is listed.",
       },
       {
         name: "New Year's Eve Celebrations at Harbourfront Centre",
+        photo: 'night-skating',
         where: 'Jumpstart Community Rink, 235 Queens Quay West.',
         when: '8 pm to 12:10 am',
         text: "DJ JJ Rock plays R&B, hip hop, reggae, dancehall and Afrobeats on the waterfront rink from 8 pm to 12:10 am. Rink admission is free with no ticket needed. Skate rentals cost extra: Harbourfront lists $10 for children and $15 for adults for two hours. Harbourfront says you can skate from 8 pm and then watch the City's midnight fireworks. The City lists Harbourfront Centre as an alternative viewing location.",
@@ -55,6 +59,7 @@ export const NYE_COPY: Record<string, NyeCopy> = {
     day: [
       {
         name: "New Year's Day Skate Party at Nathan Phillips Square",
+        photo: 'hot-chocolate',
         where: '100 Queen Street West',
         when: '1 pm to 5 pm',
         text: 'The City lists free skate rentals, hot chocolate, a live DJ and pop up winter sports for all ages. No registration.',
@@ -99,18 +104,21 @@ export const NYE_COPY: Record<string, NyeCopy> = {
     eve: [
       {
         name: "Prospect Park New Year's Eve Fireworks",
+        photo: 'fireworks',
         where: 'Grand Army Plaza, Brooklyn.',
         when: 'From 10 pm',
         text: "Prospect Park Alliance lists its free New Year's Eve celebration, a 46 year tradition, with live entertainment from 10 pm and fireworks over the park at midnight. RSVP on the Alliance's Eventbrite page. Fireworks and shows can change for weather or safety, so check the organizer's page before you go.",
       },
       {
         name: "Noon Year's Eve at the Brooklyn Children's Museum",
+        photo: 'confetti',
         where: '145 Brooklyn Avenue, Crown Heights.',
         when: '10 am to 3 pm',
         text: "Free entry from 10 am to 3 pm. A DJ dance party starts at 11 am, with a countdown at 11:55 am and a sparkling cider toast, plus party hats, instrument making and a photo booth. RSVP on the museum's event page.",
       },
       {
         name: 'Ranger Winter Celebration in Morningside Park',
+        photo: 'bonfire',
         where: 'Meet at West 114th Street and Morningside Drive',
         when: '1 pm to 2 pm',
         text: "NYC Parks Urban Park Rangers list winter games, a campfire and a look at the park's winter wildlife. Free, no registration.",
@@ -119,18 +127,21 @@ export const NYE_COPY: Record<string, NyeCopy> = {
     day: [
       {
         name: 'Sunrise hike, Van Cortlandt Park, Bronx',
+        photo: 'winter-stars',
         where: 'The Learning Garden, Broadway and Mosholu Avenue',
         when: '6:30 am',
         text: 'Meet at 6:30 am at the Learning Garden, Broadway and Mosholu Avenue, for the 7:19 am sunrise and a guided meditation. Free, RSVP required, space is limited.',
       },
       {
         name: 'Prospect Park Super Hike',
+        photo: 'snowy-park-path',
         where: 'Parkside Avenue and South Lake Drive',
         when: 'From 10 am',
         text: 'A two hour ranger led hike from 10 am. Meet at Parkside Avenue and South Lake Drive. Free, no registration.',
       },
       {
         name: 'Central Park Super Hike',
+        photo: 'snowy-trail',
         where: 'East 60th Street and Fifth Avenue',
         when: 'From 11 am',
         text: 'A ranger led hike from the south end of the park to the north from 11 am. Meet at East 60th Street and Fifth Avenue. Free, no registration.',

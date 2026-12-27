@@ -8,6 +8,7 @@ import { NYE_COPY, NYE_TEXT_UPDATED, nyeJsonLd, type NyeEvent } from '@/lib/new-
 import CityGuide from '@/app/components/CityGuide';
 import ListingCard from '@/app/components/ListingCard';
 import type { FactTone } from '@/app/components/FactCards';
+import { stockTheme } from '@/lib/stock-photos';
 
 // /<city>/new-years-eve (SEO brief P16, Dec 26 2026). Always indexed: the
 // guide does not depend on live listings. Event data comes from the live list.
@@ -27,11 +28,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // One event as a ticket, like the places in the samples and pop ups guides.
 function Event({ tone, event }: { tone: FactTone; event: NyeEvent }) {
+  const photo = stockTheme(event.photo);
   return (
-    <li className={`samples-place tone-${tone}`}>
+    <li className={`samples-place tone-${tone}${photo ? ' nye-has-photo' : ''}`}>
+      {photo && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img className="nye-photo" src={photo.file} alt={photo.alt ?? ''} loading="lazy" />
+      )}
       <div className="samples-about">
         <h3>{event.name}</h3>
         <p>{event.text}</p>
+        {photo && (
+          <div className="photo-credit">
+            Stock photo, not from this event: {photo.author} on{' '}
+            <a href={photo.source} target="_blank" rel="noopener">Unsplash</a>.
+          </div>
+        )}
       </div>
       <dl className="samples-stub">
         <div><dt>Where</dt><dd>{event.where.replace(/\.$/, '')}</dd></div>
@@ -47,7 +59,9 @@ export default async function NewYearsEvePage({ params }: Props) {
   if (!getCity(city) || !copy) notFound();
   const cityConfig = getCity(city) as CityConfig;
   const isAndroid = /android/i.test((await headers()).get('user-agent') || '');
-  const live = (await loadCityListings(city)).slice(0, LIVE_CARDS);
+  // The event cards' photos are kept out of the live list: no photo twice.
+  const used = [...copy.eve, ...copy.day].map((e) => e.photo);
+  const live = (await loadCityListings(city, used)).slice(0, LIVE_CARDS);
   return (
     <>
       {/* eslint-disable-next-line react/no-danger */}

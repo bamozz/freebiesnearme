@@ -25,9 +25,15 @@ function ok(theme: string | undefined): theme is string {
   return /^\/stock\/[\w-]+\.jpg$/.test(t.file || '') && /^https:\/\/unsplash\.com\//.test(t.source || '');
 }
 
-export function assignStockPhotos<T extends Listing>(rows: T[]): (T & StockFields)[] {
+// A theme by name, only when it passes the same checks as the cards' photos.
+export function stockTheme(theme: string): Theme | undefined {
+  return ok(theme) ? STOCK.themes[theme] : undefined;
+}
+
+// exclude: themes the page already shows elsewhere, so no photo appears twice.
+export function assignStockPhotos<T extends Listing>(rows: T[], exclude: Iterable<string> = []): (T & StockFields)[] {
   const picks = new Map<string, string>();
-  const used = new Set<string>();
+  const used = new Set<string>(exclude);
   for (const r of rows) {
     if (r.image_url || picks.has(r.brand)) continue;
     const t = STOCK.cards?.[r.city_slug]?.[r.brand];
