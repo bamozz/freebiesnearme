@@ -825,7 +825,8 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 /* ===== /<city>/new-years-eve (P16): two tickets a row, photo on top ===== */
 .guide-facts > ul.samples-places.nye-events{grid-template-columns:repeat(2,minmax(0,1fr));}
 .nye-events .samples-place,.nye-events .samples-place:first-child{grid-column:auto;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:auto 1fr;}
-.nye-photo{grid-column:1 / -1;width:100%;height:220px;object-fit:cover;display:block;}
+.nye-photo{grid-column:1 / -1;position:relative;width:100%;height:340px;overflow:hidden;}
+.nye-photo img{object-fit:cover;}
 .nye-events .samples-place h3,.nye-events .samples-place:first-child h3{font-size:24px;}
 .nye-events .samples-place p,.nye-events .samples-place:first-child p{font-size:16px;}
 .nye-events .samples-about .photo-credit{margin:auto 0 0;}
@@ -837,7 +838,7 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
 }
 @media (max-width:760px){
   .nye-events .samples-place,.nye-events .samples-place:first-child{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}
-  .nye-photo{height:190px;}
+  .nye-photo{height:250px;}
   .nye-plan .fact-panel > ul:not(.fact-grid){grid-template-columns:minmax(0,1fr);}
 }
 

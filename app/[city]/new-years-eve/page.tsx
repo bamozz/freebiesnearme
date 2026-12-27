@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
@@ -32,8 +33,11 @@ function Event({ tone, event }: { tone: FactTone; event: NyeEvent }) {
   return (
     <li className={`samples-place tone-${tone}${photo ? ' nye-has-photo' : ''}`}>
       {photo && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img className="nye-photo" src={photo.file} alt={photo.alt ?? ''} loading="lazy" />
+        // 1600px copy of the same Unsplash photo in public/stock/hd, resized and
+        // served as AVIF or WebP by next/image for each screen.
+        <div className="nye-photo">
+          <Image src={`/stock/hd/${event.photo}.jpg`} alt={photo.alt ?? ''} fill sizes="(max-width: 860px) 100vw, 50vw" quality={85} />
+        </div>
       )}
       <div className="samples-about">
         <h3>{event.name}</h3>
