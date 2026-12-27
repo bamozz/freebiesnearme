@@ -822,21 +822,22 @@ footer,.install-banner{background:var(--paper-alt);border:0;}
   .samples-row{grid-template-columns:minmax(0,1fr);}
 }
 
-/* ===== /<city>/new-years-eve (P16): one ticket a row, all the same size ===== */
-.guide-facts > ul.samples-places.nye-events{grid-template-columns:minmax(0,1fr);}
-.nye-events .samples-place,.nye-events .samples-place:first-child{grid-template-columns:minmax(0,1fr) 300px;}
-.nye-events .samples-place h3,.nye-events .samples-place:first-child h3{font-size:28px;}
-.nye-events .samples-place p,.nye-events .samples-place:first-child p{font-size:16.5px;}
-.nye-events .samples-place.nye-has-photo{grid-template-columns:240px minmax(0,1fr) 300px;}
-.nye-photo{width:100%;height:100%;min-height:200px;object-fit:cover;display:block;}
+/* ===== /<city>/new-years-eve (P16): two tickets a row, photo on top ===== */
+.guide-facts > ul.samples-places.nye-events{grid-template-columns:repeat(2,minmax(0,1fr));}
+.nye-events .samples-place,.nye-events .samples-place:first-child{grid-column:auto;grid-template-columns:minmax(0,1fr) 190px;grid-template-rows:auto 1fr;}
+.nye-photo{grid-column:1 / -1;width:100%;height:220px;object-fit:cover;display:block;}
+.nye-events .samples-place h3,.nye-events .samples-place:first-child h3{font-size:24px;}
+.nye-events .samples-place p,.nye-events .samples-place:first-child p{font-size:16px;}
 .nye-events .samples-about .photo-credit{margin:auto 0 0;}
+.nye-events .nye-has-photo .samples-stub::before{top:-11px;}
 .fact-panels.nye-plan{grid-template-columns:minmax(0,1fr);}
-@media (max-width:1180px) and (min-width:761px){.nye-events .samples-place.nye-has-photo{grid-template-columns:180px minmax(0,1fr) 220px;}}
 .nye-plan .fact-panel > ul:not(.fact-grid){grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 32px;}
+@media (max-width:860px){
+  .guide-facts > ul.samples-places.nye-events{grid-template-columns:minmax(0,1fr);}
+}
 @media (max-width:760px){
-  .nye-events .samples-place,.nye-events .samples-place:first-child,.nye-events .samples-place.nye-has-photo{grid-template-columns:minmax(0,1fr);}
-  .nye-photo{height:190px;min-height:0;}
-  .nye-events .samples-place h3,.nye-events .samples-place:first-child h3{font-size:24px;}
+  .nye-events .samples-place,.nye-events .samples-place:first-child{grid-template-columns:minmax(0,1fr);grid-template-rows:none;}
+  .nye-photo{height:190px;}
   .nye-plan .fact-panel > ul:not(.fact-grid){grid-template-columns:minmax(0,1fr);}
 }
 
